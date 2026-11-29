@@ -139,8 +139,10 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--markdown", type=Path)
     parser.add_argument("--passes", type=int, default=3)
+    parser.add_argument("--cells", help="expected cells as system:limit,... (default: the full E10 matrix)")
     args = parser.parse_args()
-    report = analyze(args.root, args.passes)
+    cells = [tuple(c.split(":")) for c in args.cells.split(",")] if args.cells else None
+    report = analyze(args.root, args.passes, cells)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     if args.markdown:

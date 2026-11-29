@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "experiment_id": "E10_memory_limits_4g_rerun",
+  "code_commit": "0b0b905c9fca9aa0350d4a392440394aa7a9a066",
+  "purpose": "pgvector at the 4 GB limit (two buffer settings x three repetitions), rerun with a 48 h limit; the cells did not finish in E10's 3 h limit",
+  "config": {
+    "path": "configs/examples/e10_hamsi_4g_rerun.json",
+    "sha256": "16ad15ce0f85d63c9e8e5e7ff2bcb412d6489fc99def8071324a4d18b494e283",
+    "generator": "scripts/make_e10_4g_config.py"
+  },
+  "gates": {
+    "smoke": "orchestration/gates/smoke_0b0b905... (E10 smoke job 7008296)",
+    "pilot": "E10_memory_limits-pilot-0b0b905c-0b300a95 (job 7008303)"
+  },
+  "slurm_jobs": {
+    "full_array": "7085866"
+  },
+  "submission": "E10_memory_limits-4g-rerun-48h",
+  "remote_root": "/arf/scratch/endemir/rag_bench/results/E10_memory_limits/full/E10_memory_limits-4g-rerun-48h",
+  "workspace_root": "../artifacts/truba-experiments/E10/0b0b905/4g-rerun",
+  "artifact_tree": {
+    "file_count": 30,
+    "sorted_file_sha256_manifest_sha256": "a92884894ade04c5a490e02263a56b1111fb19311e80ed72a24d997e950e6111"
+  },
+  "planned_tasks": 6,
+  "executed": {
+    "started": 6,
+    "completed_ok": 6
+  },
+  "tasks": [
+    {
+      "slurm": "7085866_0",
+      "state": "COMPLETED",
+      "elapsed": "03:30:50",
+      "node": "hamsi64",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7085866_1",
+      "state": "COMPLETED",
+      "elapsed": "03:36:59",
+      "node": "hamsi84",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7085866_2",
+      "state": "COMPLETED",
+      "elapsed": "03:20:55",
+      "node": "hamsi117",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7085866_3",
+      "state": "COMPLETED",
+      "elapsed": "02:45:09",
+      "node": "hamsi43",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7085866_4",
+      "state": "COMPLETED",
+      "elapsed": "03:17:35",
+      "node": "hamsi43",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7085866_5",
+      "state": "COMPLETED",
+      "elapsed": "03:36:49",
+      "node": "hamsi91",
+      "exit_code": "0:0"
+    }
+  ],
+  "excluded_from_analysis": [],
+  "result_audit": {
+    "verdict": "validated",
+    "result_files": 6,
+    "errors": 0,
+    "warnings": 0,
+    "strict_warnings": true,
+    "tracked_report": "results/validated/e10_4g_rerun_0b0b905_audit.json"
+  },
+  "analysis": {
+    "verdict": "valid",
+    "results_read": 6,
+    "cells_with_data": 2,
+    "cells_missing": [],
+    "tracked_json": "results/derived/e10_4g_rerun_0b0b905_analysis.json",
+    "tracked_summary": "results/derived/e10_4g_rerun_0b0b905_summary.md"
+  }
+}

@@ -54,6 +54,13 @@ class AnalyzeE10Tests(unittest.TestCase):
         self.assertAlmostEqual(steady["stats"]["mean"], 52.0)
         self.assertEqual(cold["stats"]["n"], 3)
 
+    def test_expected_cells_limit_the_missing_report(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write(root, [result(f"rep{i}", "pg_sbq", "4G", 9.0, 5.0) for i in (1, 2, 3)])
+            report = analyze(root, 3, [("pg_sbq", "4G"), ("pg_sb1G", "4G")])
+        self.assertEqual(report["missing_cells"], [{"system": "pg_sb1G", "limit": "4G"}])
+
     def test_cut_off_results_are_excluded_not_averaged(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

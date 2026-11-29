@@ -43,6 +43,18 @@
    ]
   },
   {
+   "id": "e10_4g_rerun",
+   "derived": "results/derived/e10_4g_rerun_0b0b905_analysis.json",
+   "module": "analysis.analyze_e10",
+   "roots": [
+    "{artifacts}/truba-experiments/E10/0b0b905/4g-rerun"
+   ],
+   "args": [
+    "--cells",
+    "pg_sb1G:4G,pg_sbq:4G"
+   ]
+  },
+  {
    "id": "e17_full",
    "derived": "results/derived/e17_full_a5bb141_analysis.json",
    "module": "analysis.analyze_e17",

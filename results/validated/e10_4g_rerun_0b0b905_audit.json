@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-29T10:50:58.412816+00:00",
+  "root": "../artifacts/truba-experiments/E10/0b0b905/4g-rerun",
+  "verdict": "validated",
+  "summary": {
+    "result_files": 6,
+    "errors": 0,
+    "warnings": 0,
+    "experiments": {
+      "task_0000_7089481": 1,
+      "task_0001_7089482": 1,
+      "task_0002_7089483": 1,
+      "task_0003_7089515": 1,
+      "task_0004_7090732": 1,
+      "task_0005_7085866": 1
+    },
+    "engines": {
+      "pg": 6
+    },
+    "statuses": {
+      "ok": 6
+    }
+  },
+  "issues": {},
+  "files": [
+    {
+      "path": "task_0000_7089481/pg_rep1_pg_sb1G_4G/result.json",
+      "sha256": "611a7735b9b61efbcaaaf6ef44d9e809ccbbcd549f4094a4fefb2059efffe7b0",
+      "experiment_id": "E10_memory_limits-4g-rerun-48h-t0000-a1-r00-pg",
+      "experiment": "task_0000_7089481",
+      "engine": "pg",
+      "status": "ok",
+      "slurm_job_id": "7089481",
+      "raw_npz_size_bytes": 39252,
+      "raw_array_count": 8
+    },
+    {
+      "path": "task_0001_7089482/pg_rep1_pg_sbq_4G/result.json",
+      "sha256": "67621af57a4d0eb368ff115d8df432a78c3ccf2fa168baa54a6d51f3abec24cb",
+      "experiment_id": "E10_memory_limits-4g-rerun-48h-t0001-a1-r00-pg",
+      "experiment": "task_0001_7089482",
+      "engine": "pg",
+      "status": "ok",
+      "slurm_job_id": "7089482",
+      "raw_npz_size_bytes": 39259,
+      "raw_array_count": 8
+    },
+    {
+      "path": "task_0002_7089483/pg_rep2_pg_sb1G_4G/result.json",
+      "sha256": "ead69564c51f19b86a06a51767ed673d137ecded1128b699b5da01ac7ecd11fb",
+      "experiment_id": "E10_memory_limits-4g-rerun-48h-t0002-a1-r00-pg",
+      "experiment": "task_0002_7089483",
+      "engine": "pg",
+      "status": "ok",
+      "slurm_job_id": "7089483",
+      "raw_npz_size_bytes": 39178,
+      "raw_array_count": 8
+    },
+    {
+      "path": "task_0003_7089515/pg_rep2_pg_sbq_4G/result.json",
+      "sha256": "f2e1b53aad0921732bab41060985454cb5230e8e57578b557080872e79aa7153",
+      "experiment_id": "E10_memory_limits-4g-rerun-48h-t0003-a1-r00-pg",
+      "experiment": "task_0003_7089515",
+      "engine": "pg",
+      "status": "ok",
+      "slurm_job_id": "7089515",
+      "raw_npz_size_bytes": 39272,
+      "raw_array_count": 8
+    },
+    {
+      "path": "task_0004_7090732/pg_rep3_pg_sb1G_4G/result.json",
+      "sha256": "8ebcf52df29835f1bbbd55bd96841dcd3fd8f52b317816dcc310f464b2c4fa09",
+      "experiment_id": "E10_memory_limits-4g-rerun-48h-t0004-a1-r00-pg",
+      "experiment": "task_0004_7090732",
+      "engine": "pg",
+      "status": "ok",
+      "slurm_job_id": "7090732",
+      "raw_npz_size_bytes": 39220,
+      "raw_array_count": 8
+    },
+    {
+      "path": "task_0005_7085866/pg_rep3_pg_sbq_4G/result.json",
+      "sha256": "aca0e927a2d4cadfa041fd72386355c45f7e7547a7e34bd5b8e07d46dd7ded47",
+      "experiment_id": "E10_memory_limits-4g-rerun-48h-t0005-a1-r00-pg",
+      "experiment": "task_0005_7085866",
+      "engine": "pg",
+      "status": "ok",
+      "slurm_job_id": "7085866",
+      "raw_npz_size_bytes": 39177,
+      "raw_array_count": 8
+    }
+  ]
+}
