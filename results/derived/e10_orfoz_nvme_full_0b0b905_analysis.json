@@ -1,0 +1,3986 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T20:01:45.263585+00:00",
+  "root": "../artifacts/truba-experiments/E10/0b0b905/orfoz-full",
+  "verdict": "valid",
+  "result_count": 36,
+  "included_cells": [
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "reps": [
+        "rep1",
+        "rep2",
+        "rep3"
+      ]
+    }
+  ],
+  "excluded": [],
+  "missing_cells": [],
+  "aggregates": [
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 4.0,
+        "sd": 0.0,
+        "ci95_low": 4.0,
+        "ci95_high": 4.0,
+        "cv_percent": 0.0
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 56.3947,
+        "sd": 12.372993,
+        "ci95_low": 25.656,
+        "ci95_high": 87.1334,
+        "cv_percent": 21.94
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 292.3634,
+        "sd": 59.037417,
+        "ci95_low": 145.694489,
+        "ci95_high": 439.032311,
+        "cv_percent": 20.193
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 8398611797.333333,
+        "sd": 477939626.31453,
+        "ci95_low": 7211248122.408548,
+        "ci95_high": 9585975472.258118,
+        "cv_percent": 5.691
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.89465,
+        "sd": 0.001405,
+        "ci95_low": 0.891159,
+        "ci95_high": 0.898141,
+        "cv_percent": 0.157
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 18.356,
+        "sd": 4.317395,
+        "ci95_low": 7.63013,
+        "ci95_high": 29.08187,
+        "cv_percent": 23.52
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 94.598333,
+        "sd": 20.775008,
+        "ci95_low": 42.986188,
+        "ci95_high": 146.210479,
+        "cv_percent": 21.961
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 1328.316667,
+        "sd": 238.457135,
+        "ci95_low": 735.908495,
+        "ci95_high": 1920.724838,
+        "cv_percent": 17.952
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 9.692002,
+        "sd": 0.767347,
+        "ci95_low": 7.785653,
+        "ci95_high": 11.59835,
+        "cv_percent": 7.917
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 4.3066,
+        "sd": 0.327549,
+        "ci95_low": 3.492857,
+        "ci95_high": 5.120343,
+        "cv_percent": 7.606
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 8.8494,
+        "sd": 2.37372,
+        "ci95_low": 2.952278,
+        "ci95_high": 14.746522,
+        "cv_percent": 26.824
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.89465,
+        "sd": 0.001405,
+        "ci95_low": 0.891159,
+        "ci95_high": 0.898141,
+        "cv_percent": 0.157
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 232.798,
+        "sd": 17.209126,
+        "ci95_low": 190.044712,
+        "ci95_high": 275.551288,
+        "cv_percent": 7.392
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 7.231333,
+        "sd": 0.555721,
+        "ci95_low": 5.850736,
+        "ci95_high": 8.611931,
+        "cv_percent": 7.685
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 3.959133,
+        "sd": 0.174748,
+        "ci95_low": 3.524999,
+        "ci95_high": 4.393267,
+        "cv_percent": 4.414
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 7.131333,
+        "sd": 0.338308,
+        "ci95_low": 6.290861,
+        "ci95_high": 7.971806,
+        "cv_percent": 4.744
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.89465,
+        "sd": 0.001405,
+        "ci95_low": 0.891159,
+        "ci95_high": 0.898141,
+        "cv_percent": 0.157
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 252.618333,
+        "sd": 11.1808,
+        "ci95_low": 224.841445,
+        "ci95_high": 280.395221,
+        "cv_percent": 4.426
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 6.647,
+        "sd": 0.289138,
+        "ci95_low": 5.928682,
+        "ci95_high": 7.365318,
+        "cv_percent": 4.35
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 4.0,
+        "sd": 0.0,
+        "ci95_low": 4.0,
+        "ci95_high": 4.0,
+        "cv_percent": 0.0
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 43.796267,
+        "sd": 1.38472,
+        "ci95_low": 40.356153,
+        "ci95_high": 47.23638,
+        "cv_percent": 3.162
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 257.3178,
+        "sd": 17.930949,
+        "ci95_low": 212.771259,
+        "ci95_high": 301.864341,
+        "cv_percent": 6.968
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 8669562197.333334,
+        "sd": 21801588.756112,
+        "ci95_low": 8615399677.38438,
+        "ci95_high": 8723724717.282288,
+        "cv_percent": 0.251
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.894317,
+        "sd": 0.002424,
+        "ci95_low": 0.888295,
+        "ci95_high": 0.900338,
+        "cv_percent": 0.271
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 22.846333,
+        "sd": 0.734625,
+        "ci95_low": 21.021276,
+        "ci95_high": 24.671391,
+        "cv_percent": 3.216
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 73.453333,
+        "sd": 2.322497,
+        "ci95_low": 67.683464,
+        "ci95_high": 79.223202,
+        "cv_percent": 3.162
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 1168.84,
+        "sd": 80.544486,
+        "ci95_low": 968.740255,
+        "ci95_high": 1368.939745,
+        "cv_percent": 6.891
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 9.573872,
+        "sd": 0.622399,
+        "ci95_low": 8.027621,
+        "ci95_high": 11.120122,
+        "cv_percent": 6.501
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 4.106533,
+        "sd": 0.021004,
+        "ci95_low": 4.054353,
+        "ci95_high": 4.158714,
+        "cv_percent": 0.511
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 7.476833,
+        "sd": 0.174505,
+        "ci95_low": 7.043304,
+        "ci95_high": 7.910363,
+        "cv_percent": 2.334
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.894317,
+        "sd": 0.002424,
+        "ci95_low": 0.888295,
+        "ci95_high": 0.900338,
+        "cv_percent": 0.271
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 243.340667,
+        "sd": 1.244669,
+        "ci95_low": 240.248488,
+        "ci95_high": 246.432845,
+        "cv_percent": 0.511
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 6.891667,
+        "sd": 0.035218,
+        "ci95_low": 6.804172,
+        "ci95_high": 6.979161,
+        "cv_percent": 0.511
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 4.051067,
+        "sd": 0.026581,
+        "ci95_low": 3.98503,
+        "ci95_high": 4.117104,
+        "cv_percent": 0.656
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 7.4496,
+        "sd": 0.13915,
+        "ci95_low": 7.103905,
+        "ci95_high": 7.795295,
+        "cv_percent": 1.868
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.894317,
+        "sd": 0.002424,
+        "ci95_low": 0.888295,
+        "ci95_high": 0.900338,
+        "cv_percent": 0.271
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 246.67,
+        "sd": 1.623752,
+        "ci95_low": 242.636051,
+        "ci95_high": 250.703949,
+        "cv_percent": 0.658
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 6.798667,
+        "sd": 0.045004,
+        "ci95_low": 6.686862,
+        "ci95_high": 6.910471,
+        "cv_percent": 0.662
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 4.0,
+        "sd": 0.0,
+        "ci95_low": 4.0,
+        "ci95_high": 4.0,
+        "cv_percent": 0.0
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 62.1002,
+        "sd": 18.411977,
+        "ci95_low": 16.358621,
+        "ci95_high": 107.841779,
+        "cv_percent": 29.649
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 292.7074,
+        "sd": 83.307757,
+        "ci95_low": 85.742757,
+        "ci95_high": 499.672043,
+        "cv_percent": 28.461
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 9994822997.333334,
+        "sd": 1907213812.851012,
+        "ci95_low": 5256658850.626251,
+        "ci95_high": 14732987144.040417,
+        "cv_percent": 19.082
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.893003,
+        "sd": 0.002457,
+        "ci95_low": 0.8869,
+        "ci95_high": 0.899107,
+        "cv_percent": 0.275
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 16.962,
+        "sd": 4.379168,
+        "ci95_low": 6.082667,
+        "ci95_high": 27.841333,
+        "cv_percent": 25.818
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 104.171333,
+        "sd": 30.915243,
+        "ci95_low": 27.367414,
+        "ci95_high": 180.975252,
+        "cv_percent": 29.677
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 580.516667,
+        "sd": 609.735949,
+        "ci95_low": -934.273648,
+        "ci95_high": 2095.306981,
+        "cv_percent": 105.033
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 8.364816,
+        "sd": 0.384515,
+        "ci95_low": 7.40955,
+        "ci95_high": 9.320081,
+        "cv_percent": 4.597
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 31.333333,
+        "sd": 48.335632,
+        "ci95_low": -88.748724,
+        "ci95_high": 151.415391,
+        "cv_percent": 154.263
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 18.448,
+        "sd": 14.093175,
+        "ci95_low": -16.564213,
+        "ci95_high": 53.460213,
+        "cv_percent": 76.394
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 57.509267,
+        "sd": 47.37982,
+        "ci95_low": -60.198231,
+        "ci95_high": 175.216764,
+        "cv_percent": 82.386
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 3869622272.0,
+        "sd": 3353895112.875183,
+        "ci95_low": -4462587503.623463,
+        "ci95_high": 12201832047.623463,
+        "cv_percent": 86.672
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.893003,
+        "sd": 0.002457,
+        "ci95_low": 0.8869,
+        "ci95_high": 0.899107,
+        "cv_percent": 0.275
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 108.919,
+        "sd": 116.680391,
+        "ci95_low": -180.954555,
+        "ci95_high": 398.792555,
+        "cv_percent": 107.126
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 30.965,
+        "sd": 23.667079,
+        "ci95_low": -27.832028,
+        "ci95_high": 89.762028,
+        "cv_percent": 76.432
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": -31.666667,
+        "sd": 60.119326,
+        "ci95_low": -181.023405,
+        "ci95_high": 117.690071,
+        "cv_percent": -189.851
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 20.080267,
+        "sd": 15.828983,
+        "ci95_low": -19.24428,
+        "ci95_high": 59.404814,
+        "cv_percent": 78.829
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 59.027433,
+        "sd": 49.880947,
+        "ci95_low": -64.89371,
+        "ci95_high": 182.948576,
+        "cv_percent": 84.505
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 5330344618.666667,
+        "sd": 4616214341.118788,
+        "ci95_low": -6137893046.783135,
+        "ci95_high": 16798582284.11647,
+        "cv_percent": 86.603
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.893003,
+        "sd": 0.002457,
+        "ci95_low": 0.8869,
+        "ci95_high": 0.899107,
+        "cv_percent": 0.275
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 107.988333,
+        "sd": 121.030587,
+        "ci95_low": -192.692578,
+        "ci95_high": 408.669245,
+        "cv_percent": 112.077
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 33.702333,
+        "sd": 26.578809,
+        "ci95_low": -32.328418,
+        "ci95_high": 99.733085,
+        "cv_percent": 78.863
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 12.0,
+        "sd": 5.0,
+        "ci95_low": -0.421691,
+        "ci95_high": 24.421691,
+        "cv_percent": 41.667
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 108.646767,
+        "sd": 13.549134,
+        "ci95_low": 74.986136,
+        "ci95_high": 142.307398,
+        "cv_percent": 12.471
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 269.125833,
+        "sd": 9.41522,
+        "ci95_low": 245.735243,
+        "ci95_high": 292.516423,
+        "cv_percent": 3.498
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 16533954560.0,
+        "sd": 3310752624.152719,
+        "ci95_low": 8308925317.511895,
+        "ci95_high": 24758983802.488106,
+        "cv_percent": 20.024
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.89467,
+        "sd": 0.002564,
+        "ci95_low": 0.888301,
+        "ci95_high": 0.901039,
+        "cv_percent": 0.287
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 9.307667,
+        "sd": 1.250981,
+        "ci95_low": 6.199806,
+        "ci95_high": 12.415527,
+        "cv_percent": 13.44
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 182.208,
+        "sd": 22.7211,
+        "ci95_low": 125.761103,
+        "ci95_high": 238.654897,
+        "cv_percent": 12.47
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 87.693333,
+        "sd": 19.408082,
+        "ci95_low": 39.477095,
+        "ci95_high": 135.909572,
+        "cv_percent": 22.132
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 4.291699,
+        "sd": 9.9e-05,
+        "ci95_low": 4.291452,
+        "ci95_high": 4.291946,
+        "cv_percent": 0.002
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 17.333333,
+        "sd": 6.658328,
+        "ci95_low": 0.791794,
+        "ci95_high": 33.874872,
+        "cv_percent": 38.413
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 94.2239,
+        "sd": 17.834191,
+        "ci95_low": 49.917738,
+        "ci95_high": 138.530062,
+        "cv_percent": 18.927
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 209.213233,
+        "sd": 34.65421,
+        "ci95_low": 123.120455,
+        "ci95_high": 295.306012,
+        "cv_percent": 16.564
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 15697047552.0,
+        "sd": 4118850754.147487,
+        "ci95_low": 5464429249.09156,
+        "ci95_high": 25929665854.90844,
+        "cv_percent": 26.24
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.89467,
+        "sd": 0.002564,
+        "ci95_low": 0.888301,
+        "ci95_high": 0.901039,
+        "cv_percent": 0.287
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 10.904667,
+        "sd": 2.317011,
+        "ci95_low": 5.148428,
+        "ci95_high": 16.660906,
+        "cv_percent": 21.248
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 158.019333,
+        "sd": 29.9077,
+        "ci95_low": 83.718491,
+        "ci95_high": 232.320176,
+        "cv_percent": 18.927
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 53.0,
+        "sd": 49.36598,
+        "ci95_low": -69.641791,
+        "ci95_high": 175.641791,
+        "cv_percent": 93.143
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 94.3048,
+        "sd": 17.105226,
+        "ci95_low": 51.809634,
+        "ci95_high": 136.799966,
+        "cv_percent": 18.138
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 213.5115,
+        "sd": 37.672038,
+        "ci95_low": 119.921417,
+        "ci95_high": 307.101583,
+        "cv_percent": 17.644
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 15648078506.666666,
+        "sd": 3940275598.036689,
+        "ci95_low": 5859101287.14152,
+        "ci95_high": 25437055726.19181,
+        "cv_percent": 25.181
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.89467,
+        "sd": 0.002564,
+        "ci95_low": 0.888301,
+        "ci95_high": 0.901039,
+        "cv_percent": 0.287
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 10.87,
+        "sd": 2.201197,
+        "ci95_low": 5.401483,
+        "ci95_high": 16.338517,
+        "cv_percent": 20.25
+      }
+    },
+    {
+      "system": "pg_sb1G",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 158.154667,
+        "sd": 28.685317,
+        "ci95_low": 86.890637,
+        "ci95_high": 229.418696,
+        "cv_percent": 18.138
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 4.0,
+        "sd": 0.0,
+        "ci95_low": 4.0,
+        "ci95_high": 4.0,
+        "cv_percent": 0.0
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 44.154533,
+        "sd": 0.865151,
+        "ci95_low": 42.005204,
+        "ci95_high": 46.303862,
+        "cv_percent": 1.959
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 255.0865,
+        "sd": 5.457611,
+        "ci95_low": 241.527948,
+        "ci95_high": 268.645052,
+        "cv_percent": 2.14
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 8681717760.0,
+        "sd": 11387854.600019,
+        "ci95_low": 8653426477.706347,
+        "ci95_high": 8710009042.293653,
+        "cv_percent": 0.131
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.890003,
+        "sd": 0.000816,
+        "ci95_low": 0.887977,
+        "ci95_high": 0.89203,
+        "cv_percent": 0.092
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 22.651333,
+        "sd": 0.444995,
+        "ci95_low": 21.545816,
+        "ci95_high": 23.756851,
+        "cv_percent": 1.965
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 74.054,
+        "sd": 1.451048,
+        "ci95_low": 70.449105,
+        "ci95_high": 77.658895,
+        "cv_percent": 1.959
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 3564.173333,
+        "sd": 18.716908,
+        "ci95_low": 3517.674204,
+        "ci95_high": 3610.672462,
+        "cv_percent": 0.525
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 16.603111,
+        "sd": 0.048647,
+        "ci95_low": 16.482255,
+        "ci95_high": 16.723967,
+        "cv_percent": 0.293
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 1.933367,
+        "sd": 0.014843,
+        "ci95_low": 1.896491,
+        "ci95_high": 1.970242,
+        "cv_percent": 0.768
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 3.4888,
+        "sd": 0.142714,
+        "ci95_low": 3.13425,
+        "ci95_high": 3.84335,
+        "cv_percent": 4.091
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.890003,
+        "sd": 0.000816,
+        "ci95_low": 0.887977,
+        "ci95_high": 0.89203,
+        "cv_percent": 0.092
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 516.454667,
+        "sd": 3.943199,
+        "ci95_low": 506.658426,
+        "ci95_high": 526.250908,
+        "cv_percent": 0.764
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 3.247333,
+        "sd": 0.025007,
+        "ci95_low": 3.185208,
+        "ci95_high": 3.309458,
+        "cv_percent": 0.77
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 1.9311,
+        "sd": 0.013037,
+        "ci95_low": 1.898712,
+        "ci95_high": 1.963488,
+        "cv_percent": 0.675
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 3.478733,
+        "sd": 0.120598,
+        "ci95_low": 3.179128,
+        "ci95_high": 3.778339,
+        "cv_percent": 3.467
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.890003,
+        "sd": 0.000816,
+        "ci95_low": 0.887977,
+        "ci95_high": 0.89203,
+        "cv_percent": 0.092
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 517.030667,
+        "sd": 3.464218,
+        "ci95_low": 508.424377,
+        "ci95_high": 525.636957,
+        "cv_percent": 0.67
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 3.243667,
+        "sd": 0.02203,
+        "ci95_low": 3.188936,
+        "ci95_high": 3.298397,
+        "cv_percent": 0.679
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 4.0,
+        "sd": 0.0,
+        "ci95_low": 4.0,
+        "ci95_high": 4.0,
+        "cv_percent": 0.0
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 53.0409,
+        "sd": 13.792498,
+        "ci95_low": 18.775671,
+        "ci95_high": 87.306129,
+        "cv_percent": 26.004
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 303.124367,
+        "sd": 58.886647,
+        "ci95_low": 156.83002,
+        "ci95_high": 449.418713,
+        "cv_percent": 19.427
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 8663044096.0,
+        "sd": 13744480.009797,
+        "ci95_low": 8628898159.15813,
+        "ci95_high": 8697190032.84187,
+        "cv_percent": 0.159
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.89366,
+        "sd": 0.001477,
+        "ci95_low": 0.88999,
+        "ci95_high": 0.89733,
+        "cv_percent": 0.165
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 19.619,
+        "sd": 4.442057,
+        "ci95_low": 8.583428,
+        "ci95_high": 30.654572,
+        "cv_percent": 22.642
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 88.974,
+        "sd": 23.160305,
+        "ci95_low": 31.43597,
+        "ci95_high": 146.51203,
+        "cv_percent": 26.03
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 1822.713333,
+        "sd": 48.204608,
+        "ci95_low": 1702.956784,
+        "ci95_high": 1942.469883,
+        "cv_percent": 2.645
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 13.22681,
+        "sd": 0.043378,
+        "ci95_low": 13.119044,
+        "ci95_high": 13.334576,
+        "cv_percent": 0.328
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 3.668533,
+        "sd": 0.969613,
+        "ci95_low": 1.259688,
+        "ci95_high": 6.077379,
+        "cv_percent": 26.431
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 7.6375,
+        "sd": 2.938111,
+        "ci95_low": 0.338238,
+        "ci95_high": 14.936762,
+        "cv_percent": 38.47
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.89366,
+        "sd": 0.001477,
+        "ci95_low": 0.88999,
+        "ci95_high": 0.89733,
+        "cv_percent": 0.165
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 283.510667,
+        "sd": 65.560651,
+        "ci95_low": 120.635835,
+        "ci95_high": 446.385498,
+        "cv_percent": 23.125
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 6.169,
+        "sd": 1.646378,
+        "ci95_low": 2.07884,
+        "ci95_high": 10.25916,
+        "cv_percent": 26.688
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 3.017367,
+        "sd": 0.003855,
+        "ci95_low": 3.007789,
+        "ci95_high": 3.026945,
+        "cv_percent": 0.128
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 5.6094,
+        "sd": 0.216158,
+        "ci95_low": 5.07239,
+        "ci95_high": 6.14641,
+        "cv_percent": 3.854
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.89366,
+        "sd": 0.001477,
+        "ci95_low": 0.88999,
+        "ci95_high": 0.89733,
+        "cv_percent": 0.165
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 330.774667,
+        "sd": 0.910214,
+        "ci95_low": 328.513386,
+        "ci95_high": 333.035947,
+        "cv_percent": 0.275
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 5.070333,
+        "sd": 0.014012,
+        "ci95_low": 5.035523,
+        "ci95_high": 5.105144,
+        "cv_percent": 0.276
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 111.0,
+        "sd": 1.0,
+        "ci95_low": 108.515662,
+        "ci95_high": 113.484338,
+        "cv_percent": 0.901
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 61.625233,
+        "sd": 1.676563,
+        "ci95_low": 57.460084,
+        "ci95_high": 65.790383,
+        "cv_percent": 2.721
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 259.568567,
+        "sd": 14.422274,
+        "ci95_low": 223.738759,
+        "ci95_high": 295.398374,
+        "cv_percent": 5.556
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 13732432554.666666,
+        "sd": 182607140.499963,
+        "ci95_low": 13278774658.41001,
+        "ci95_high": 14186090450.923323,
+        "cv_percent": 1.33
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.894,
+        "sd": 0.002069,
+        "ci95_low": 0.88886,
+        "ci95_high": 0.89914,
+        "cv_percent": 0.231
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 16.234333,
+        "sd": 0.445859,
+        "ci95_low": 15.126669,
+        "ci95_high": 17.341998,
+        "cv_percent": 2.746
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 103.352667,
+        "sd": 2.81187,
+        "ci95_low": 96.367031,
+        "ci95_high": 110.338302,
+        "cv_percent": 2.721
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 176.816667,
+        "sd": 6.919988,
+        "ci95_low": 159.625076,
+        "ci95_high": 194.008257,
+        "cv_percent": 3.914
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 8.586771,
+        "sd": 0.0001,
+        "ci95_low": 8.586523,
+        "ci95_high": 8.58702,
+        "cv_percent": 0.001
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 91.333333,
+        "sd": 2.516611,
+        "ci95_low": 85.081219,
+        "ci95_high": 97.585447,
+        "cv_percent": 2.755
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 36.3429,
+        "sd": 0.553051,
+        "ci95_low": 34.968934,
+        "ci95_high": 37.716866,
+        "cv_percent": 1.522
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 105.375067,
+        "sd": 1.88482,
+        "ci95_low": 100.692536,
+        "ci95_high": 110.057597,
+        "cv_percent": 1.789
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 12131702101.333334,
+        "sd": 240325909.6625,
+        "ci95_low": 11534651261.508814,
+        "ci95_high": 12728752941.157854,
+        "cv_percent": 1.981
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.894,
+        "sd": 0.002069,
+        "ci95_low": 0.88886,
+        "ci95_high": 0.89914,
+        "cv_percent": 0.231
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 27.517333,
+        "sd": 0.419025,
+        "ci95_low": 26.476332,
+        "ci95_high": 28.558334,
+        "cv_percent": 1.523
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 60.952333,
+        "sd": 0.927501,
+        "ci95_low": 58.648107,
+        "ci95_high": 63.25656,
+        "cv_percent": 1.522
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 123.666667,
+        "sd": 13.613719,
+        "ci95_low": 89.845585,
+        "ci95_high": 157.487748,
+        "cv_percent": 11.008
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 35.651833,
+        "sd": 0.581518,
+        "ci95_low": 34.207146,
+        "ci95_high": 37.096521,
+        "cv_percent": 1.631
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 106.8739,
+        "sd": 3.631886,
+        "ci95_low": 97.851067,
+        "ci95_high": 115.896733,
+        "cv_percent": 3.398
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 12338999296.0,
+        "sd": 158155869.188222,
+        "ci95_low": 11946086627.305172,
+        "ci95_high": 12731911964.694828,
+        "cv_percent": 1.282
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.894,
+        "sd": 0.002069,
+        "ci95_low": 0.88886,
+        "ci95_high": 0.89914,
+        "cv_percent": 0.231
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 28.051333,
+        "sd": 0.455105,
+        "ci95_low": 26.920699,
+        "ci95_high": 29.181967,
+        "cv_percent": 1.622
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 59.793333,
+        "sd": 0.975652,
+        "ci95_low": 57.369483,
+        "ci95_high": 62.217184,
+        "cv_percent": 1.632
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 39.0,
+        "sd": 49.789557,
+        "ci95_low": -84.694099,
+        "ci95_high": 162.694099,
+        "cv_percent": 127.666
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 122.386033,
+        "sd": 33.195652,
+        "ci95_low": 39.916807,
+        "ci95_high": 204.85526,
+        "cv_percent": 27.124
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 314.761467,
+        "sd": 67.718091,
+        "ci95_low": 146.526826,
+        "ci95_high": 482.996107,
+        "cv_percent": 21.514
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 17892872192.0,
+        "sd": 584241161.045619,
+        "ci95_low": 16441419552.7394,
+        "ci95_high": 19344324831.2606,
+        "cv_percent": 3.265
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.889027,
+        "sd": 0.003371,
+        "ci95_low": 0.880653,
+        "ci95_high": 0.8974,
+        "cv_percent": 0.379
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 8.558,
+        "sd": 2.165759,
+        "ci95_low": 3.177522,
+        "ci95_high": 13.938478,
+        "cv_percent": 25.307
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 205.269667,
+        "sd": 55.704089,
+        "ci95_low": 66.881871,
+        "ci95_high": 343.657462,
+        "cv_percent": 27.137
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 76.076667,
+        "sd": 23.620418,
+        "ci95_low": 17.39556,
+        "ci95_high": 134.757773,
+        "cv_percent": 31.048
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 4.291712,
+        "sd": 6.6e-05,
+        "ci95_low": 4.291548,
+        "ci95_high": 4.291877,
+        "cv_percent": 0.002
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 10.0,
+        "sd": 13.453624,
+        "ci95_low": -23.423352,
+        "ci95_high": 43.423352,
+        "cv_percent": 134.536
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 106.792667,
+        "sd": 32.084179,
+        "ci95_low": 27.084716,
+        "ci95_high": 186.500618,
+        "cv_percent": 30.043
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 235.5101,
+        "sd": 48.634798,
+        "ci95_low": 114.684813,
+        "ci95_high": 356.335387,
+        "cv_percent": 20.651
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 17286141269.333332,
+        "sd": 711954013.194597,
+        "ci95_low": 15517406711.785126,
+        "ci95_high": 19054875826.88154,
+        "cv_percent": 4.119
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.889027,
+        "sd": 0.003371,
+        "ci95_low": 0.880653,
+        "ci95_high": 0.8974,
+        "cv_percent": 0.379
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 9.932,
+        "sd": 2.880252,
+        "ci95_low": 2.77648,
+        "ci95_high": 17.08752,
+        "cv_percent": 29.0
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 179.118667,
+        "sd": 53.840636,
+        "ci95_low": 45.360319,
+        "ci95_high": 312.877015,
+        "cv_percent": 30.059
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 48.666667,
+        "sd": 74.574348,
+        "ci95_low": -136.601235,
+        "ci95_high": 233.934568,
+        "cv_percent": 153.235
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 106.633367,
+        "sd": 31.036722,
+        "ci95_low": 29.527653,
+        "ci95_high": 183.73908,
+        "cv_percent": 29.106
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 237.383733,
+        "sd": 46.623422,
+        "ci95_low": 121.555384,
+        "ci95_high": 353.212082,
+        "cv_percent": 19.641
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 17334332074.666668,
+        "sd": 742860193.762204,
+        "ci95_low": 15488816111.861027,
+        "ci95_high": 19179848037.47231,
+        "cv_percent": 4.285
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.889027,
+        "sd": 0.003371,
+        "ci95_low": 0.880653,
+        "ci95_high": 0.8974,
+        "cv_percent": 0.379
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 9.915333,
+        "sd": 2.812687,
+        "ci95_low": 2.927668,
+        "ci95_high": 16.902998,
+        "cv_percent": 28.367
+      }
+    },
+    {
+      "system": "pg_sbq",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 178.851667,
+        "sd": 52.083455,
+        "ci95_low": 49.45875,
+        "ci95_high": 308.244583,
+        "cv_percent": 29.121
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 845747.666667,
+        "sd": 92511.768669,
+        "ci95_low": 615917.145042,
+        "ci95_high": 1075578.188291,
+        "cv_percent": 10.938
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 22.938867,
+        "sd": 2.576304,
+        "ci95_low": 16.538456,
+        "ci95_high": 29.339277,
+        "cv_percent": 11.231
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 148.531767,
+        "sd": 3.189371,
+        "ci95_low": 140.608291,
+        "ci95_high": 156.455243,
+        "cv_percent": 2.147
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 3952504832.0,
+        "sd": 27709617.401945,
+        "ci95_low": 3883664770.750337,
+        "ci95_high": 4021344893.249663,
+        "cv_percent": 0.701
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.902267,
+        "sd": 0.003981,
+        "ci95_low": 0.892376,
+        "ci95_high": 0.912157,
+        "cv_percent": 0.441
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 43.942667,
+        "sd": 4.788469,
+        "ci95_low": 32.046491,
+        "ci95_high": 55.838843,
+        "cv_percent": 10.897
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 38.477,
+        "sd": 4.320717,
+        "ci95_low": 27.742879,
+        "ci95_high": 49.211121,
+        "cv_percent": 11.229
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 1922.606667,
+        "sd": 1437.120129,
+        "ci95_low": -1647.685779,
+        "ci95_high": 5492.899113,
+        "cv_percent": 74.749
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 4.867329,
+        "sd": 0.15574,
+        "ci95_low": 4.480419,
+        "ci95_high": 5.254239,
+        "cv_percent": 3.2
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 5.0209,
+        "sd": 7.053352,
+        "ci95_low": -12.502013,
+        "ci95_high": 22.543813,
+        "cv_percent": 140.48
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 5.368133,
+        "sd": 6.958688,
+        "ci95_low": -11.919602,
+        "ci95_high": 22.655869,
+        "cv_percent": 129.63
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.902267,
+        "sd": 0.003981,
+        "ci95_low": 0.892376,
+        "ci95_high": 0.912157,
+        "cv_percent": 0.441
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 725.696333,
+        "sd": 564.183676,
+        "ci95_low": -675.926728,
+        "ci95_high": 2127.319395,
+        "cv_percent": 77.744
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 8.428,
+        "sd": 11.828337,
+        "ci95_low": -20.957591,
+        "ci95_high": 37.813591,
+        "cv_percent": 140.346
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 5.017533,
+        "sd": 7.055226,
+        "ci95_low": -12.510035,
+        "ci95_high": 22.545102,
+        "cv_percent": 140.611
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 5.390567,
+        "sd": 6.96915,
+        "ci95_low": -11.92316,
+        "ci95_high": 22.704293,
+        "cv_percent": 129.284
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.902267,
+        "sd": 0.003981,
+        "ci95_low": 0.892376,
+        "ci95_high": 0.912157,
+        "cv_percent": 0.441
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 728.954,
+        "sd": 566.987478,
+        "ci95_low": -679.634655,
+        "ci95_high": 2137.542655,
+        "cv_percent": 77.781
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "none",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 8.422333,
+        "sd": 11.83151,
+        "ci95_low": -20.97114,
+        "ci95_high": 37.815806,
+        "cv_percent": 140.478
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 811417.333333,
+        "sd": 4160.481863,
+        "ci95_low": 801081.289276,
+        "ci95_high": 821753.377391,
+        "cv_percent": 0.513
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 25.2476,
+        "sd": 7.289129,
+        "ci95_low": 7.138939,
+        "ci95_high": 43.356261,
+        "cv_percent": 28.871
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 165.8178,
+        "sd": 39.575989,
+        "ci95_low": 67.49766,
+        "ci95_high": 264.13794,
+        "cv_percent": 23.867
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 3951613269.333333,
+        "sd": 15254362.625315,
+        "ci95_low": 3913716273.419651,
+        "ci95_high": 3989510265.247016,
+        "cv_percent": 0.386
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.895823,
+        "sd": 0.007323,
+        "ci95_low": 0.877629,
+        "ci95_high": 0.914017,
+        "cv_percent": 0.818
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 41.573333,
+        "sd": 10.330618,
+        "ci95_low": 15.908586,
+        "ci95_high": 67.238081,
+        "cv_percent": 24.849
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 42.368333,
+        "sd": 12.260162,
+        "ci95_low": 11.909945,
+        "ci95_high": 72.826722,
+        "cv_percent": 28.937
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 2961.45,
+        "sd": 790.687701,
+        "ci95_low": 997.114332,
+        "ci95_high": 4925.785668,
+        "cv_percent": 26.699
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 4.473475,
+        "sd": 0.05648,
+        "ci95_low": 4.333159,
+        "ci95_high": 4.613791,
+        "cv_percent": 1.263
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 3.1793,
+        "sd": 3.917215,
+        "ci95_low": -6.552386,
+        "ci95_high": 12.910986,
+        "cv_percent": 123.21
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 3.764067,
+        "sd": 4.278486,
+        "ci95_low": -6.86514,
+        "ci95_high": 14.393273,
+        "cv_percent": 113.667
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.895823,
+        "sd": 0.007323,
+        "ci95_low": 0.877629,
+        "ci95_high": 0.914017,
+        "cv_percent": 0.818
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 767.985,
+        "sd": 555.885867,
+        "ci95_low": -613.023498,
+        "ci95_high": 2148.993498,
+        "cv_percent": 72.382
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 5.359,
+        "sd": 6.604759,
+        "ci95_low": -11.049454,
+        "ci95_high": 21.767454,
+        "cv_percent": 123.246
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 3.1367,
+        "sd": 3.843794,
+        "ci95_low": -6.412585,
+        "ci95_high": 12.685985,
+        "cv_percent": 122.543
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 3.705167,
+        "sd": 4.182277,
+        "ci95_low": -6.685023,
+        "ci95_high": 14.095356,
+        "cv_percent": 112.877
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.895823,
+        "sd": 0.007323,
+        "ci95_low": 0.877629,
+        "ci95_high": 0.914017,
+        "cv_percent": 0.818
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 768.890667,
+        "sd": 554.92282,
+        "ci95_low": -609.725298,
+        "ci95_high": 2147.506632,
+        "cv_percent": 72.172
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "16G",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 5.287333,
+        "sd": 6.480661,
+        "ci95_low": -10.81282,
+        "ci95_high": 21.387487,
+        "cv_percent": 122.57
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 831003.666667,
+        "sd": 98678.629948,
+        "ci95_low": 585852.575943,
+        "ci95_high": 1076154.75739,
+        "cv_percent": 11.875
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 24.835433,
+        "sd": 5.037381,
+        "ci95_low": 12.320875,
+        "ci95_high": 37.349992,
+        "cv_percent": 20.283
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 149.0641,
+        "sd": 5.942462,
+        "ci95_low": 134.301014,
+        "ci95_high": 163.827186,
+        "cv_percent": 3.987
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 3948810240.0,
+        "sd": 65565300.202151,
+        "ci95_low": 3785923859.567632,
+        "ci95_high": 4111696620.432368,
+        "cv_percent": 1.66
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.90374,
+        "sd": 0.00583,
+        "ci95_low": 0.889257,
+        "ci95_high": 0.918223,
+        "cv_percent": 0.645
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 41.309,
+        "sd": 7.811258,
+        "ci95_low": 21.903193,
+        "ci95_high": 60.714807,
+        "cv_percent": 18.909
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 41.657,
+        "sd": 8.448188,
+        "ci95_low": 20.668844,
+        "ci95_high": 62.645156,
+        "cv_percent": 20.28
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 2118.833333,
+        "sd": 1684.198088,
+        "ci95_low": -2065.284328,
+        "ci95_high": 6302.950994,
+        "cv_percent": 79.487
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 4.465648,
+        "sd": 0.148418,
+        "ci95_low": 4.096928,
+        "ci95_high": 4.834368,
+        "cv_percent": 3.324
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 7.592367,
+        "sd": 11.570479,
+        "ci95_low": -21.152615,
+        "ci95_high": 36.337349,
+        "cv_percent": 152.396
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 7.982867,
+        "sd": 11.591405,
+        "ci95_low": -20.814104,
+        "ci95_high": 36.779838,
+        "cv_percent": 145.204
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.90374,
+        "sd": 0.00583,
+        "ci95_low": 0.889257,
+        "ci95_high": 0.918223,
+        "cv_percent": 0.645
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 743.545667,
+        "sd": 602.712792,
+        "ci95_low": -753.796752,
+        "ci95_high": 2240.888085,
+        "cv_percent": 81.059
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 12.739667,
+        "sd": 19.403594,
+        "ci95_low": -35.465424,
+        "ci95_high": 60.944758,
+        "cv_percent": 152.308
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 7.592233,
+        "sd": 11.571025,
+        "ci95_low": -21.154107,
+        "ci95_high": 36.338574,
+        "cv_percent": 152.406
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 7.981267,
+        "sd": 11.592883,
+        "ci95_low": -20.819376,
+        "ci95_high": 36.781909,
+        "cv_percent": 145.251
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "cv_percent": null
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.90374,
+        "sd": 0.00583,
+        "ci95_low": 0.889257,
+        "ci95_high": 0.918223,
+        "cv_percent": 0.645
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 743.852667,
+        "sd": 602.929001,
+        "ci95_low": -754.026888,
+        "ci95_high": 2241.732222,
+        "cv_percent": 81.055
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "8G",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 12.739,
+        "sd": 19.405035,
+        "ci95_low": -35.469669,
+        "ci95_high": 60.947669,
+        "cv_percent": 152.328
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 809316.666667,
+        "sd": 19447.244903,
+        "ci95_low": 761003.133107,
+        "ci95_high": 857630.200227,
+        "cv_percent": 2.403
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 25.478,
+        "sd": 7.625289,
+        "ci95_low": 6.534202,
+        "ci95_high": 44.421798,
+        "cv_percent": 29.929
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 171.750933,
+        "sd": 34.780467,
+        "ci95_low": 85.34449,
+        "ci95_high": 258.157377,
+        "cv_percent": 20.251
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 4023477589.333333,
+        "sd": 68282266.780325,
+        "ci95_low": 3853841345.020069,
+        "ci95_high": 4193113833.646598,
+        "cv_percent": 1.697
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.900417,
+        "sd": 0.005709,
+        "ci95_low": 0.886233,
+        "ci95_high": 0.914601,
+        "cv_percent": 0.634
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 41.337,
+        "sd": 10.570408,
+        "ci95_low": 15.076531,
+        "ci95_high": 67.597469,
+        "cv_percent": 25.571
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "cold",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 42.755333,
+        "sd": 12.823998,
+        "ci95_low": 10.896185,
+        "ci95_high": 74.614482,
+        "cv_percent": 29.994
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "concurrency",
+      "metric": "qps_c8",
+      "stats": {
+        "n": 3,
+        "mean": 2389.746667,
+        "sd": 1580.563739,
+        "ci95_low": -1536.908222,
+        "ci95_high": 6316.401555,
+        "cv_percent": 66.139
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "memory",
+      "metric": "cgroup_gb",
+      "stats": {
+        "n": 3,
+        "mean": 4.294204,
+        "sd": 0.000113,
+        "ci95_low": 4.293924,
+        "ci95_high": 4.294484,
+        "cv_percent": 0.003
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 29803.666667,
+        "sd": 25851.913398,
+        "ci95_low": -34421.229546,
+        "ci95_high": 94028.562879,
+        "cv_percent": 86.741
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 5.3085,
+        "sd": 3.885442,
+        "ci95_low": -4.344252,
+        "ci95_high": 14.961252,
+        "cv_percent": 73.193
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 16.562633,
+        "sd": 14.04179,
+        "ci95_low": -18.321922,
+        "ci95_high": 51.447189,
+        "cv_percent": 84.78
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 144168277.333333,
+        "sd": 123504646.050665,
+        "ci95_low": -162659033.755736,
+        "ci95_high": 450995588.422403,
+        "cv_percent": 85.667
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.900417,
+        "sd": 0.005709,
+        "ci95_low": 0.886233,
+        "ci95_high": 0.914601,
+        "cv_percent": 0.634
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 435.434667,
+        "sd": 519.705062,
+        "ci95_low": -855.688476,
+        "ci95_high": 1726.557809,
+        "cv_percent": 119.353
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_first",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 8.931,
+        "sd": 6.542095,
+        "ci95_low": -7.321776,
+        "ci95_high": 25.183776,
+        "cv_percent": 73.252
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "major_faults",
+      "stats": {
+        "n": 3,
+        "mean": 38.666667,
+        "sd": 36.692415,
+        "ci95_low": -52.489702,
+        "ci95_high": 129.823036,
+        "cv_percent": 94.894
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "mean_ms",
+      "stats": {
+        "n": 3,
+        "mean": 4.0618,
+        "sd": 2.753024,
+        "ci95_low": -2.777642,
+        "ci95_high": 10.901242,
+        "cv_percent": 67.778
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "p99_ms",
+      "stats": {
+        "n": 3,
+        "mean": 4.8616,
+        "sd": 3.101792,
+        "ci95_low": -2.844299,
+        "ci95_high": 12.567499,
+        "cv_percent": 63.802
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "read_bytes",
+      "stats": {
+        "n": 3,
+        "mean": 34790058.666667,
+        "sd": 50865791.429932,
+        "ci95_low": -91577770.4793,
+        "ci95_high": 161157887.812634,
+        "cv_percent": 146.208
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "recall_at_k",
+      "stats": {
+        "n": 3,
+        "mean": 0.900417,
+        "sd": 0.005709,
+        "ci95_low": 0.886233,
+        "ci95_high": 0.914601,
+        "cv_percent": 0.634
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "throughput_qps",
+      "stats": {
+        "n": 3,
+        "mean": 481.006,
+        "sd": 525.855174,
+        "ci95_low": -825.3961,
+        "ci95_high": 1787.4081,
+        "cv_percent": 109.324
+      }
+    },
+    {
+      "system": "qdrant_mmap",
+      "limit": "4G",
+      "phase": "steady_last",
+      "metric": "wall_s",
+      "stats": {
+        "n": 3,
+        "mean": 6.84,
+        "sd": 4.630962,
+        "ci95_low": -4.664877,
+        "ci95_high": 18.344877,
+        "cv_percent": 67.704
+      }
+    }
+  ],
+  "issues": []
+}

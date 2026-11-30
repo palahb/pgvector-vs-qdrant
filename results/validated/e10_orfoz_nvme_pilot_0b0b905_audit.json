@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T20:01:45.062848+00:00",
+  "root": "../artifacts/truba-experiments/E10/0b0b905/orfoz-pilot",
+  "verdict": "validated",
+  "summary": {
+    "result_files": 3,
+    "errors": 0,
+    "warnings": 0,
+    "experiments": {
+      "task_0000_7105407": 1,
+      "task_0001_7105416": 1,
+      "task_0002_7086040": 1
+    },
+    "engines": {
+      "pg": 2,
+      "qdrant": 1
+    },
+    "statuses": {
+      "ok": 3
+    }
+  },
+  "issues": {},
+  "files": [
+    {
+      "path": "task_0000_7105407/qdrant_rep1_qdrant_mmap_2G/result.json",
+      "sha256": "98a8a01daf7d6ebfadea88ddf2d9a10d209e63045f2300217eb7a98d7c381aed",
+      "experiment_id": "E10_memory_limits-orfoz-nvme-pilot-t0000-a1-r00-qdrant",
+      "experiment": "task_0000_7105407",
+      "engine": "qdrant",
+      "status": "ok",
+      "slurm_job_id": "7105407",
+      "raw_npz_size_bytes": 85457,
+      "raw_array_count": 8
+    },
+    {
+      "path": "task_0001_7105416/pg_rep1_pg_sb1G_2G/result.json",
+      "sha256": "c0c205c40bcdd2425daee2265c6645ffd9cb97f89028823ea8e192cdd4373a80",
+      "experiment_id": "E10_memory_limits-orfoz-nvme-pilot-t0001-a1-r00-pg",
+      "experiment": "task_0001_7105416",
+      "engine": "pg",
+      "status": "ok",
+      "slurm_job_id": "7105416",
+      "raw_npz_size_bytes": 363812,
+      "raw_array_count": 8
+    },
+    {
+      "path": "task_0002_7086040/pg_rep1_pg_sbq_2G/result.json",
+      "sha256": "c0bc759367c371ece7c88c434a3f8544992529df0b436773fdea4f1626f526cf",
+      "experiment_id": "E10_memory_limits-orfoz-nvme-pilot-t0002-a1-r00-pg",
+      "experiment": "task_0002_7086040",
+      "engine": "pg",
+      "status": "ok",
+      "slurm_job_id": "7086040",
+      "raw_npz_size_bytes": 229346,
+      "raw_array_count": 8
+    }
+  ]
+}
