@@ -26,7 +26,7 @@ def sh(cmd):
 def storage_evidence(jobs):
     out = {}
     for job in jobs:
-        text = sh(f"cat /arf/scratch/endemir/rag_bench/logs/rb_storage_p_{job}.out")
+        text = sh(f"cat /arf/scratch/endemir/rag_bench/logs/rb_storage_o_{job}.out")
         node = next(l for l in text.splitlines() if l.startswith("node=")).split()[0].split("=")[1]
         root_src = ""
         lines = text.splitlines()
@@ -81,7 +81,7 @@ def main():
                                     "tracked_summary": "results/derived/e10_orfoz_nvme_full_0b0b905_summary.md"}
         if storage is not None:
             used = sorted({t["node"] for t in tasks})
-            manifest["storage"] = {n: storage.get(n, "not checked") for n in used}
+            manifest["storage"] = {n: storage.get(n, "check pending (job queued)") for n in used}
         out = REPO / f"data-manifests/e10_orfoz_nvme_{stage}_0b0b905.json"
         out.write_text(json.dumps(manifest, indent=2) + "\n")
         print("wrote", out.relative_to(REPO), "files", len(files))

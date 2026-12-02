@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "experiment_id": "E10_memory_limits_orfoz_nvme_full",
+  "code_commit": "0b0b905c9fca9aa0350d4a392440394aa7a9a066",
+  "platform": {
+    "partition": "orfoz",
+    "node_shape": "2 sockets x 56 cores, SMT off, 256 GB (scontrol show node orfoz211)",
+    "request": "-c 112 --mem=230G",
+    "storage_note": "NVMe on orfoz183 (docs/STORAGE_CHECK.md); every node used is checked in `storage`"
+  },
+  "purpose": "E10 memory-limit matrix repeated on the orfoz partition (NVMe), same commit, configs and seeds as the hamsi set; a separate platform, never pooled with hamsi",
+  "config": {
+    "path": "configs/examples/e10_orfoz_nvme_full.json",
+    "sha256": "c89e5817c0ad8a41573945a6f543b04ca8809a22d717de61b01b011f27df2751",
+    "generator": "scripts/make_e10_orfoz_config.py"
+  },
+  "gates": {
+    "smoke": "E10 smoke of commit 0b0b905 (job 7008296)",
+    "pilot": "E10_memory_limits-pilot-0b0b905c-0b300a95 (hamsi); the orfoz pilot ran alongside the full array as a canary"
+  },
+  "slurm_jobs": {
+    "array": "7086042"
+  },
+  "submission": "E10_memory_limits-orfoz-nvme-full",
+  "remote_root": "/arf/scratch/endemir/rag_bench/results/E10_memory_limits/full/E10_memory_limits-orfoz-nvme-full",
+  "workspace_root": "../artifacts/truba-experiments/E10/0b0b905/orfoz-full",
+  "artifact_tree": {
+    "file_count": 180,
+    "sorted_file_sha256_manifest_sha256": "6c4b49dcc8909b1e3bca20f19c3ad18fed42b69cbf0f40d42200e710b2d632a9"
+  },
+  "planned_tasks": 36,
+  "executed": {
+    "started": 36,
+    "completed_ok": 36
+  },
+  "tasks": [
+    {
+      "slurm": "7086042_0",
+      "state": "COMPLETED",
+      "elapsed": "00:05:13",
+      "node": "orfoz198",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_1",
+      "state": "COMPLETED",
+      "elapsed": "00:06:13",
+      "node": "orfoz324",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_2",
+      "state": "COMPLETED",
+      "elapsed": "00:05:28",
+      "node": "orfoz198",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_3",
+      "state": "COMPLETED",
+      "elapsed": "00:04:24",
+      "node": "orfoz198",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_4",
+      "state": "COMPLETED",
+      "elapsed": "00:05:33",
+      "node": "orfoz198",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_5",
+      "state": "COMPLETED",
+      "elapsed": "00:05:10",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_6",
+      "state": "COMPLETED",
+      "elapsed": "00:04:19",
+      "node": "orfoz198",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_7",
+      "state": "COMPLETED",
+      "elapsed": "00:06:13",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_8",
+      "state": "COMPLETED",
+      "elapsed": "00:07:29",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_9",
+      "state": "COMPLETED",
+      "elapsed": "00:04:14",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_10",
+      "state": "COMPLETED",
+      "elapsed": "00:12:50",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_11",
+      "state": "COMPLETED",
+      "elapsed": "00:10:59",
+      "node": "orfoz257",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_12",
+      "state": "COMPLETED",
+      "elapsed": "00:03:59",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_13",
+      "state": "COMPLETED",
+      "elapsed": "00:05:20",
+      "node": "orfoz257",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_14",
+      "state": "COMPLETED",
+      "elapsed": "00:05:05",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_15",
+      "state": "COMPLETED",
+      "elapsed": "00:04:17",
+      "node": "orfoz257",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_16",
+      "state": "COMPLETED",
+      "elapsed": "00:05:10",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_17",
+      "state": "COMPLETED",
+      "elapsed": "00:05:22",
+      "node": "orfoz257",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_18",
+      "state": "COMPLETED",
+      "elapsed": "00:04:38",
+      "node": "orfoz176",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_19",
+      "state": "COMPLETED",
+      "elapsed": "00:05:44",
+      "node": "orfoz315",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_20",
+      "state": "COMPLETED",
+      "elapsed": "00:08:13",
+      "node": "orfoz210",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_21",
+      "state": "COMPLETED",
+      "elapsed": "00:04:23",
+      "node": "orfoz210",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_22",
+      "state": "COMPLETED",
+      "elapsed": "00:10:59",
+      "node": "orfoz169",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_23",
+      "state": "COMPLETED",
+      "elapsed": "00:12:55",
+      "node": "orfoz210",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_24",
+      "state": "COMPLETED",
+      "elapsed": "00:04:33",
+      "node": "orfoz169",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_25",
+      "state": "COMPLETED",
+      "elapsed": "00:05:43",
+      "node": "orfoz209",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_26",
+      "state": "COMPLETED",
+      "elapsed": "00:05:25",
+      "node": "orfoz210",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_27",
+      "state": "COMPLETED",
+      "elapsed": "00:07:02",
+      "node": "orfoz209",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_28",
+      "state": "COMPLETED",
+      "elapsed": "00:05:38",
+      "node": "orfoz210",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_29",
+      "state": "COMPLETED",
+      "elapsed": "00:05:44",
+      "node": "orfoz209",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_30",
+      "state": "COMPLETED",
+      "elapsed": "00:05:34",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_31",
+      "state": "COMPLETED",
+      "elapsed": "00:07:37",
+      "node": "orfoz209",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_32",
+      "state": "COMPLETED",
+      "elapsed": "00:07:25",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_33",
+      "state": "COMPLETED",
+      "elapsed": "00:06:55",
+      "node": "orfoz209",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_34",
+      "state": "COMPLETED",
+      "elapsed": "00:12:51",
+      "node": "orfoz320",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086042_35",
+      "state": "COMPLETED",
+      "elapsed": "00:15:47",
+      "node": "orfoz209",
+      "exit_code": "0:0"
+    }
+  ],
+  "excluded_from_analysis": [],
+  "result_audit": {
+    "verdict": "validated",
+    "result_files": 36,
+    "errors": 0,
+    "warnings": 0,
+    "strict_warnings": true,
+    "tracked_report": "results/validated/e10_orfoz_nvme_full_0b0b905_audit.json"
+  },
+  "analysis": {
+    "verdict": "valid",
+    "results_read": 36,
+    "cells_with_data": 12,
+    "cells_missing": [],
+    "tracked_json": "results/derived/e10_orfoz_nvme_full_0b0b905_analysis.json",
+    "tracked_summary": "results/derived/e10_orfoz_nvme_full_0b0b905_summary.md"
+  },
+  "storage": {
+    "orfoz169": "check pending (job queued)",
+    "orfoz176": "check pending (job queued)",
+    "orfoz198": {
+      "job": "7114919",
+      "tmp_source": "/dev/nvme0n1p3",
+      "rotational": {
+        "loop0": "0",
+        "loop1": "0",
+        "loop10": "0",
+        "loop11": "0",
+        "loop2": "0",
+        "loop3": "0",
+        "loop4": "0",
+        "loop5": "0",
+        "loop6": "0",
+        "loop7": "0",
+        "loop8": "0",
+        "loop9": "0",
+        "nvme0n1": "0"
+      },
+      "has_nvme_device": true
+    },
+    "orfoz209": "check pending (job queued)",
+    "orfoz210": {
+      "job": "7114921",
+      "tmp_source": "/dev/nvme0n1p3",
+      "rotational": {
+        "nvme0n1": "0"
+      },
+      "has_nvme_device": true
+    },
+    "orfoz257": "check pending (job queued)",
+    "orfoz315": "check pending (job queued)",
+    "orfoz320": {
+      "job": "7114924",
+      "tmp_source": "/dev/nvme0n1p3",
+      "rotational": {
+        "nvme0n1": "0"
+      },
+      "has_nvme_device": true
+    },
+    "orfoz324": "check pending (job queued)"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "experiment_id": "E10_memory_limits_orfoz_nvme_pilot",
+  "code_commit": "0b0b905c9fca9aa0350d4a392440394aa7a9a066",
+  "platform": {
+    "partition": "orfoz",
+    "node_shape": "2 sockets x 56 cores, SMT off, 256 GB (scontrol show node orfoz211)",
+    "request": "-c 112 --mem=230G",
+    "storage_note": "NVMe on orfoz183 (docs/STORAGE_CHECK.md); every node used is checked in `storage`"
+  },
+  "purpose": "E10 memory-limit matrix repeated on the orfoz partition (NVMe), same commit, configs and seeds as the hamsi set; a separate platform, never pooled with hamsi",
+  "config": {
+    "path": "configs/examples/e10_orfoz_nvme_pilot.json",
+    "sha256": "f8ac15a8262dffd6803ed54c537ddba246024255295478ba9b9fd256911ee538",
+    "generator": "scripts/make_e10_orfoz_config.py"
+  },
+  "gates": {
+    "smoke": "E10 smoke of commit 0b0b905 (job 7008296)",
+    "pilot": "E10_memory_limits-pilot-0b0b905c-0b300a95 (hamsi); the orfoz pilot ran alongside the full array as a canary"
+  },
+  "slurm_jobs": {
+    "array": "7086040"
+  },
+  "submission": "E10_memory_limits-orfoz-nvme-pilot",
+  "remote_root": "/arf/scratch/endemir/rag_bench/results/E10_memory_limits/pilot/E10_memory_limits-orfoz-nvme-pilot",
+  "workspace_root": "../artifacts/truba-experiments/E10/0b0b905/orfoz-pilot",
+  "artifact_tree": {
+    "file_count": 15,
+    "sorted_file_sha256_manifest_sha256": "a6d4d6c9e3f9b3fddadfd4396b73e4f1582f3e40f899a2d1aa01eb6937350fe9"
+  },
+  "planned_tasks": 3,
+  "executed": {
+    "started": 3,
+    "completed_ok": 3
+  },
+  "tasks": [
+    {
+      "slurm": "7086040_0",
+      "state": "COMPLETED",
+      "elapsed": "00:01:10",
+      "node": "orfoz198",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086040_1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:50",
+      "node": "orfoz198",
+      "exit_code": "0:0"
+    },
+    {
+      "slurm": "7086040_2",
+      "state": "COMPLETED",
+      "elapsed": "00:00:53",
+      "node": "orfoz198",
+      "exit_code": "0:0"
+    }
+  ],
+  "excluded_from_analysis": [],
+  "result_audit": {
+    "verdict": "validated",
+    "result_files": 3,
+    "errors": 0,
+    "warnings": 0,
+    "strict_warnings": true,
+    "tracked_report": "results/validated/e10_orfoz_nvme_pilot_0b0b905_audit.json"
+  },
+  "storage": {
+    "orfoz198": {
+      "job": "7114919",
+      "tmp_source": "/dev/nvme0n1p3",
+      "rotational": {
+        "loop0": "0",
+        "loop1": "0",
+        "loop10": "0",
+        "loop11": "0",
+        "loop2": "0",
+        "loop3": "0",
+        "loop4": "0",
+        "loop5": "0",
+        "loop6": "0",
+        "loop7": "0",
+        "loop8": "0",
+        "loop9": "0",
+        "nvme0n1": "0"
+      },
+      "has_nvme_device": true
+    }
+  }
+}
