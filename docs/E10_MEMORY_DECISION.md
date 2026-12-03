@@ -35,3 +35,8 @@ The default above (leave the 4 GB cells as "did not finish") rested on two assum
 2. **Set 2, `orfoz`:** a separate set with the whole E10 matrix on NVMe, reported in its own table as another platform. Cut line: cells that do not finish by 9 December are dropped, and what is left stays labelled "HDD, worst case".
 3. Submission of either set waits for the author's `/goal` for G13 and G14.
 
+## Result (30 November to 3 December)
+
+Both sets finished with a clean strict audit. Set 1: the six pgvector 4 GB tasks took 2.8 to 3.6 h; 2.3 s (1 GB buffers) and 2.2 s (buffers = limit/4) per query at steady state (`docs/E10_4G_RERUN.md`). Set 2, orfoz (NVMe): 36 of 36 tasks; pgvector at 4 GB about 100 ms, at 8 GB 36 ms (quarter-limit arm)
+(`docs/E10_ORFOZ_NVME.md`, `docs/E10_ORFOZ_CHECKS.md`). Both are in the paper (Section Memory Pressure, `tab:caps`, `tab:caps_nvme`).
+
