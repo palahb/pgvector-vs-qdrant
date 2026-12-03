@@ -60,7 +60,7 @@ def main() -> int:
     code, head = sh("git", "rev-parse", "HEAD")
     code, remote = sh("git", "rev-parse", f"origin/{branch}")
     record("branch pushed", head == remote, f"{branch} at {head[:7]}, origin at {remote[:7]}")
-    for tag in ("harness-v1", "analysis-v1", "analysis-v2"):
+    for tag in ("harness-v1", "analysis-v1", "analysis-v2", "analysis-v3"):
         code, local = sh("git", "rev-parse", f"{tag}^{{commit}}")
         code2, remote_tag = sh("git", "ls-remote", "--tags", "origin", f"{tag}^{{}}")
         record(f"tag {tag}", code == 0 and local[:40] in remote_tag, f"{local[:7]} local; remote {remote_tag.split()[0][:7] if remote_tag else 'missing'}")

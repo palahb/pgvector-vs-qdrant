@@ -30,8 +30,8 @@ the checklist below.
 
 ## What guards the content (also facts)
 
-- `make verify-paper` regenerates the analyses from the raw results, checks the sections written from analysis files verbatim, recomputes the 27 headline
-  numbers and the cells of the nine hand-typed result tables, and runs the tests (`docs/TAG_POLICY.md`). Its first run of the table check found four numbers that had been
+- `make verify-paper` regenerates the analyses from the raw results, checks the sections written from analysis files verbatim, recomputes the 35 headline
+  numbers and the cells of the ten hand-typed result tables, and runs the tests (`docs/TAG_POLICY.md`). Its first run of the table check found four numbers that had been
   copied from rounded displays; they were corrected.
 - Every number in the Results sections comes from a result set that passed the strict
   validator (`analysis/validate_results.py`) with zero errors and zero warnings, and each set

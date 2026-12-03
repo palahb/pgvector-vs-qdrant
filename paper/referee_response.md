@@ -16,7 +16,7 @@ latency and CPU-per-query results. Following the supervisor's answer of 17 Novem
 and the manuscript now also contains a profile and counter decomposition (E19), a test of half-precision and int8 storage (E20), of a connection pooler (E21), of
 Poisson open-loop load (E22) and a sensitivity analysis of ranking quality (E23). Filtered and hybrid search, mixed read/write load, more than eight cores, other PostgreSQL
 extensions, a second embedding model and the 10M scale (parts of M8, M9, M10 and the freshness items) are listed as future work. The manuscript is regenerated from the raw results with
-`make verify-paper` (tags `harness-v1` and `analysis-v2`, `docs/TAG_POLICY.md`).
+`make verify-paper` (tags `harness-v1` and `analysis-v3`, `docs/TAG_POLICY.md`).
 
 ## Major comments
 

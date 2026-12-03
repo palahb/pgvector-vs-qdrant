@@ -45,5 +45,5 @@ Bu belge hocaya gidecek özetin gerekçesidir. Her satırın kanıtı depoda: ma
 ## 5. Tekrar üretilebilirlik
 
 * Her deneyin manifesti: üreten commit, job'lar, node'lar, dosya özetleri (`tab:commits`).
-* Etiketler: `harness-v1` (son harness değişikliği), `analysis-v2` (analiz araçları). `make verify-paper`: 18 analizi ham sonuçtan yeniden üretir, üreteçle yazılmış bölümleri, 27 başlık sayıyı ve 9 tablonun hücrelerini denetler, testleri çalıştırır; etikette 30 adımın hepsi geçiyor.
+* Etiketler: `harness-v1` (son harness değişikliği), `analysis-v3` (analiz araçları). `make verify-paper`: 20 analizi ham sonuçtan yeniden üretir, üreteçle yazılmış bölümleri, 35 başlık sayıyı ve 10 tablonun hücrelerini denetler, testleri çalıştırır; etikette 32 adımın hepsi geçiyor.
 * **Sınır:** üreteci olmayan bölümlerin nesir içindeki sayıları (başlık sayıları hariç) elle kopyalanmıştır ve otomatik denetlenmez; E1–E5 komit ve seed taşımaz.

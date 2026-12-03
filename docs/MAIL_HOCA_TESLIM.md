@@ -9,7 +9,7 @@ Gönderen: Burak. Bu dosya bir taslaktır; göndermek ve metni değiştirmek siz
 Hocam merhaba,
 
 17 Kasım cevabınızdaki karara göre çalıştım ve makalenin tam taslağı hazır. Metin, kodlar ve ham sonuçların özetleri şu branch'te:
-https://github.com/palahb/pgvector-vs-qdrant/tree/paper-full-revision (etiketler `harness-v1` ve `analysis-v2`). Makale Elsevier şablonunda (`paper/main.tex`), hedef Information Systems.
+https://github.com/palahb/pgvector-vs-qdrant/tree/paper-full-revision (etiketler `harness-v1` ve `analysis-v3`). Makale Elsevier şablonunda (`paper/main.tex`), hedef Information Systems.
 
 **Önce bir düzeltme.** Daha önce yazdığım mailde "qrels elimizde" demiştim; bunu referee raporundan almıştım ve doğrulamamıştım. O sırada qrels diskte yoktu. Sonradan indirdim ve ölçtüm.
 
