@@ -5,8 +5,8 @@ A clean audit says the files are well-formed; the checks below ask whether the n
 
 ## 1. Is it NVMe on every node?
 
-Direct check (`bench/slurm/storage_check_part.sbatch` pinned with `-w`): orfoz198, orfoz210 and orfoz320 have an NVMe device (Micron 7450, 894 GB) and `/` is on it. The other six nodes (169, 176, 209, 257, 315, 324) are queued
-(jobs 7114917, 7114918, 7114920, 7114922, 7114923, 7114925; Slurm estimates 3 to 5 December, two with none); the manifest says "check pending" for them.
+Direct check (`bench/slurm/storage_check_part.sbatch` pinned with `-w`): orfoz198, orfoz209 (the node with the odd CPU layout, point 2; checked 3 December), orfoz210 and orfoz320 have an NVMe device (Micron 7450, 894 GB) and `/` is on it. The other five nodes (169, 176, 257, 315, 324) are queued
+(jobs 7114917, 7114918, 7114922, 7114923, 7114925; no start estimate that holds); the manifest says "check pending" for them.
 Indirect evidence for all nine nodes: the twelve tasks of the two disk-sensitive pgvector arms (8 GB and 4 GB limit) ran in 4 to 140 ms per query on nine different nodes, against 636 to 2,268 ms on the rotational disks of hamsi. A rotational node would show up as one
 of hundreds of milliseconds. The paper labels the set "orfoz, NVMe" and states that three nodes were checked directly.
 

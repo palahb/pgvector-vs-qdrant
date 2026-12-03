@@ -327,7 +327,14 @@
       },
       "has_nvme_device": true
     },
-    "orfoz209": "check pending (job queued)",
+    "orfoz209": {
+      "job": "7114920",
+      "tmp_source": "/dev/nvme0n1p3",
+      "rotational": {
+        "nvme0n1": "0"
+      },
+      "has_nvme_device": true
+    },
     "orfoz210": {
       "job": "7114921",
       "tmp_source": "/dev/nvme0n1p3",
