@@ -36,6 +36,7 @@ def analyze(root: Path, expected_passes: int = 3, expected_cells=None) -> dict[s
         expected_cells = [(s, l) for l in EXPECTED_LIMITS for s in EXPECTED_SYSTEMS]
     results = [json.loads(path.read_text()) for path in sorted(root.glob("**/result.json"))]
     cells: dict[tuple[str, str, str, str], list[float]] = defaultdict(list)
+    by_rep: dict[tuple[str, str, str, str], dict[str, float]] = defaultdict(dict)
     included: dict[tuple[str, str], set[str]] = defaultdict(set)
     excluded: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
@@ -56,17 +57,22 @@ def analyze(root: Path, expected_passes: int = 3, expected_cells=None) -> dict[s
             issues.append({"experiment_id": experiment, "problem": "not_fully_indexed"})
         included[(system, limit)].add(rep)
         cold, steady = passes[0], passes[1:]
+
+        def add(key: tuple[str, str, str, str], value: float) -> None:
+            cells[key].append(value)
+            by_rep[key][rep] = value
+
         for metric in PASS_METRICS:
             if isinstance(cold.get(metric), (int, float)):
-                cells[(system, limit, "cold", metric)].append(float(cold[metric]))
+                add((system, limit, "cold", metric), float(cold[metric]))
             values = [p[metric] for p in steady if isinstance(p.get(metric), (int, float))]
             if values:
-                cells[(system, limit, "steady_last", metric)].append(float(values[-1]))
-                cells[(system, limit, "steady_first", metric)].append(float(values[0]))
+                add((system, limit, "steady_last", metric), float(values[-1]))
+                add((system, limit, "steady_first", metric), float(values[0]))
         for row in (run or {}).get("concurrency", []):
-            cells[(system, limit, "concurrency", f"qps_c{row['clients']}")].append(float(row["throughput_qps"]))
+            add((system, limit, "concurrency", f"qps_c{row['clients']}"), float(row["throughput_qps"]))
         if run.get("server_cgroup_memory_bytes") is not None:
-            cells[(system, limit, "memory", "cgroup_gb")].append(run["server_cgroup_memory_bytes"] / 1e9)
+            add((system, limit, "memory", "cgroup_gb"), run["server_cgroup_memory_bytes"] / 1e9)
     aggregates = []
     for key in sorted(cells, key=lambda k: (k[0], LIMIT_ORDER.get(k[1], 9), k[2], k[3])):
         system, limit, phase, metric = key
@@ -74,7 +80,8 @@ def analyze(root: Path, expected_passes: int = 3, expected_cells=None) -> dict[s
         stats = interval(values)
         mean = statistics.mean(values)
         stats["cv_percent"] = round(100 * statistics.stdev(values) / mean, 3) if len(values) > 1 and mean else None
-        aggregates.append({"system": system, "limit": limit, "phase": phase, "metric": metric, "stats": stats})
+        aggregates.append({"system": system, "limit": limit, "phase": phase, "metric": metric, "stats": stats,
+                           "by_rep": {r: round(v, 6) for r, v in sorted(by_rep[key].items())}})
     cell_list = [{"system": s, "limit": l, "reps": sorted(r)} for (s, l), r in sorted(
         included.items(), key=lambda kv: (kv[0][0], LIMIT_ORDER.get(kv[0][1], 9)))]
     for cell in cell_list:

@@ -59,16 +59,16 @@ extensions, a second embedding model and the 10M scale (parts of M8, M9, M10 and
   baseline upload at 1M, but Qdrant with tuned ingestion is 1.4x faster than logged pgvector.
 - Search-side levers named by the referee: halfvec storage (E20) and a connection pooler (E21) are now measured (see the section of new commitments). Huge pages were not measured.
 
-### M4 — Rotational disk and WAL: partly addressed
+### M4 — Rotational disk and WAL: partly addressed (builds stay on the spinning disk; the memory experiment was repeated on NVMe, see M5)
 
 - Evidence: E9.
 - WAL, checkpoint and write volume are recorded per phase. At 1M the load writes 4.6 GB of
   WAL and the final checkpoint writes 13.9 GB in 80 s (about 175 MB/s, matching the measured
   167 MB/s of the disk). With an unlogged table the load takes 22 s instead of 93 s and
   scales linearly. The 1M load is therefore limited by logging to the spinning disk.
-- Not done: builds on NVMe. The nodes we used (two `hamsi` nodes, one `barbun` node, `smp`) have a single rotational disk and no NVMe device (`docs/STORAGE_CHECK.md`); the only other storage on a `hamsi` node is a 93 GB `tmpfs` in memory, which would remove the disk rather than test a faster one. The `orfoz` partition has NVMe (one node checked) with a different processor, so a repetition there is a separate platform. Build times are labelled as specific to this disk (a worst case), and the paper says so.
+- Builds on NVMe: not done. The nodes we used for them (two `hamsi` nodes, one `barbun` node, `smp`) have a single rotational disk and no NVMe device (`docs/STORAGE_CHECK.md`); the only other storage on a `hamsi` node is a 93 GB `tmpfs` in memory, which would remove the disk rather than test a faster one. The `orfoz` partition has NVMe (one node checked) with a different processor, so a repetition there is a separate platform. Build times are labelled as specific to this disk (a worst case), and the paper says so.
 
-### M5 — Memory working set: addressed, with one incomplete cell group
+### M5 — Memory working set: addressed, also on NVMe
 
 - Evidence: E10 (`data-manifests/e10_full_0b0b905.json`), 30 usable results (strict audit
   clean), 1M vectors, ef=128.
@@ -84,9 +84,14 @@ extensions, a second embedding model and the 10M scale (parts of M8, M9, M10 and
   settled to 1.2-1.4 ms in two of three repetitions and was still at 35 ms in the third.
 - The "Qdrant tolerates tighter limits" claim is replaced by these results in the Memory
   section, Discussion, Threats and Conclusion.
-- NVMe: not done. The nodes we used have none; the `orfoz` partition has (`docs/STORAGE_CHECK.md`), but no experiment was repeated there (see M4). The decision against the supervisor's criterion is `docs/E10_MEMORY_DECISION.md`. pgvector's 4 GB arms did not finish within the 3 h job limit (tasks 10
-  and 11 killed; the other four 4 GB pgvector tasks were cancelled before they started), so
-  that comparison is incomplete and is reported as such.
+- 4 GB pgvector: the first run, with a 3 h job limit that we had set ourselves, did not finish (the partition allows 3 days). The six jobs were run again with a 48 h limit on the same commit and configuration
+  (`data-manifests/e10_4g_rerun_0b0b905.json`, strict audit clean) and finished in 2.8 to 3.6 h: pgvector needs 2.3 s (1 GB buffers) and 2.2 s (buffers = limit/4) per query at steady state, 0.4 to 0.5 queries per second;
+  every pass reads 17 to 21 GB from the disk.
+- NVMe (the supervisor's suggestion of 17 November): the whole matrix was run again on the `orfoz` partition (`data-manifests/e10_orfoz_nvme_full_0b0b905.json`, 36 of 36 tasks, strict audit clean),
+  same commit, configuration and seeds, as a separate platform (112 cores, a different processor), never pooled with the `hamsi` set. pgvector at 8 GB needs 36 ms and at 4 GB about 100 ms per query, 21 to 33 times less than on the disk; the memory-resident cells
+  differ by 1.2 to 1.7 times between the platforms. The order of the systems is the same. Limits, stated in the paper and in `docs/E10_ORFOZ_CHECKS.md`: four of the nine `orfoz` nodes were checked directly for NVMe; one node had a different CPU layout;
+  five of twelve Qdrant runs had slow steady passes that we cannot explain; the pgvector 1 GB-buffer arm at 8 GB is at a capacity threshold (20.5, 4.0 and 35.7 ms).
+- The decision record is `docs/E10_MEMORY_DECISION.md`.
 
 ### M6 — Internal inconsistencies: addressed
 

@@ -130,15 +130,43 @@ def _lat(x: float) -> str:
     return rnd(x, 2) if x < 10 else (rnd(x, 1) if x < 100 else rnd(x, 0))
 
 
-def expected_caps(d: Data) -> list[list[str]]:
-    g = {(a["system"], a["limit"], a["phase"], a["metric"]): a["stats"]["mean"] for a in d.j("e10_full_0b0b905_analysis.json")["aggregates"]}
+def _steady_cell(a: dict[str, Any]) -> str:
+    """Mean of the repetitions, or each repetition in ascending order when the largest is more than 1.5 times the smallest."""
+    vals = sorted(a["by_rep"].values())
+    if len(vals) > 1 and vals[-1] > 1.5 * vals[0]:
+        return ", ".join(_lat(v) for v in vals)
+    return _lat(a["stats"]["mean"])
+
+
+def caps_rows(sources: dict[tuple[str, str], dict[tuple[str, str, str, str], dict[str, Any]]], limits: list[tuple[str, str]]) -> list[list[str]]:
+    """Rows of a cgroup-limit table: for each limit the cold mean and the steady cell of pgvector (1 GB buffers), pgvector (limit/4) and Qdrant.
+    sources[(system, limit)] is the aggregate index of the analysis file that supplies that cell."""
     rows = []
-    for limit, label in (("none", "none"), ("16G", "16 GB"), ("8G", "8 GB")):
+    for limit, label in limits:
         cells = [label]
         for system in ("pg_sb1G", "pg_sbq", "qdrant_mmap"):
-            cells += [rnd(g[(system, limit, 'cold', 'mean_ms')], 0), _lat(g[(system, limit, "steady_last", "mean_ms")])]
+            idx = sources[(system, limit)]
+            cells += [rnd(idx[(system, limit, "cold", "mean_ms")]["stats"]["mean"], 0), _steady_cell(idx[(system, limit, "steady_last", "mean_ms")])]
         rows.append(cells)
     return rows
+
+
+def _index(d: Data, name: str) -> dict[tuple[str, str, str, str], dict[str, Any]]:
+    return {(a["system"], a["limit"], a["phase"], a["metric"]): a for a in d.j(name)["aggregates"]}
+
+
+LIMITS = [("none", "none"), ("16G", "16 GB"), ("8G", "8 GB"), ("4G", "4 GB")]
+
+
+def expected_caps(d: Data) -> list[list[str]]:
+    main, rerun = _index(d, "e10_full_0b0b905_analysis.json"), _index(d, "e10_4g_rerun_0b0b905_analysis.json")
+    sources = {(s, l): (rerun if (l == "4G" and s.startswith("pg_")) else main) for s in ("pg_sb1G", "pg_sbq", "qdrant_mmap") for l, _ in LIMITS}
+    return caps_rows(sources, LIMITS)
+
+
+def expected_caps_nvme(d: Data) -> list[list[str]]:
+    orfoz = _index(d, "e10_orfoz_nvme_full_0b0b905_analysis.json")
+    return caps_rows({(s, l): orfoz for s in ("pg_sb1G", "pg_sbq", "qdrant_mmap") for l, _ in LIMITS}, LIMITS)
 
 
 def expected_cpu(d: Data) -> list[list[str]]:
@@ -210,14 +238,14 @@ def baseline_rows(artifacts: Path) -> dict[str, list[list[str]]]:
 def run_checks(tex: str, repo: Path, artifacts: Path) -> list[dict[str, Any]]:
     d = Data(repo)
     checks = [("tab:hnsw", expected_hnsw(d), False), ("tab:ingest", expected_ingest(d), False), ("tab:perquery", expected_perquery(d), False),
-              ("tab:caps", expected_caps(d), False), ("tab:cpu", expected_cpu(d), False), ("tab:quant", expected_quant(d, artifacts), False)]
+              ("tab:caps", expected_caps(d), False), ("tab:caps_nvme", expected_caps_nvme(d), False), ("tab:cpu", expected_cpu(d), False), ("tab:quant", expected_quant(d, artifacts), False)]
     for label, rows in baseline_rows(artifacts).items():
         checks.append((label, rows, label != "tab:matched"))
     results = []
     for label, expected, subseq in checks:
         found = table_rows(tex, label)
         # data rows are the last rows of the table; header rows come first
-        data = found[-len(expected):] if label != "tab:caps" else [r for r in found if r and r[0] in ("none", "16 GB", "8 GB")]
+        data = [r for r in found if r and r[0] in ("none", "16 GB", "8 GB", "4 GB")] if label in ("tab:caps", "tab:caps_nvme") else found[-len(expected):]
         diffs = compare_rows(expected, data, subseq)
         results.append({"id": label, "status": "ok" if not diffs else "fail", "rows": len(expected), "differences": diffs[:6]})
     return results

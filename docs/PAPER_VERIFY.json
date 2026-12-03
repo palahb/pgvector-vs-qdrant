@@ -348,10 +348,12 @@
   "tab:caps": {
    "experiment": "E10",
    "manifests": [
-    "data-manifests/e10_full_0b0b905.json"
+    "data-manifests/e10_full_0b0b905.json",
+    "data-manifests/e10_4g_rerun_0b0b905.json"
    ],
    "analysis": [
-    "results/derived/e10_full_0b0b905_analysis.json"
+    "results/derived/e10_full_0b0b905_analysis.json",
+    "results/derived/e10_4g_rerun_0b0b905_analysis.json"
    ]
   },
   "tab:perquery": {
@@ -430,6 +432,16 @@
    ],
    "analysis": [],
    "generator": "scripts/commits_table.py"
+  },
+  "tab:caps_nvme": {
+   "experiment": "E10 (orfoz)",
+   "note": "separate platform: orfoz, NVMe; four of nine nodes checked directly for the device",
+   "manifests": [
+    "data-manifests/e10_orfoz_nvme_full_0b0b905.json"
+   ],
+   "analysis": [
+    "results/derived/e10_orfoz_nvme_full_0b0b905_analysis.json"
+   ]
   }
  },
  "exempt_labels": [

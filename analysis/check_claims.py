@@ -92,6 +92,29 @@ class Lookup:
     def e23(self, engine, key):
         return self.j("e23_full_5276f14_analysis.json")["matched"][engine][key]
 
+    # E10: memory limits; the three sets are hamsi (spinning disk), rerun (hamsi, pgvector 4 GB, 48 h limit) and orfoz (NVMe)
+    E10_FILES = {"hamsi": "e10_full_0b0b905_analysis.json", "rerun": "e10_4g_rerun_0b0b905_analysis.json", "orfoz": "e10_orfoz_nvme_full_0b0b905_analysis.json"}
+
+    def e10(self, platform, system, limit, phase, metric):
+        for a in self.j(self.E10_FILES[platform])["aggregates"]:
+            if (a["system"], a["limit"], a["phase"], a["metric"]) == (system, limit, phase, metric):
+                return a["stats"]["mean"]
+        raise KeyError(("e10", platform, system, limit, phase, metric))
+
+    def e10_rerun_hours(self):
+        """Elapsed hours of the six pgvector 4 GB tasks of the rerun, from its manifest."""
+        m = json.loads((self.repo / "data-manifests" / "e10_4g_rerun_0b0b905.json").read_text())
+        out = []
+        for t in m["tasks"]:
+            h, mi, sec = (int(x) for x in t["elapsed"].split(":"))
+            out.append(h + mi / 60 + sec / 3600)
+        return out
+
+    def e10_platform_ratios(self):
+        """hamsi / orfoz steady latency of the memory-resident pgvector cells (no limit and 16 GB)."""
+        return [self.e10("hamsi", s, l, "steady_last", "mean_ms") / self.e10("orfoz", s, l, "steady_last", "mean_ms")
+                for s in ("pg_sb1G", "pg_sbq") for l in ("none", "16G")]
+
     # E9: build times
     def e9(self, n, arm, metric):
         for a in self.j("e9_full_31de7f4_analysis.json")["aggregates"]:
