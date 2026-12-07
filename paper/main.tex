@@ -1423,7 +1423,7 @@ every steady pass read 5.7 to 8.0\,GB and the cgroup was at 8.6\,GB. At this lim
 in buffers is at 35 to 36\,ms in all three repetitions.
 
 Two cautions apply to the \texttt{orfoz} set. First, in five of the twelve Qdrant runs the steady passes took 5.2 to 21\,ms instead of about 0.9\,ms. In the two slowest the mean and the p99 are equal, so every query was slow, and the passes read nothing from the disk. We have no
-explanation, and we make no claim about Qdrant's speed in these cells beyond that it does not degrade with the limit. Second, the nodes were not all alike. We checked four of the nine nodes directly and found an NVMe device on each (the other five were not checked), and the twelve runs of the pgvector arms at 8 and
+explanation, and we make no claim about Qdrant's speed in these cells beyond that it does not degrade with the limit. Second, the nodes were not all alike. We checked eight of the nine nodes directly and found an NVMe device on each (the ninth, \texttt{orfoz324}, was not checked), and the twelve runs of the pgvector arms at 8 and
 4\,GB, which depend on the disk, took tens of milliseconds on every node, against hundreds on \texttt{hamsi}. On one node (\texttt{orfoz209}) the job received the cores of one socket and their SMT siblings instead of two sockets, so the server and the client shared physical cores in six runs; the memory-resident cells on that node agree
 with the others (3.8 against 4.0 and 4.1\,ms; 1.9\,ms on all three), and the one high value there (pgvector, 4\,GB, 140\,ms against 78 and 102\,ms) cannot be separated from the spread of that cell.
 
@@ -1817,7 +1817,7 @@ than in our main results.
 \textbf{Memory-limit runs.} The memory-limit runs use one client, one
 value of $ef$ (128) and three repetitions, with the cold start and the steady state
 reported separately. They were run on a spinning disk (\texttt{hamsi}) and again on NVMe (\texttt{orfoz}). The two sets differ in the processor and the cores per node
-as well as in the disk, so the difference between them is not the effect of the disk alone; the memory-resident cells put the platform effect at 1.2 to 1.7 times, against 21 to 33 times at the limits. Only four of the nine
+as well as in the disk, so the difference between them is not the effect of the disk alone; the memory-resident cells put the platform effect at 1.2 to 1.7 times, against 21 to 33 times at the limits. Eight of the nine
 \texttt{orfoz} nodes were checked directly for NVMe. Qdrant's data is
 just below the 4\,GB limit, and its three repetitions did not agree on either platform, and on \texttt{orfoz} five of its twelve runs had slow steady passes that we cannot explain, so three
 repetitions are not enough to characterize those cells. pgvector's shared buffers count

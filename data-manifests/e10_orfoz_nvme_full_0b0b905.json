@@ -305,8 +305,34 @@
     "tracked_summary": "results/derived/e10_orfoz_nvme_full_0b0b905_summary.md"
   },
   "storage": {
-    "orfoz169": "check pending (job queued)",
-    "orfoz176": "check pending (job queued)",
+    "orfoz169": {
+      "job": "7114917",
+      "tmp_source": "/dev/nvme0n1p3",
+      "rotational": {
+        "loop0": "0",
+        "loop1": "0",
+        "loop10": "0",
+        "loop11": "0",
+        "loop2": "0",
+        "loop3": "0",
+        "loop4": "0",
+        "loop5": "0",
+        "loop6": "0",
+        "loop7": "0",
+        "loop8": "0",
+        "loop9": "0",
+        "nvme0n1": "0"
+      },
+      "has_nvme_device": true
+    },
+    "orfoz176": {
+      "job": "7114918",
+      "tmp_source": "/dev/nvme0n1p3",
+      "rotational": {
+        "nvme0n1": "0"
+      },
+      "has_nvme_device": true
+    },
     "orfoz198": {
       "job": "7114919",
       "tmp_source": "/dev/nvme0n1p3",
@@ -343,8 +369,46 @@
       },
       "has_nvme_device": true
     },
-    "orfoz257": "check pending (job queued)",
-    "orfoz315": "check pending (job queued)",
+    "orfoz257": {
+      "job": "7114922",
+      "tmp_source": "/dev/nvme0n1p3",
+      "rotational": {
+        "loop0": "0",
+        "loop1": "0",
+        "loop10": "0",
+        "loop11": "0",
+        "loop2": "0",
+        "loop3": "0",
+        "loop4": "0",
+        "loop5": "0",
+        "loop6": "0",
+        "loop7": "0",
+        "loop8": "0",
+        "loop9": "0",
+        "nvme0n1": "0"
+      },
+      "has_nvme_device": true
+    },
+    "orfoz315": {
+      "job": "7114923",
+      "tmp_source": "/dev/nvme0n1p3",
+      "rotational": {
+        "loop0": "0",
+        "loop1": "0",
+        "loop10": "0",
+        "loop11": "0",
+        "loop2": "0",
+        "loop3": "0",
+        "loop4": "0",
+        "loop5": "0",
+        "loop6": "0",
+        "loop7": "0",
+        "loop8": "0",
+        "loop9": "0",
+        "nvme0n1": "0"
+      },
+      "has_nvme_device": true
+    },
     "orfoz320": {
       "job": "7114924",
       "tmp_source": "/dev/nvme0n1p3",

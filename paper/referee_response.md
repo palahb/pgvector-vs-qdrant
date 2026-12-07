@@ -89,7 +89,7 @@ extensions, a second embedding model and the 10M scale (parts of M8, M9, M10 and
   every pass reads 17 to 21 GB from the disk.
 - NVMe (the supervisor's suggestion of 17 November): the whole matrix was run again on the `orfoz` partition (`data-manifests/e10_orfoz_nvme_full_0b0b905.json`, 36 of 36 tasks, strict audit clean),
   same commit, configuration and seeds, as a separate platform (112 cores, a different processor), never pooled with the `hamsi` set. pgvector at 8 GB needs 36 ms and at 4 GB about 100 ms per query, 21 to 33 times less than on the disk; the memory-resident cells
-  differ by 1.2 to 1.7 times between the platforms. The order of the systems is the same. Limits, stated in the paper and in `docs/E10_ORFOZ_CHECKS.md`: four of the nine `orfoz` nodes were checked directly for NVMe; one node had a different CPU layout;
+  differ by 1.2 to 1.7 times between the platforms. The order of the systems is the same. Limits, stated in the paper and in `docs/E10_ORFOZ_CHECKS.md`: eight of the nine `orfoz` nodes were checked directly for NVMe (the ninth, orfoz324, was not); one node had a different CPU layout;
   five of twelve Qdrant runs had slow steady passes that we cannot explain; the pgvector 1 GB-buffer arm at 8 GB is at a capacity threshold (20.5, 4.0 and 35.7 ms).
 - The decision record is `docs/E10_MEMORY_DECISION.md`.
 
