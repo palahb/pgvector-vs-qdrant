@@ -1,4 +1,4 @@
-# Ne değişti: ders raporundan makale taslağına (27 Kasım 2026)
+# Ne değişti: ders raporundan makale taslağına (7 Aralık 2026)
 
 Bu belge hocaya gidecek özetin gerekçesidir. Her satırın kanıtı depoda: manifest (`data-manifests/`), analiz (`results/derived/`), makale bölümü.
 
@@ -15,7 +15,7 @@ Bu belge hocaya gidecek özetin gerekçesidir. Her satırın kanıtı depoda: ma
 | M1/M2 gecikme ve CPU, segment sayısı | Yapıldı | E6, E8. Gecikme oranı 3,1–3,4× (4 segment), CPU oranı yaklaşık 1,4×; 8 segmentte yaklaşık eşit |
 | **Nedensel analiz** (hocanın 17 Kasım isteği) | Yapıldı, sınırlı | **E19**: pgvector daha az vektör okuyor (5,2 bin, Qdrant 6,9–8,9 bin) ama okuma başına 2,3× döngü harcıyor; döngülerinin %49'u mesafe ve eleman yükleme dışında (buffer manager %25, adsız `postgres` adresleri %16). Mesafe sayısı ölçülemedi (sayaç yok, root yok): vekil ve üst sınırlar, `perf` yalnızca kullanıcı alanı |
 | M3/M4 build | Kısmen | E9: sonuç yükleme biçimine bağlı; NVMe hamsi (2 düğüm), barbun ve smp'de yok, **orfoz'da var** (orfoz183 ve E10'da kullanılan 9 düğümden 8'i doğrudan doğrulandı, Micron 7450; işlemcisi farklı); TRUBA dokümanı "tüm sunucularda /tmp NVMe" diyor, ayrıntı `docs/STORAGE_CHECK.md`'de |
-| M5 bellek | Yapıldı (4G pgvector hariç) | E10, ölçüt karşılaştırması `docs/E10_MEMORY_DECISION.md` |
+| M5 bellek | Yapıldı, NVMe dahil | E10 hamsi (dönen disk): ölçüt karşılaştırması `docs/E10_MEMORY_DECISION.md`. pgvector 4 GB kolları 48 saatlik limitle yeniden koşuldu ve bitti (sorgu başına 2,2–2,3 s, `docs/E10_4G_RERUN.md`). Tüm matris orfoz'da NVMe ile tekrarlandı, ayrı platform olarak ayrı tabloda (`tab:caps_nvme`, `docs/E10_ORFOZ_NVME.md`, `docs/E10_ORFOZ_CHECKS.md`): pgvector 8 GB'ta ~36 ms, 4 GB'ta ~100 ms, diskteki değerden 21–33× düşük; bellekte çalışan hücrelerde platform farkı 1,2–1,7× |
 | M6 tutarsızlıklar | Yapıldı | `tab:sources` (her tablo için `ef`, node, build), `tab:commits` |
 | M7 eşleşmiş recall | Yapıldı | Verim tam 0,95'e CPU eğrisiyle düzeltildi: 1M'de pgvector +%13,9, Qdrant +%10,6, oran 1,64→1,59 |
 | M8 kapalı döngü | Açık döngü yapıldı, çekirdek ölçeği gelecek iş | **E22**: %80 yükte pgvector p99'u Qdrant'ın yaklaşık 2×'i; pgvector %95'te oturmadı |
@@ -37,6 +37,8 @@ Bu belge hocaya gidecek özetin gerekçesidir. Her satırın kanıtı depoda: ma
 * Zhang vd. makalesi pgvector'ü değil PASE'i inceliyor; metin düzeltildi.
 * "Yaklaşık 250×" yerine aynı koşullarda ölçülen **218×**; "2,4–3,8×" yerine **3,0–3,8×**.
 * Eski 300 sorgulu bellek iddiası geri çekildi, yerine tam sorgu seti geldi.
+* İç notlarımızda ve makale taslağında "kümede NVMe yok" yazıyordu; bunu tek bir hamsi düğümüne bakarak genellemiştik (hocaya böyle bir şey yazılmadı, 5 Ekim mailinde yalnızca "düğümlerdeki disk HDD" deniyor). Hocanın "TRUBA'da NVMe kullanabilirsin" cümlesi üzerine yedi düğüme bakıldı: NVMe yalnızca orfoz'da var. Metin düzeltildi ve deney orfoz'da tekrarlandı.
+* pgvector 4 GB kollarının "bitmedi" olması bizim koyduğumuz 3 saatlik sınırdandı (kuyruk sınırı 3 gün); yeniden koşuldu.
 * **Gönderdiğimiz ilk mailde "qrels elimizde" yazıyordu; doğrulanmamıştı.** Qrels diskte yoktu. Sonradan indirildi ve ölçüldü (`docs/HOCA_CEVAP_17_KASIM.md`).
 * PgBouncer kancası ilk yazıldığında iki kusur taşıyordu (oturum `SET`'i havuzdan geçmiyor, havuzcu CPU'su yanlış süreçten okunuyor); çalıştırılmadan önce bulundu.
 * E22'nin ilk koşusunda pgvector için başlangıç birikimi; ikinci koşuda "kararlı" ölçütü verilerden sonra sıkılaştırıldı. İkisi de makalede ve `docs/E22_DESIGN.md`'de açık.
@@ -45,5 +47,5 @@ Bu belge hocaya gidecek özetin gerekçesidir. Her satırın kanıtı depoda: ma
 ## 5. Tekrar üretilebilirlik
 
 * Her deneyin manifesti: üreten commit, job'lar, node'lar, dosya özetleri (`tab:commits`).
-* Etiketler: `harness-v1` (son harness değişikliği), `analysis-v3` (analiz araçları). `make verify-paper`: 20 analizi ham sonuçtan yeniden üretir, üreteçle yazılmış bölümleri, 35 başlık sayıyı ve 10 tablonun hücrelerini denetler, testleri çalıştırır; etikette 32 adımın hepsi geçiyor.
+* Etiketler: `harness-v1` (son harness değişikliği), `analysis-v3` (analiz araçları). `make verify-paper`: 20 analizi ham sonuçtan yeniden üretir, üreteçle yazılmış bölümleri, 35 başlık sayıyı ve 10 tablonun hücrelerini denetler, testleri çalıştırır; etikette 32 adımın hepsi geçiyor. Üreteçli bölümlere ek olarak E10'un iki yeni seti (4 GB yeniden koşusu ve orfoz) registry'de, `tab:caps` ve `tab:caps_nvme` hücre denetiminde ve sekiz yeni başlık iddiasında.
 * **Sınır:** üreteci olmayan bölümlerin nesir içindeki sayıları (başlık sayıları hariç) elle kopyalanmıştır ve otomatik denetlenmez; E1–E5 komit ve seed taşımaz.
