@@ -98,14 +98,14 @@ rule, its history and the data it was fixed on are in \texttt{docs/E22\_DESIGN.m
 \paragraph{Where both systems are settled, pgvector's tail is wider.} At 50\,\% of capacity the p99 latency is @P99_PG50@\,ms for pgvector and
 @P99_QD50@\,ms for Qdrant. At 80\,\% (@OFF_PG80@ and @OFF_QD80@ queries per second, so pgvector is at a lower absolute rate) it is @P99_PG80@
 and @P99_QD80@\,ms, a factor of @P99_RATIO80@, and the p99.9 latency is @P999_PG80@ and @P999_QD80@\,ms. Server CPU per query is
-@CPU_PG@ and @CPU_QD@\,ms at that load, the pattern of the closed-loop measurements (Section~\ref{sec:cpu}). Qdrant is still settled at
+@CPU_PG@ and @CPU_QD@\,ms at that load, the pattern of the closed-loop measurements (the latency-versus-CPU section of the main text). Qdrant is still settled at
 95\,\%, with a p99 of @P99_QD95@\,ms and a p99.9 of @P999_QD95@\,ms.
 
 \paragraph{The closed loop shows a different tail.} The closed-loop p99 at 32 clients is @CLOSED_PG@\,ms for pgvector and @CLOSED_QD@\,ms for Qdrant. A closed loop bounds the
 queue at the number of clients and an open loop does not. For Qdrant the open-loop p99 at the highest settled level, 95\,\%, is @RATIO_QD@ times the closed-loop value, so
 although the closed loop keeps the server saturated, its tail is the smaller one. For pgvector the open-loop p99 at its highest settled level, 80\,\%, is
 @RATIO_PG@ times the closed-loop value, which is not a contradiction: its 95\,\% level did not settle (next paragraph), so the highest level we can compare is a lighter one than for Qdrant.
-The closed-loop tail of Section~\ref{sec:concurrency} should be read as that of a server held at saturation by a fixed number of clients, not as the tail at a given load.
+The closed-loop tail of the concurrency section of the main text should be read as that of a server held at saturation by a fixed number of clients, not as the tail at a given load.
 
 \paragraph{pgvector did not settle at 95\,\%.} The first reading of the data labelled this level steady, because the rule then asked only that latency
 not grow. The median latency in the first quarter of the measured part is @FIRST_PG95@\,ms and in the last quarter @LAST_PG95@\,ms:

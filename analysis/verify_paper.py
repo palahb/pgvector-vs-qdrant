@@ -34,6 +34,8 @@ from typing import Any
 IGNORED_KEYS = {"generated_at", "root"}
 REL_TOL = 1e-9
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+from analysis.paper_text import main_text, paper_text, supplement_text  # noqa: E402
 
 
 def compare_json(a: Any, b: Any, path: str = "", ignore: set[str] = IGNORED_KEYS, rel: float = REL_TOL) -> list[str]:
@@ -79,6 +81,13 @@ def paper_structure(tex: str) -> dict[str, Any]:
     return {"env_mismatch": {k: [begins[k], ends[k]] for k in set(begins) | set(ends) if begins[k] != ends[k]},
             "undefined_refs": sorted(refs - labels), "unused_labels": sorted(labels - refs),
             "todo_calls": len(re.findall(r"\\todo\{", body))}
+
+
+def supplement_structure(tex: str) -> dict[str, Any]:
+    """Structure of the supplement: its own environments, references and open todos. Labels there need not be referenced (the main text points to its sections by name)."""
+    s = paper_structure(tex)
+    s["unused_labels"] = []
+    return s
 
 
 def label_coverage(tex: str, table_sources: dict[str, Any], exempt: set[str]) -> dict[str, Any]:
@@ -217,7 +226,7 @@ def main() -> int:
     parser.add_argument("--only", help="run only the analysis entry with this id")
     args = parser.parse_args()
     registry = json.loads(args.registry.read_text())
-    tex = (REPO / "paper" / "main.tex").read_text()
+    tex = paper_text(REPO)
     head = run(["git", "rev-parse", "HEAD"]).stdout.strip()
     tag = run(["git", "describe", "--tags", "--exact-match", "HEAD"]).stdout.strip() or None
     dirty = bool(run(["git", "status", "--porcelain", "--untracked-files=no"]).stdout.strip())
@@ -231,14 +240,18 @@ def main() -> int:
         for entry in registry["sections"]:
             steps.append(step_section(entry, tex, args.artifacts))
             print(f"  {steps[-1]['status']:4s} section  {entry['id']}", flush=True)
-        structure = paper_structure(tex)
+        structure = paper_structure(main_text(REPO))
         bad = structure["env_mismatch"] or structure["undefined_refs"] or structure["unused_labels"] or structure["todo_calls"]
         steps.append({"id": "paper_structure", "kind": "structure", "status": "fail" if bad else "ok", **structure})
+        if supplement_text(REPO):
+            sup = supplement_structure(supplement_text(REPO))
+            bad = sup["env_mismatch"] or sup["undefined_refs"] or sup["todo_calls"]
+            steps.append({"id": "supplement_structure", "kind": "structure", "status": "fail" if bad else "ok", **sup})
         steps.append(step_manifests(head))
         steps.append(step_table_sources(tex, registry))
         steps.append(step_module("headline_claims", "claims", "analysis.check_claims", args.artifacts))
         steps.append(step_module("table_cells", "table cells", "analysis.check_tables", args.artifacts))
-        for s in steps[-5:]:
+        for s in steps[-6:]:
             print(f"  {s['status']:4s} {s['id']}", flush=True)
         if not args.skip_tests:
             proc = run([sys.executable, "-m", "unittest", "discover", "-s", "tests"])

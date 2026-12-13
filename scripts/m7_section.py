@@ -40,7 +40,7 @@ def minus(x):
 
 
 text = r"""\paragraph{Throughput at exactly the matched recall.} The windows above run at the smallest swept $ef$ that reaches the target, so
-their recall overshoots it. In the 1M builds of the quantization experiment (Section~\ref{sec:quant}) the overshoot is %.3f for pgvector and
+their recall overshoots it. In the 1M builds of the quantization experiment of the main text the overshoot is %.3f for pgvector and
 %.3f for Qdrant at Recall@10 of 0.95, and a higher recall is a slower query. With at least as many clients as cores both engines are CPU bound,
 so throughput is inversely proportional to the CPU time of a query. We therefore corrected each build's measured plateau to a recall of exactly 0.95
 with its own CPU-per-query curve, interpolated in recall as in Section~\ref{sec:hnsw}:

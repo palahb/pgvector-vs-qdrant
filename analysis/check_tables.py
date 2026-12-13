@@ -18,6 +18,8 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+from analysis.paper_text import paper_text  # noqa: E402
 
 
 def rnd(x: float, digits: int) -> str:
@@ -256,7 +258,7 @@ def main() -> int:
     parser.add_argument("--artifacts", type=Path, default=REPO.parent / "artifacts")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    results = run_checks((REPO / "paper" / "main.tex").read_text(), REPO, args.artifacts)
+    results = run_checks(paper_text(REPO), REPO, args.artifacts)
     for r in results:
         print(f"  {r['status']:4s} {r['id']:14s} rows={r['rows']} {r['differences'][:2] if r['differences'] else ''}")
     if args.output:

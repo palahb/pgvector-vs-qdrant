@@ -11,10 +11,13 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+from analysis.paper_text import paper_text  # noqa: E402
 
 
 class Lookup:
@@ -159,7 +162,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     claims = json.loads(args.claims.read_text())["claims"]
-    results = run_claims(claims, (REPO / "paper" / "main.tex").read_text(), Lookup(REPO, args.artifacts))
+    results = run_claims(claims, paper_text(REPO), Lookup(REPO, args.artifacts))
     failed = [r for r in results if r["status"] != "ok"]
     for r in results:
         print(f"  {r['status']:4s} {r['id']:28s} {r['where']:12s} {r.get('problem') or ''}")

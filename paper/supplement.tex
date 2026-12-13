@@ -1,0 +1,765 @@
+% Supplementary material for the manuscript in main.tex (Information Systems, Elsevier), class elsarticle.
+% It is submitted together with the manuscript. The main text points to its sections by name.
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+
+\journal{Information Systems}
+\sloppy
+
+% numbering with an S prefix, so that the supplement cannot be confused with the manuscript
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Supplementary Material for ``Where Vector Search Benchmarks Go Wrong: A Controlled Comparison of pgvector and Qdrant''}
+
+\author[hu]{Engin Demir}
+\author[hu]{Halil Burak Pala}
+\affiliation[hu]{organization={Hacettepe University, Department of Computer Engineering},
+            city={Ankara},
+            country={Turkey}}
+
+\begin{abstract}
+This supplement holds the material that the manuscript points to by name: the list of experiments and where each table comes from,
+the code commit behind each experiment, the first (laptop) measurements, and the results that the manuscript summarizes in a
+paragraph (ingestion, planner exposure, per-query recall, concurrency details, HNSW parameters, dimensionality, buffer pool size,
+connection pooling, open-loop load and ranking quality).
+\end{abstract}
+
+\end{frontmatter}
+
+%% =============================================================
+\section{Experiments and Provenance}
+%% =============================================================
+
+\subsection{Experiment Map}
+
+Table~\ref{tab:expmap} lists the experiments, which the manuscript refers to by label.
+
+\begin{table}[t]
+  \caption{Experiments}
+  \label{tab:expmap}
+  \small
+  \begin{tabular}{p{0.07\columnwidth}p{0.85\columnwidth}}
+    \toprule
+    ID & Scope \\
+    \midrule
+    E1 & Scale (100K, 500K, 1M): recall--latency sweeps, three client protocols for Qdrant,
+         closed-loop concurrency \\
+    E2 & Eight HNSW construction settings $(M, ef_{construction})$ at 500K \\
+    E3 & Embedding dimensionality (128--1024) and Qdrant's indexing threshold \\
+    E4 & PostgreSQL buffer pool size (its memory-limit part is replaced by E10) \\
+    E5 & Build time: three builds per engine and scale on one node, engines interleaved \\
+    E6 & Qdrant segment count (1, 2, 4, 8) and search threads (one or automatic), with
+         server CPU time per query, against a one-graph pgvector reference; three builds
+         per cell \\
+    E7 & Distance-kernel probe on a pinned core (scalar, AVX2 and AVX-512 time per 1024-dimensional distance) and a pilot of the hardware counters \\
+    E8 & The E2 settings rebuilt three times each with a 21-point $ef$ grid, interpolated
+         to matched recall \\
+    E9 & Ingestion configurations: pgvector logged and unlogged, Qdrant with larger
+         batches, parallel streams and deferred indexing; WAL and disk writes recorded \\
+    E10 & Cold start and steady state under 16, 8 and 4\,GB memory limits, full query set in random
+         order, three repetitions; pgvector with two buffer-pool settings, Qdrant memory-mapped. Run on \texttt{hamsi} (spinning disk),
+         the six pgvector 4\,GB runs again with a 48\,h limit, and the whole matrix again on \texttt{orfoz} (NVMe) \\
+    E17 & Planner plans (no query run) for 100K--1M vectors, 128--1024 dimensions and 18 values of $ef$ \\
+    E18 & Per-query recall and recall across eight dimensions, three builds each, 100K vectors \\
+    E19 & Where a query's CPU goes at 1M $\times$ 1024: perf profiles and hardware counters of pgvector,
+         Qdrant with four segments and Qdrant with one segment, three builds each \\
+    E20 & Reduced precision at 1M $\times$ 1024: pgvector \texttt{halfvec} and Qdrant \texttt{int8}
+         against their float32 arms, three builds each \\
+    E21 & pgvector through PgBouncer (transaction pooling, pool equal to the server cores) against direct connections,
+         1, 8, 32 and 48 clients, three builds \\
+    E22 & Poisson arrivals at 50, 80, 95 and 110\,\% of each build's closed-loop capacity, 90\,s windows with a 30\,s ramp,
+         both engines, three builds each \\
+    E23 & Ranking quality of approximate search against exact search on the 63 judged queries that have a relevant
+         document in the 1M corpus (sensitivity analysis), three builds per engine \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:sources} states, for each table and figure of the manuscript and of this supplement, how many builds it rests on, where they ran and which $ef$ point it uses. The two engines are not always built on the same node, and the tables that compare them say so.
+
+\begin{table*}[t]
+  \caption{Where each table and figure comes from. Nodes are Slurm compute nodes. Job numbers,
+  commits and file checksums are in the manifests under \texttt{data-manifests/}. The records of
+  E1--E5 predate the provenance system and lack commit and seed fields.}
+  \label{tab:sources}
+  \small
+  \begin{tabular}{p{0.15\textwidth}p{0.04\textwidth}p{0.15\textwidth}p{0.31\textwidth}p{0.26\textwidth}}
+    \toprule
+    Table or figure & Exp. & Builds & Jobs and nodes & $ef$ point \\
+    \midrule
+    Matched-recall latency table and recall--latency figure (manuscript) & E1 & one per engine and scale &
+      six jobs, the two engines on different nodes: 100K \texttt{hamsi54} (pgvector) and
+      \texttt{hamsi32} (Qdrant), 500K \texttt{hamsi125} and \texttt{hamsi33}, 1M
+      \texttt{hamsi112} and \texttt{hamsi14} &
+      latency interpolated in recall to 0.90 and 0.95 \\
+    Throughput figure (manuscript) & E1 & same builds &
+      same jobs &
+      smallest swept $ef$ with Recall@10 $\ge 0.95$: pgvector 192, 384, 512 and Qdrant 96,
+      384, 384 at 100K, 500K, 1M \\
+    Build-time table (manuscript), Figure~\ref{fig:build} & E5 & three per engine and scale, engines
+      interleaved & one job (6416987), one node (\texttt{hamsi120}) & not applicable \\
+    Table~\ref{tab:hnsw} & E8 & three per setting & 24 jobs, both engines in each job, 7 nodes &
+      each build interpolated to Recall@10 = 0.95 on a 21-point grid \\
+    CPU table (manuscript) & E6 & three per cell & 48 Qdrant jobs on 10 nodes and 6 pgvector jobs on
+      2 nodes, in separate arrays & smallest swept $ef$ reaching 0.95 on a 21-point grid;
+      recall 0.951--0.957 and not identical for the two engines \\
+    Table~\ref{tab:ingest} & E9 & three per arm and scale & 6 jobs, each builds all six arms on
+      one node, 3 nodes in total & not applicable \\
+    Table~\ref{tab:sb} & E4 & one build and one run per row & four jobs: \texttt{hamsi85}
+      (128\,MB), \texttt{hamsi13} (1\,GB), \texttt{hamsi31} (4\,GB), \texttt{hamsi7} (32\,GB) &
+      fixed $ef=64$ and $ef=512$ \\
+    Memory-limit tables, both platforms (manuscript) & E10 & three per system and limit & spinning disk: one job per system, limit and repetition, 8 nodes,
+      and the six pgvector 4\,GB jobs again with a 48\,h limit (5 nodes); NVMe (\texttt{orfoz}): 36 jobs, 9 nodes & fixed $ef=128$ \\
+    Figure~\ref{fig:dims} & E3 & one per dimension and arm & one job (6415795), one node
+      (\texttt{hamsi107}) & fixed $ef=64$ \\
+    Table~\ref{tab:perquery} & E18 & three per dimension & 24 jobs, 3 nodes & smallest swept $ef$
+      whose mean recall reaches 0.95 (grid 16--384) \\
+    Causal table (manuscript) & E19 & three per arm & 6 jobs (all arms of one system per job), 6 nodes,
+      the two systems on different nodes & smallest swept $ef$ with rep-0 recall $\ge 0.95$ on an 8-point grid
+      (128--640); timing from reps 1 and 2 \\
+    Table~\ref{tab:openloop} & E22 & three per engine & 6 jobs, 6 nodes, the two engines on different nodes & matched-recall $ef$ of each build;
+      load as a fraction of the closed-loop throughput at 32 clients \\
+    Table~\ref{tab:pooling} & E21 & three, one pgvector build per job & 3 jobs, 3 nodes; the three connection modes run
+      one after the other on each build & $ef=448$ (smallest swept with recall $\ge 0.95$ on every build) and $ef=64$ \\
+    Table~\ref{tab:ranking} & E23 & three per engine & 6 jobs, 6 nodes, the two systems on different nodes &
+      all ten swept $ef$ values; the matched point is the smallest with recall $\ge 0.95$ over all queries \\
+    Reduced-precision table (manuscript) & E20 & three per arm & 6 jobs (both arms of one system per job), 6 nodes,
+      the two systems on different nodes & smallest swept $ef$ reaching 0.95 on a 21-point grid
+      (interpolated); throughput at the matched and the fixed $ef=64$ \\
+    Planner exposure (manuscript and Section~\ref{sec:planner-s}) & E17 & one per size and dimension & 20 jobs, 3 nodes (E1 default-planner
+      run: as above) & 18 values from 16 to 1000, plans only \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Code Commits}
+
+The results come from many commits of the harness, one per experiment. Table~\ref{tab:commits} gives, for each experiment, the commit, the Slurm job (array), the number of tasks and distinct nodes, and the strict audit of its raw results; every manifest is in the \texttt{data-manifests/} directory of the repository.
+
+\begin{table}[t]
+  \caption{The code commit, Slurm job (array) and number of tasks and distinct nodes behind each experiment of the main text, and the strict
+  audit of its raw results (files / errors / warnings). The records of E1--E5 predate the provenance system and have none of these fields.
+  Every manifest is in \texttt{data-manifests/}.}
+  \label{tab:commits}
+  \small
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    Exp. & commit & job(s) & tasks & nodes & audit \\
+    \midrule
+    E6 & \texttt{9050d65} & 6985667/6985669 & 54 & 11 & 54 / 0 / 0 \\
+    E8 & \texttt{fe88da1} & 6996492 & 24 & 7 & 48 / 0 / 0 \\
+    E9 & \texttt{31de7f4} & 6998157 & 6 & 3 & 36 / 0 / 0 \\
+    E10 & \texttt{0b0b905} & 7008319 & 32 & 8 & 30 / 0 / 0 \\
+    E10 (4\,GB) & \texttt{0b0b905} & 7085866 & 6 & 5 & 6 / 0 / 0 \\
+    E10 (NVMe) & \texttt{0b0b905} & 7086042 & 36 & 9 & 36 / 0 / 0 \\
+    E17 & \texttt{a5bb141} & 7013754 & 20 & 3 & 20 / 0 / 0 \\
+    E18 & \texttt{7d1b1c4} & 7014911 & 24 & 3 & 48 / 0 / 0 \\
+    E19 & \texttt{518a444} & 7045635 & 6 & 6 & 9 / 0 / 0 \\
+    E20 & \texttt{77f7567} & 7041536 & 6 & 6 & 12 / 0 / 0 \\
+    E21 & \texttt{2516ade} & 7050273 & 3 & 3 & 3 / 0 / 0 \\
+    E22 & \texttt{6e94ecd} & 7061154 & 6 & 4 & 6 / 0 / 0 \\
+    E23 & \texttt{5276f14} & 7048647 & 6 & 2 & 6 / 0 / 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{First Measurements on a Laptop}
+
+The first measurements of the same two systems were taken on a laptop with Docker, a thread-based Python client and default settings. Table~\ref{tab:laptop} compares them with the controlled harness of the manuscript.
+
+\begin{table*}[t]
+  \caption{The laptop measurements against the controlled harness, 100K vectors unless noted.
+  Laptop values are from the archived course-project result files. Controlled values are from
+  the first scale runs (E1) and the same-node build repetitions (E5), with real queries and
+  persistent clients. Ratios compare the systems within each column. The latency rows compare
+  at equal $ef$, which gives the two engines different recall (the latency-versus-CPU section and the confounders table of the manuscript), so they show the direction of the change and not a matched
+  comparison.}
+  \label{tab:laptop}
+  \small
+  \begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.38\textwidth}}
+    \toprule
+    Measurement & Laptop harness & Controlled harness \\
+    \midrule
+    Mean latency, $ef=64$ &
+      pgvector 2.99\,ms, Qdrant 6.55\,ms: pgvector 2.2$\times$ faster &
+      pgvector 1.17\,ms; Qdrant 0.79\,ms with lean gRPC (1.5$\times$ faster than pgvector),
+      1.62\,ms with the official gRPC client and 2.66\,ms with REST (pgvector 1.4$\times$ and
+      2.3$\times$ faster) \\
+    Same, other $ef$ &
+      pgvector 3.7$\times$ faster at $ef=16$, 2.6$\times$ at 32, 1.6$\times$ at 128 &
+      Qdrant (lean gRPC) 1.0$\times$, 1.2$\times$ and 1.8$\times$ faster at $ef=16$, 32 and 128 \\
+    Recall@10, $ef=64$ &
+      0.993 (pgvector), 0.998 (Qdrant), queries drawn from the corpus &
+      0.889 (pgvector), 0.927 (Qdrant), TREC queries not in the corpus \\
+    Build time, 100K / 500K / 1M &
+      pgvector 545 / 2{,}131 / 5{,}412\,s, Qdrant 116 / 609 / 1{,}367\,s: Qdrant 4.7 / 3.5 /
+      4.0$\times$ faster &
+      pgvector 20 / 94 / 307\,s, Qdrant 18 / 178 / 370\,s: Qdrant 1.2$\times$ faster at 100K,
+      pgvector 1.9 and 1.2$\times$ faster at 500K and 1M \\
+    Throughput, 100K &
+      1 / 10 / 50 clients: pgvector 33 / 177 / 184\,qps, Qdrant 29 / 35 / 28\,qps &
+      1 / 8 / 48 clients: pgvector 861 / 6{,}406 / 6{,}217\,qps, Qdrant (lean gRPC) 1{,}233 /
+      5{,}108 / 6{,}623\,qps \\
+    p99 latency, Qdrant, highest client count &
+      864\,ms with 50 clients (mean 116\,ms) &
+      15\,ms with 48 clients (mean 7.2\,ms) \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+%% =============================================================
+\section{Additional Results}
+%% =============================================================
+
+\subsection{Build and Ingestion Details}
+
+The size of pgvector's index does not change with $M$. At 500K it is 3.81\,GiB for
+$M=16$, 32 and 64. The byte budget explains this. An 8\,KiB page offers 8{,}156\,bytes for one
+tuple, and 8{,}160 for tuples in general once the 24-byte page header and 8-byte page special
+space are taken out. An element tuple is a 72-byte header (type and flags, ten heap
+pointers of 6 bytes, the neighbor pointer) followed by the vector, which is 8 bytes of
+header plus 4 bytes per dimension. At 1024 dimensions it takes 4{,}176 bytes after
+alignment, so a second element (8{,}360 bytes with item identifiers) does not fit on the
+page, and the index uses one page per vector. A level-0 neighbor tuple holds $2M$ pointers
+of 6 bytes and a 4-byte header, which is 200, 392 and 776 bytes for $M=16$, 32 and 64.
+Each fits in the 3{,}980 bytes that remain beside the element, so a larger $M$ costs no
+extra page. The same budget gives two elements per page at 768 dimensions (3{,}152 bytes
+each), and the measured index of 249{,}433 pages for 500K vectors (E17) is half a page per
+vector, as predicted. Qdrant has no such constraint. We read the layout from the
+\texttt{hnsw.h} header of pgvector 0.8.0 and checked that the tuple definitions are identical in
+0.8.6, where only the size macros changed, to guard against overflow.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/build_time.pdf}
+  \caption{Build time by phase, mean of three builds on one node. Light segments: data
+  ingestion (pgvector \texttt{COPY}, Qdrant upload); dark segments: index construction
+  after ingestion.}
+  \label{fig:build}
+\end{figure}
+
+\subsection{Ingestion Fairness}
+\label{sec:ingest}
+
+The comparison above sets pgvector, with parallel index-build workers and a large
+maintenance memory, against a Qdrant load that uses one gRPC stream and batches of 512
+points. We therefore built each system in several configurations on the same node (E9,
+Table~\ref{tab:ingest}): pgvector with a logged and an unlogged table, and Qdrant with the
+baseline upload, with batches of 4096 points, with four parallel streams, and with four
+streams, batches of 4096 and indexing deferred until the upload ends. Each configuration
+was built three times, interleaved on one node, with the order rotated between repetitions.
+The baseline arms reproduce the builds above within 4\% at 1M (pgvector 296\,s against
+307\,s, Qdrant 356\,s against 370\,s).
+
+\begin{table*}[t]
+  \caption{Build time by ingestion configuration (s, mean $\pm$ standard deviation of three
+  builds on one node). pgvector: load and \texttt{CREATE INDEX}. Qdrant: upload and wait for
+  indexing. WAL and disk writes are totals in MB over load, index build and the final
+  checkpoint.}
+  \label{tab:ingest}
+  \small
+  \begin{tabular}{rl|rrr|rr}
+    \toprule
+    $N$ & Configuration & ingest & index & total & WAL MB & disk MB \\
+    \midrule
+    500K & pgvector, logged & 32.4 $\pm$ 2.8 & 74.4 $\pm$ 5.6 & 106.8 $\pm$ 7.5 & 4533 & 6909 \\
+     & pgvector, unlogged & 11.2 $\pm$ 0.0 & 50.5 $\pm$ 0.2 & 61.7 $\pm$ 0.2 & 0 & 15 \\
+     & Qdrant, baseline & 143.2 $\pm$ 18.0 & 8.7 $\pm$ 1.3 & 151.9 $\pm$ 19.1 & -- & -- \\
+     & Qdrant, batch 4096 & 120.7 $\pm$ 7.5 & 12.1 $\pm$ 0.8 & 132.8 $\pm$ 8.3 & -- & -- \\
+     & Qdrant, 4 streams & 97.8 $\pm$ 8.7 & 16.9 $\pm$ 5.9 & 114.7 $\pm$ 2.9 & -- & -- \\
+     & Qdrant, tuned & 62.6 $\pm$ 1.4 & 36.4 $\pm$ 0.8 & 99.0 $\pm$ 1.5 & -- & -- \\
+    \midrule
+    1M & pgvector, logged & 93.0 $\pm$ 11.2 & 202.7 $\pm$ 17.6 & 295.8 $\pm$ 28.6 & 9067 & 13894 \\
+     & pgvector, unlogged & 22.2 $\pm$ 0.1 & 103.6 $\pm$ 0.5 & 125.9 $\pm$ 0.6 & 0 & 46 \\
+     & Qdrant, baseline & 339.0 $\pm$ 42.5 & 16.9 $\pm$ 5.1 & 355.9 $\pm$ 47.4 & -- & -- \\
+     & Qdrant, batch 4096 & 271.1 $\pm$ 22.6 & 17.3 $\pm$ 4.6 & 288.4 $\pm$ 27.0 & -- & -- \\
+     & Qdrant, 4 streams & 229.5 $\pm$ 30.4 & 20.0 $\pm$ 2.2 & 249.5 $\pm$ 32.5 & -- & -- \\
+     & Qdrant, tuned & 130.3 $\pm$ 2.2 & 75.6 $\pm$ 2.6 & 205.9 $\pm$ 4.4 & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\textbf{Qdrant's build time depends on how it is loaded.} Four parallel streams, batches of
+4096 points and deferred indexing together cut the total from 152 to 99\,s at 500K
+(1.5$\times$) and from 356 to 206\,s at 1M (1.7$\times$). Deferring indexing moves work from
+the upload to the wait that follows (at 1M the wait grows from 17 to 76\,s), but the total
+still falls.
+
+\textbf{pgvector's load is limited by write-ahead logging.} At 1M the load writes 4.6\,GB of
+WAL, about as much as the data itself, and the index build writes another 4.5\,GB. The
+final checkpoint then writes 13.9\,GB in 80\,s, about 175\,MB/s, which matches the
+167\,MB/s we measured for the node's disk. The load takes 2.9$\times$ longer at 1M than at
+500K for twice the data, and a second checkpoint is requested during the 1M build (two,
+against one in each of the other three pgvector configurations at 500K and 1M). With an unlogged table there is no
+WAL, the load takes 11 and 22\,s and scales linearly (2.0$\times$), and the total falls to
+62 and 126\,s, 1.7$\times$ and 2.3$\times$ faster than the logged table. The 1M load is
+therefore limited by logging to the spinning disk. An unlogged table does not survive a
+crash, so this arm shows how much of the cost is logging and is not a like-for-like
+production configuration. We did not repeat the experiment on faster storage.
+
+\textbf{Which system builds faster depends on the configurations compared.} Against
+Qdrant's baseline upload, logged pgvector is 1.4$\times$ faster at 500K and 1.2$\times$
+faster at 1M, as in the earlier table. Against Qdrant with parallel streams and deferred
+indexing, the two are about equal at 500K (107 against 99\,s) and Qdrant is 1.4$\times$
+faster at 1M (206 against 296\,s). An unlogged pgvector table is faster than every Qdrant
+configuration (1.6$\times$ at both scales against the tuned arm). We therefore do not claim
+that either system builds faster. The earlier statement that pgvector builds faster
+describes Qdrant's single-stream baseline, and it reverses once Qdrant is loaded in
+parallel.
+
+\subsection{Planner Exposure}
+\label{sec:planner-s}
+
+The main experiments force the HNSW index (\texttt{enable\_seqscan = off}), so they measure
+the index and not how often PostgreSQL's planner would choose it. We measured that exposure
+separately (E17) without running any query. For one build of each combination of 100K, 250K,
+500K, 750K and 1M vectors and 128, 384, 768 and 1024 dimensions, we ask the planner for the
+plan of the benchmark query at 18 values of $ef$ from 16 to 1000, and we record its own
+choice together with the cheapest index plan and the cheapest scan plan and their costs. Of
+the 360 cells, 9 (2.5\%) use a sequential scan under the default planner.
+
+All 9 are in the two dimensions whose vectors are stored out of line (768 and 1024), where
+they make up 9 of 180 cells (5.0\%) and occur in 6 of the 10 builds. None occurs at 128 or
+384 dimensions (0 of 180). Within the affected builds the exposure is a narrow range of
+$ef$ and not a threshold: at 500K vectors and 1024 dimensions only $ef=256$ is affected, at
+750K the values 384 and 448, and at 1M only 512, while the values on both sides of each use
+the index. This agrees with the earlier run at the default planner, where only $ef=256$ at
+500K was slow (the confounders table of the manuscript), and it adds that the range moves with $N$
+and the dimension, so a setting that is safe at one scale may not be at the next.
+
+The cause is in pgvector's cost estimator (\texttt{hnswcostestimate} in \texttt{src/hnsw.c},
+version 0.8.6). From $M$, $ef$ and the number of tuples it estimates the fraction of the index
+that a scan visits, and it charges the pages visited at random-page cost. A comment in the
+source notes that the TOAST pages are not part of the sequential scan cost, and for this reason
+it lowers the startup cost only when the estimated pages visited at startup (the index pages
+times that fraction) exceed the number of pages of the table, and only when the fraction is
+below 0.5. When the vectors are stored out of line the table is small (3{,}712 pages at 500K
+vectors, which hold pointers only), so the condition holds from a modest $ef$ on, and below it
+the index is charged at the full random-page cost. In that band the index can cost more than a
+parallel sequential scan of the small heap. We applied the formula from the source to the page
+counts we recorded. It predicts, in all 20 builds, the value of $ef$ at which the cost of the
+index plan drops: 320 at 500K vectors and 1024 dimensions, where the cost falls from 13{,}323
+at $ef=256$ to 3{,}782 at $ef=320$, and no drop at all for the builds with 128 and 384
+dimensions, whose heaps are large. The exposed values of $ef$ are the ones just below the
+predicted threshold, where the uncorrected index cost exceeds the scan cost. The cost of the
+scan plan depends on the heap, which has the same size at 768 and at 1024 dimensions, so the
+scan costs exactly the same at both (for example 11{,}819 at 500K), and 3.0 to 3.8 times less
+than at 128 dimensions with the same number of vectors, although it reads far more data. In the
+affected cells the index plan costs 1.01 to 1.27 times as much as the scan plan.
+
+Two limits apply. The plans are those of one prepared statement with a custom plan, and the
+planner may choose differently for other query vectors or with a generic plan. And we
+measured the latency of the scan plan only at 500K vectors and 1024 dimensions (888\,ms
+against 4.1\,ms for the index, confounders table of the manuscript), not in the other eight cells.
+We have not reported this behavior to the pgvector maintainers.
+
+\subsection{Per-Query Recall}
+\label{sec:perquery}
+
+A mean Recall@10 of 0.95 can come from many queries slightly below 1 or from a few that fail
+completely, and retrieval quality for applications depends on the second case. E18 stores the
+number of true neighbors found for every query and repeats the build three times at each of
+eight dimensions (100K vectors, $M=16$, $ef_{construction}=64$). Table~\ref{tab:perquery}
+reads the distribution at the smallest swept $ef$ whose mean recall reaches 0.95, where the
+mean is between 0.95 and 0.97 in the rows shown.
+
+\begin{table}[t]
+  \caption{Per-query Recall@10 at the smallest swept $ef$ with mean recall of at least 0.95
+  (mean over three builds, 100K vectors, 1{,}677 queries). Shares in percent of queries;
+  $p_1$ is the first percentile of per-query recall.}
+  \label{tab:perquery}
+  \small
+  \begin{tabular}{lr|rrrrr}
+    \toprule
+    System & $d$ & $ef$ & all 10 & $<0.8$ & $\le 0.5$ & $p_1$ \\
+    \midrule
+    pgvector & 128 & 192 & 81.1 & 1.8 & 0.3 & 0.70 \\
+    pgvector & 768 & 192 & 79.9 & 6.1 & 2.0 & 0.33 \\
+    pgvector & 1024 & 192 & 80.6 & 6.2 & 2.1 & 0.30 \\
+    \midrule
+    Qdrant & 128 & 96 & 77.9 & 2.5 & 0.2 & 0.70 \\
+    Qdrant & 768 & 107 & 79.9 & 6.1 & 2.2 & 0.40 \\
+    Qdrant & 1024 & 117 & 80.9 & 5.6 & 2.2 & 0.37 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+About 80\% of the queries return all ten neighbors in every row. The rest is a heavy tail
+that grows with the dimension. At 128 dimensions 1.9\% (pgvector) and 2.5\% (Qdrant) of the
+queries have a recall below 0.8; at 768 and 1024 dimensions it is about 6\% for both, and
+about 2\% of the queries find at most five of their ten neighbors. At 1024 dimensions the
+worst query finds none of its ten neighbors in all three builds of both engines. The two
+engines have almost the same tails at each dimension (6.2\% against 5.6\% below 0.8 at 1024),
+so matching on mean recall does not hide a difference in the worst queries between them. For
+an application that retrieves ten passages, a mean of 0.95 at high dimension means that about
+one query in sixteen has a recall below 0.8.
+
+\subsection{Concurrency Details}
+
+\paragraph{Throughput at exactly the matched recall.} The windows above run at the smallest swept $ef$ that reaches the target, so
+their recall overshoots it. In the 1M builds of the quantization experiment of the main text the overshoot is 0.005 for pgvector and
+0.003 for Qdrant at Recall@10 of 0.95, and a higher recall is a slower query. With at least as many clients as cores both engines are CPU bound,
+so throughput is inversely proportional to the CPU time of a query. We therefore corrected each build's measured plateau to a recall of exactly 0.95
+with its own CPU-per-query curve, interpolated in recall as in Section~\ref{sec:hnsw}:
+$\mathrm{qps}(0.95)=\mathrm{qps}(ef_{\mathrm{matched}})\,\mathrm{cpu}(ef_{\mathrm{matched}})/\mathrm{cpu}(0.95)$.
+We checked the proportionality against the second $ef$ that each window was run at ($ef=64$): at 32 clients the formula predicts the measured throughput
+within 2.7\,\% for pgvector and 3.7\,\% for Qdrant (the largest error over three builds), while for Qdrant at 8 clients the error is up to 15\,\%: at $ef=64$ eight clients keep only 7.1 of the 8 cores busy (7.9 with 32 clients), so that window is not
+saturated and the proportionality does not apply. We correct the 32-client plateau only. At 1M the plateau at exactly 0.95 is 13.9\,\% higher for pgvector (1037 instead of 910 queries per
+second) and 10.6\,\% higher for Qdrant (1650 instead of 1492), so Qdrant's advantage at the plateau is 1.59 times instead of 1.64 times. At 500K (the 24 builds of
+Section~\ref{sec:hnsw}, 24 windows of each engine) the corrections are 6.2\,\% and 6.7\,\%, with prediction errors of $-$0.3\,\% and $-$2.3\,\% on average. The throughput figures above
+come from a single build per scale at an overshoot of about 0.006, which is not corrected here because that run did not record CPU per query; by the same
+estimate they are about 10 to 14\,\% low. The ratio between the engines moves by about 3\,\%, so no conclusion of this section depends on the correction.
+
+Hardware counters measured on the server processes during the 8-client windows give a
+view that does not depend on either system's own timing. They count user-space events
+only, because the nodes restrict kernel-side counting, and they are normalized by the
+queries completed in the window. At matched recall (Recall@10 of 0.95--0.96), pgvector
+executes 5.2, 10.0 and 12.7 million instructions per query at 100K, 500K and 1M, and
+Qdrant over lean gRPC executes 2.3, 6.8 and 6.7 million, a ratio of 2.2, 1.5 and
+1.9$\times$. The cycle ratio is smaller (1.6, 1.2 and 1.5$\times$) because Qdrant runs
+at a lower IPC (0.48--0.55 against 0.59--0.75 for pgvector), which is consistent with a
+search that spends more time waiting on memory. The client path changes the work done in
+the server only for REST. The official gRPC client matches lean gRPC (within 1\% in
+instructions per query), whereas REST adds 2.5 million instructions per query at every
+scale, 37\% at 500K and 1M and 107\% at 100K, which is the JSON handling that lowers its
+plateau above. These counters come from a single build per scale, so we use them to
+support the direction and rough size of the differences and not exact ratios.
+
+\subsection{HNSW Parameters}
+\label{sec:hnsw}
+
+Table~\ref{tab:hnsw} repeats the 500K comparison with eight construction settings. We
+built each configuration three times and interpolated every build's curves to
+Recall@10 = 0.95, which removes the earlier dependence on which swept $ef$ happened to
+reach the target. In all eight settings Qdrant's single-client latency over lean gRPC is
+2.4--3.2$\times$ lower than pgvector's, and its server CPU time per query is
+1.3--1.6$\times$ lower. The gap is therefore not specific to $M=16$,
+$ef_{construction}=64$, and the latency gap is again larger than the gap in work. Denser
+graphs let both systems reach the target at a smaller $ef$. For pgvector they also raise
+the build time. Load plus \texttt{CREATE INDEX} grows from 107\,s to 569\,s across the
+grid, with a standard deviation of at most 26\,s. Qdrant's total build time stays between
+126 and 185\,s, with a standard deviation of up to 76\,s at some settings. Its builds
+are dominated by the single-stream upload, so we do not compare them with pgvector's here
+(the build-time section of the manuscript).
+
+\begin{table*}[t]
+  \caption{HNSW construction parameters at 500K, three builds per row, each interpolated
+  to Recall@10 = 0.95. Latency in ms as seen by the client (mean $\pm$ standard deviation
+  across builds), server CPU time per query in ms (mean). Ratios are pgvector divided by
+  Qdrant.}
+  \label{tab:hnsw}
+  \small
+  \begin{tabular}{rr|rr|rr|rr}
+    \toprule
+     & & \multicolumn{2}{c|}{pgvector} & \multicolumn{2}{c|}{Qdrant} & \multicolumn{2}{c}{Ratio} \\
+    $M$ & $ef_c$ & latency & CPU & latency & CPU & latency & CPU \\
+    \midrule
+    16 & 64 & 4.85 $\pm$ 0.11 & 4.76 & 1.73 $\pm$ 0.06 & 3.72 & 2.8 & 1.3 \\
+    16 & 128 & 3.14 $\pm$ 0.13 & 3.06 & 1.20 $\pm$ 0.03 & 2.26 & 2.6 & 1.4 \\
+    16 & 256 & 2.50 $\pm$ 0.03 & 2.42 & 1.06 $\pm$ 0.02 & 1.88 & 2.4 & 1.3 \\
+    32 & 64 & 5.12 $\pm$ 0.06 & 5.03 & 1.79 $\pm$ 0.08 & 3.82 & 2.9 & 1.3 \\
+    32 & 128 & 3.63 $\pm$ 0.09 & 3.54 & 1.23 $\pm$ 0.01 & 2.32 & 3.0 & 1.5 \\
+    32 & 256 & 2.91 $\pm$ 0.12 & 2.83 & 1.15 $\pm$ 0.03 & 2.11 & 2.5 & 1.3 \\
+    64 & 128 & 4.21 $\pm$ 0.18 & 4.12 & 1.31 $\pm$ 0.00 & 2.50 & 3.2 & 1.6 \\
+    64 & 256 & 3.60 $\pm$ 0.15 & 3.51 & 1.23 $\pm$ 0.04 & 2.24 & 2.9 & 1.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Build-to-build variation is small. Across the sixteen engine and setting cells, the
+standard deviation of the interpolated latency is 0.2--4.5\% of its mean, and the
+standard deviation of Recall@10 at $ef=128$ is at most 0.0025. pgvector's latency still
+does not decrease steadily with graph density. The $(32,64)$ graph is slower than
+$(16,64)$ by 0.27\,ms and $(64,128)$ is slower than $(32,128)$ by 0.58\,ms, which are 3.6
+and 4.9 standard errors of the difference. These gaps are systematic and not variation
+between builds, as we had suspected from single builds. We have not isolated their cause.
+
+\textbf{A limit of pgvector's \texttt{ef\_search}.} Our largest swept $ef$ was 1024 for the
+E6 and E8 runs, but pgvector accepts \texttt{hnsw.ef\_search} only up to 1000. For a larger
+value the server issues a warning and keeps the previous setting (40), without an error.
+The pgvector rows at $ef=1024$ in those two experiments were therefore measured at
+$ef=40$, and we exclude them. This does not change any reported number: every pgvector
+build in E6 and E8 reached Recall@10 = 0.95 at $ef\le 512$, and the matched values are
+taken from the smallest such $ef$. The harness now confirms the setting after applying
+it. We list this because a benchmark that sweeps $ef$ past 1000 would otherwise measure a
+different point than it records.
+
+\subsection{Dimensionality}
+\label{sec:dims}
+
+Figure~\ref{fig:dims} varies the dimension from 128 to 1024 at 100K vectors. Qdrant is run
+twice at each dimension, once with the default optimizer settings and once with the
+indexing threshold lowered to 1\,KB so that every segment gets an HNSW graph. When every
+segment is indexed, Qdrant's engine time grows smoothly with $d$, from 0.21 to 0.44\,ms at
+$ef=64$, and pgvector's grows from 0.77 to 1.05\,ms. At Recall@10 = 0.90 Qdrant's engine
+is 2.9--5.3$\times$ faster across dimensions, and the gap is largest at $d=128$. With the
+default settings, Qdrant leaves 1.7--5.8\% of the vectors unindexed at five of the eight
+dimensions. This happens whenever the last segment ends up smaller than the 20\,MB
+threshold, and those vectors are then scanned exhaustively. At these dimensions the
+engine time rises by up to 1.9$\times$ and recall also rises, because part of each answer
+comes from an exact scan. The resulting saw-tooth curve is the ``384-dimension anomaly''
+we saw in our first measurements. It comes from the optimizer state, and SIMD alignment
+does not explain it.
+
+pgvector's recall at $ef=64$ in the single build of this experiment fell to 0.871 at 768
+dimensions, 0.013 below its value at 640 and 0.020 below its value at 896. We rebuilt every
+dimension three times (E18, Section~\ref{sec:perquery}). At 768 dimensions the three builds
+give 0.877 with a standard deviation of 0.001, which is 0.008 below 640 dimensions (0.885) and
+0.002 below 896 (0.879). Across all eight dimensions pgvector's recall at $ef=64$ lies between
+0.870 and 0.885, with a standard deviation across builds of at most 0.0075. The sharp drop
+therefore came mostly from that single build, and a dip of about 0.008 remains at 768
+dimensions. We did not find its cause.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/dimensionality.pdf}
+  \caption{Engine-side time (left) and Recall@10 (right) at $ef=64$ against dimension,
+  100K vectors. Labels give the share of vectors Qdrant left unindexed with its default
+  indexing threshold.}
+  \label{fig:dims}
+\end{figure*}
+
+\subsection{Buffer Pool Size}
+
+\begin{table}[h]
+  \caption{pgvector at 1M vectors with different \texttt{shared\_buffers}, no memory limit
+  (whole index in the OS page cache). Hit ratio and blocks read per query at $ef=64$;
+  engine time (ms) and throughput at $C=8$ (qps) at $ef=64$ (Recall@10 = 0.84) and
+  $ef=512$ (0.956).}
+  \label{tab:sb}
+  \small
+  \begin{tabular}{r|rr|rr|rr}
+    \toprule
+     & & & \multicolumn{2}{c|}{$ef=64$} & \multicolumn{2}{c}{$ef=512$} \\
+    shared buffers & hit & reads & eng. & qps & eng. & qps \\
+    \midrule
+    32\,GB & 1.00 & 0 & 1.41 & 4954 & 7.52 & 978 \\
+    4\,GB & 0.77 & 273 & 2.33 & 2456 & 12.99 & 506 \\
+    1\,GB & 0.34 & 758 & 3.73 & 1771 & 20.06 & 329 \\
+    128\,MB & 0.18 & 939 & 3.82 & 1648 & 20.50 & 307 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Connection Pooling}
+\label{sec:pooling}
+
+A common recommendation for PostgreSQL with more clients than cores is to put a connection pooler in front of it. We tested
+it for pgvector. The pooler is PgBouncer 1.25.1 from the project's container image, pulled by digest (the digest and the
+image checksum are in the run record), in transaction pooling mode with a pool of 8 server connections, equal to the 8 cores of the server, and
+pinned to those same cores, so that its CPU time competes with PostgreSQL's and is counted in the server CPU per query. The
+index is the 1M $\times$ 1024 index of the other experiments, built 3 times. Each build serves three connection modes one
+after the other, so a comparison is within a build: \emph{direct}, the baseline of the rest of this paper (one session, settings
+made once with \texttt{SET}); \emph{transaction}, where every query is a transaction of its own that starts with
+\texttt{SET LOCAL hnsw.ef\_search} and \texttt{SET LOCAL enable\_seqscan}, without a pooler; and \emph{PgBouncer}, the same
+transactions through the pooler. The transaction arm exists because a transaction pooler does not keep session settings: the
+next statement may reach another server connection, and a session-level \texttt{SET} would silently run the query at the wrong
+$ef$. It separates the cost of the per-query transaction from the cost of the pooler. We ran closed-loop windows of 30\,s with 1,
+8, 32 and 48 clients at $ef=448$, the smallest swept value with Recall@10 of 0.95 on every build, and at $ef=64$. Recall
+in the three modes agrees ($0.951$ to $0.952$ at $ef=448$), which shows that the settings reached the queries.
+
+\begin{table}[t]
+  \caption{pgvector at $ef=448$ (Recall@10 about 0.95), 1M vectors, mean of 3 builds. CPU is server CPU per query in ms,
+  including the pooler. Active is the mean number of backends working at a sample of the wait-event sampler.}
+  \label{tab:pooling}
+  \small
+  \begin{tabular}{@{}rlrrrrr@{}}
+    \toprule
+    clients & mode & qps & mean ms & p99 ms & CPU & active \\
+    \midrule
+    1 & direct & 151 & 6.6 & 10.1 & 6.53 & 1.0 \\
+     & transaction & 145 & 6.9 & 10.3 & 6.66 & 1.0 \\
+     & PgBouncer & 147 & 6.8 & 10.3 & 6.58 & 0.9 \\
+    \addlinespace
+    8 & direct & 1125 & 7.1 & 10.9 & 7.00 & 7.9 \\
+     & transaction & 1092 & 7.3 & 11.1 & 7.07 & 7.6 \\
+     & PgBouncer & 1065 & 7.5 & 12.3 & 7.09 & 7.4 \\
+    \addlinespace
+    32 & direct & 1052 & 30.4 & 76.4 & 7.56 & 21.3 \\
+     & transaction & 1038 & 30.8 & 52.8 & 7.65 & 15.6 \\
+     & PgBouncer & 1058 & 30.2 & 36.7 & 7.09 & 7.3 \\
+    \addlinespace
+    48 & direct & 1014 & 47.3 & 131.0 & 7.85 & 35.6 \\
+     & transaction & 998 & 48.1 & 99.2 & 7.96 & 25.6 \\
+     & PgBouncer & 1059 & 45.3 & 52.0 & 7.09 & 7.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{With fewer clients than cores the pooler does not help.} With one client the throughput through the pooler is 0.97 (0.92 to 1.02)
+times the direct one, which is not distinguishable from 1, and with eight clients 0.95 (0.93 to 0.97) (ratios of the same build, mean of three, 95\,\% interval). The pooler
+uses 0.088\,ms of CPU per query at eight clients, 1.2\,\% of the server CPU per query, and 0.09 of a core; at 32 and 48
+clients it uses 0.10 and 0.10 of a core, so a single-threaded pooler is far from its own limit. The per-query
+transaction accounts for part of the loss (throughput 0.96 (0.94 to 0.98) and 0.97 (0.97 to 0.97) of direct at one and eight clients).
+
+\paragraph{With more clients than cores it cuts the tail, not the throughput.} At 32 and 48 clients, throughput through the pooler is
+1.01 (0.97 to 1.04) and 1.04 (1.01 to 1.08) times the direct one, so the plateau of about 1{,}050 queries per second is the server's and
+hardly moves. Mean latency is 0.99 (0.96 to 1.03) and 0.96 (0.92 to 0.99) times the direct one, and p99 latency is 0.48 (0.44 to 0.52) and 0.42 (0.12 to 0.73)
+times, from 76 to 37\,ms at 32 clients and from 131 to 52\,ms at 48. The direct p99
+at 48 clients is unstable across builds (standard deviation 40\,ms), which is why its interval is wide. Server CPU per query,
+with the pooler's share included, is 0.94 (0.93 to 0.94) and 0.90 (0.88 to 0.93) times the direct one. The wait-event sampler shows what changes:
+with direct connections 21 and 36 backends are active on average at 32 and 48 clients, with the
+pooler 7.3 and 7.4. The lock manager takes 0.09\,\% and 0.22\,\% of the active-backend observations in the direct
+runs and none behind the pooler, which is too little to explain the CPU difference; we did not isolate its cause. Voluntary context
+switches per query rise from 1.1 (direct) to 5.1 (transaction) and 12.9 (pooler) at 48 clients, so the pooler adds wake-ups
+and does not save scheduler work.
+
+\paragraph{Part of the tail effect is the per-query transaction.} Comparing the transaction arm with the direct one, p99 at 32 and
+48 clients is 0.69 (0.60 to 0.79) and 0.82 (0.05 to 1.58) times the direct value; the pooler lowers it by a further 0.69 (0.63 to 0.76) and 0.53 (0.42 to 0.64)
+times, and throughput through the pooler is 1.02 (0.98 to 1.06) and 1.06 (1.06 to 1.07) times that of the transaction arm. The tail
+improvement of the pooler alone is therefore smaller than the figures against direct connections suggest, and at 48 clients the
+interval of the transaction arm is too wide to apportion it.
+
+\paragraph{With short queries the overhead weighs more.} At $ef=64$ (recall 0.84), where a query is short, the throughput
+through the pooler is 0.75 to 0.83 times the direct throughput across the four client counts: this
+fits a fixed cost per query, from the extra statements and the extra hop, that weighs more when the query is short; we did not isolate it.
+
+\paragraph{Reading.} For this workload, a pooler with a pool equal to the number of cores is a tail-latency control, not a
+throughput gain. When clients outnumber cores it brings p99 latency to 0.48 (0.44 to 0.52) and 0.42 (0.12 to 0.73) times that of direct connections
+at 32 and 48 clients (0.69 (0.63 to 0.76) and 0.53 (0.42 to 0.64) times that of the same transactions without a pooler), costs about
+0.091\,ms of CPU per query, and costs throughput when the system is not saturated or the queries are short. Using it also changes how the index must be configured, since
+settings have to travel with each transaction. We did not test other pool sizes, session pooling, a pooler on separate cores
+or a separate host (the pooler here is on the loopback interface and on the server's cores), open-loop load or other clients.
+
+\subsection{Open-Loop Load}
+\label{sec:openloop}
+
+The concurrency results above are closed loop: a client sends its next query when the last one returns, so a server that slows
+down also slows the load. Real traffic arrives whether or not the server keeps up. We therefore sent Poisson arrivals at fixed rates,
+and measured latency from the planned send time, so that a server that falls behind shows its queue as latency. The load levels are
+fractions of each build's own closed-loop throughput at 32 clients at its matched-recall $ef$ ($ef=448$ and a mean of $363$ for
+pgvector and Qdrant; capacity 1{,}028 and 1{,}566 queries per second), so the two engines are compared at the same relative load and
+not at the same absolute rate. A level is a window of 90\,s after the connections have been made and warmed up; the first 30\,s are a ramp at the
+target rate and are left out of every statistic. 3 builds per engine, 1M $\times$ 1024, 64 client processes (which bounds the
+queries in flight at 64). A level is \emph{settled} if at least 98\,\% of the measured queries finish inside the window and the median
+latency of the last quarter of the measured part is within a factor of two (plus 10\,ms) of that of the first quarter in both directions. The
+rule, its history and the data it was fixed on are in \texttt{docs/E22\_DESIGN.md}; we state in the next paragraphs where it changed.
+
+\begin{table}[t]
+  \caption{Poisson arrivals at fractions of the closed-loop capacity of each build, mean of 3 builds. Done is the
+  share of the queries planned in the measured part that finished before the window ended. Latency is given only for settled levels.}
+  \label{tab:openloop}
+  \small
+  \begin{tabular}{@{}llrrlrrr@{}}
+    \toprule
+    & load & qps & done & settled & mean ms & p99 ms & p99.9 ms \\
+    \midrule
+    pgvector & 50\,\% & 514 & 100\,\% & yes & 8.1 & 16.2 & 22.8 \\
+     & 80\,\% & 823 & 100\,\% & yes & 11.9 & 54.5 & 86.8 \\
+     & 95\,\% & 977 & 100\,\% & no & \multicolumn{3}{c}{not a steady state} \\
+     & 110\,\% & 1131 & 79\,\% & overload & \multicolumn{3}{c}{not a steady state} \\
+    \addlinespace
+    Qdrant & 50\,\% & 783 & 100\,\% & yes & 3.0 & 7.4 & 11.2 \\
+     & 80\,\% & 1253 & 100\,\% & yes & 5.5 & 25.7 & 36.1 \\
+     & 95\,\% & 1488 & 100\,\% & yes & 8.6 & 30.2 & 45.3 \\
+     & 110\,\% & 1723 & 86\,\% & overload & \multicolumn{3}{c}{not a steady state} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Where both systems are settled, pgvector's tail is wider.} At 50\,\% of capacity the p99 latency is 16.2\,ms for pgvector and
+7.4\,ms for Qdrant. At 80\,\% (823 and 1253 queries per second, so pgvector is at a lower absolute rate) it is 54.5
+and 25.7\,ms, a factor of 2.1, and the p99.9 latency is 86.8 and 36.1\,ms. Server CPU per query is
+7.9 and 5.1\,ms at that load, the pattern of the closed-loop measurements (the latency-versus-CPU section of the main text). Qdrant is still settled at
+95\,\%, with a p99 of 30.2\,ms and a p99.9 of 45.3\,ms.
+
+\paragraph{The closed loop shows a different tail.} The closed-loop p99 at 32 clients is 71.1\,ms for pgvector and 22.4\,ms for Qdrant. A closed loop bounds the
+queue at the number of clients and an open loop does not. For Qdrant the open-loop p99 at the highest settled level, 95\,\%, is 1.35 times the closed-loop value, so
+although the closed loop keeps the server saturated, its tail is the smaller one. For pgvector the open-loop p99 at its highest settled level, 80\,\%, is
+0.77 times the closed-loop value, which is not a contradiction: its 95\,\% level did not settle (next paragraph), so the highest level we can compare is a lighter one than for Qdrant.
+The closed-loop tail of the concurrency section of the main text should be read as that of a server held at saturation by a fixed number of clients, not as the tail at a given load.
+
+\paragraph{pgvector did not settle at 95\,\%.} The first reading of the data labelled this level steady, because the rule then asked only that latency
+not grow. The median latency in the first quarter of the measured part is 656\,ms and in the last quarter 36\,ms:
+a backlog that built up during the ramp was still draining throughout the window (mean 574\,ms, p99 4.0\,s over the whole measured part).
+With 5\,\% spare capacity a backlog of a second takes a long time to go. We therefore added the second direction to the rule (after seeing these
+data, which is why it is described here) and do not give a tail for this level. What it does show is slow recovery: at 95\,\% load pgvector had not returned to the median latency of its 80\,\% level
+(9\,ms) by the end of the 90\,s window, while Qdrant's windows at the same relative load carried no backlog. The backlog builds in the first
+seconds of a window (a first run with 60\,s windows and a 5\,s ramp showed it already at 80\,\%, and is kept as a record in the repository).
+Our reading is that new PostgreSQL backends are slow for their first queries; we did not establish why, and a deployment with long-lived connections
+may not see it, as the closed-loop windows of the other experiments, whose backends have been running for a long time, do not.
+
+\paragraph{Beyond capacity.} At 110\,\% neither engine settles, as expected. Of the queries planned in the measured part, 79\,\% (pgvector) and 86\,\% (Qdrant)
+finished before the window ended, and the median latency grows from 7.0\,s to 12.9\,s and from 3.8\,s to 8.2\,s over the
+measured part. Those numbers depend on the length of the window and carry no tail claim.
+
+\paragraph{Limits.} One $ef$ per build, one query mix, Poisson arrivals only, at most 64 queries in flight, a client on the other socket of the same node, 90\,s windows. The
+engines ran on different nodes. We did not vary the number of cores, and we did not test long-lived connections that had been warmed for minutes before the window.
+
+\subsection{Ranking Quality}
+\label{sec:ranking}
+
+Recall@10 counts the neighbors that exact search would return. It does not say whether the lost neighbors would have
+mattered to a user. Relevance judgments exist for the TREC Deep Learning queries, so we asked how much ranking quality
+approximate search loses. The question has a limit that decides what can be claimed. Our corpus is the first million
+rows of the MS MARCO v2.1 segment stream, about 0.9\,\% of the collection the judgments were made against. We fixed a
+rule before looking (the repository file \texttt{docs/E23\_GATE.md}): absolute nDCG only if at least half of the
+relevant documents are in the corpus, a sensitivity analysis if at least 50 queries still have one.
+
+\paragraph{Coverage.} The judgments name v2 documents (2021 and 2022) or v2 passages (2023), while the stream
+holds v2.1 segments, and the numbers inside the two kinds of identifier are byte offsets in different files (the second
+document is 4806 in v2 and 4810 in v2.1). Comparing the identifiers, as we first did, finds no judged document
+in the corpus; that zero is a failed match, not a coverage. We matched documents by URL instead: all 105{,}546 documents of the corpus
+have exactly one v2 document with the same URL. Of 53{,}761 relevant documents (grade 2 or 3) of 214 judged queries, 385 are in
+the corpus, a coverage of 0.72\,\%, and 63 queries (25, 17 and 21 of the years 2021, 2022 and 2023) have at least one. The
+coverage is far below one half and the query count is above 50, so the rule allows a sensitivity analysis only.
+
+\paragraph{Setup.} We score those 63 queries. A segment takes the grade of its document, nDCG@10 uses the grades
+as gains, and the ideal ranking is the best ten segments the corpus holds, so a query is scored on what the corpus can
+contain. MRR@10 and Recall@10 count grades 2 and 3 as relevant. The reference is the exact top ten of the same corpus.
+For each engine we built the index 3 times (1M vectors, 1024 dimensions, $M=16$, $ef_{construction}=64$) and kept the
+returned identifiers at ten $ef$ values; the numbers are means over builds, and the intervals are bootstrap intervals over
+queries. Table~\ref{tab:ranking} gives the exact result and each engine at $ef=64$ and at the smallest swept $ef$ whose
+recall against the exact neighbors reaches 0.95.
+
+\begin{table}[t]
+  \caption{Ranking quality of approximate search against exact search on the same 1M corpus (sensitivity analysis,
+  63 queries with a relevant document in the corpus). Recall is against the exact neighbors over all 1{,}677 queries.
+  Ratios are the engine's value divided by the exact value; the interval is for the mean per-query difference in nDCG@10.}
+  \label{tab:ranking}
+  \small
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    & $ef$ & recall & nDCG@10 & ratio & difference to exact & MRR ratio & R@10 ratio \\
+    \midrule
+    exact & -- & 1.000 & 0.388 & 1.000 & -- & 1.000 & 1.000 \\
+    pgvector & 64 & 0.836 & 0.366 & 0.942 & -0.062 to +0.004 & 0.923 & 0.947 \\
+    pgvector, matched & 512 & 0.955 & 0.380 & 0.979 & -0.026 to +0.002 & 0.960 & 0.987 \\
+    Qdrant & 64 & 0.861 & 0.371 & 0.955 & -0.039 to -0.002 & 0.925 & 0.961 \\
+    Qdrant, matched & 384 & 0.954 & 0.382 & 0.984 & -0.023 to +0.004 & 0.966 & 0.994 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Result.} The exact top ten has nDCG@10 of 0.388 (95\,\% interval 0.306 to 0.472 over the queries), MRR@10 of 0.489 and
+Recall@10 of 0.364 on this corpus; these are not effectiveness numbers, because 99.3\,\% of the relevant documents are
+outside it.
+At the smallest swept $ef$ reaching a recall of 0.95 against the exact neighbors, pgvector (at $ef=512$) keeps 97.9\,\% of
+the exact nDCG@10 and Qdrant (at $ef=384$) 98.4\,\%. The 95\,\% intervals of the mean difference to exact search, -0.026 to +0.002 and -0.023 to +0.004, both contain
+zero, so at this recall neither engine is distinguishable from exact search on these queries. MRR@10 keeps 96.0\,\% and
+96.6\,\%, Recall@10 98.7\,\% and 99.4\,\%.
+
+\paragraph{Relation to recall.} Over the 20 swept points the nDCG@10 ratio is higher than the recall of the same 63 queries in 19 of them (the
+table's recall column is over all 1{,}677 queries and is lower). A missed neighbor therefore usually costs less ranking
+quality than its share of the ten suggests. At $ef=32$, with recalls of 0.76 and 0.79, the engines keep 90\,\% and 92\,\% of the exact nDCG@10 and the interval of the
+difference excludes zero; across the grid the interval lies entirely below zero at 6 of 20 points, all at or below $ef=256$.
+
+\paragraph{What this does and does not show.} Only 63 queries, uneven over the years, and a relevance
+signal taken from documents and copied to their segments. The ratios describe how much ranking quality an approximation
+at a given recall costs on a corpus that holds a small part of the relevant documents; they do not rank the two systems by
+effectiveness, which would need a corpus that holds the judged documents. Extending to the full collection of 113 million
+segments is outside this study.
+
+\end{document}
