@@ -33,22 +33,20 @@ A Controlled Comparison of pgvector and Qdrant}
             country={Turkey}}
 
 \begin{abstract}
-Teams that build retrieval-augmented applications choose between adding vector search to a relational
+Teams that build retrieval applications choose between adding vector search to a relational
 database they already run, such as PostgreSQL with pgvector, and deploying a dedicated vector database
 such as Qdrant. Benchmarks of this choice are easy to get wrong, and we use the two systems, both with
 HNSW, to show how. On dedicated bare-metal nodes with 100K to 1M MS MARCO v2.1 passages in 1024 dimensions
 and the 1{,}677 TREC Deep Learning 2021--2023 queries, we compare at matched recall and record engine time,
-end-to-end time and server CPU time of every query. Latency and cost per query give different answers.
+end-to-end time and server CPU time per query. Latency and cost per query give different answers.
 Qdrant's single-client latency is 3.1--3.4$\times$ lower than pgvector's with its default four segments, but
-its CPU time per query is only about 1.4$\times$ lower, and about equal with eight segments, so most of the gap
-is parallelism inside a query. A profile and counter decomposition at 1M vectors shows that pgvector reads
-fewer vectors per query than Qdrant but spends about 2.3$\times$ the cycles per vector read, half of its cycles
-outside distance computation and element loading. Storing pgvector vectors in half precision makes its index a
-third of the size with no detectable loss of speed or recall; int8 quantization makes Qdrant 1.6$\times$ faster
-per query. A connection pooler halves pgvector's p99 latency when clients outnumber cores but adds no throughput. With the
-exact search of the same corpus as reference, approximate search at recall 0.95 keeps 98\,\% of the nDCG@10 on the judged
-queries that the corpus can answer. We catalog ten measurement confounders and quantify each one; three of them overturned our own
-earlier laptop conclusions. Every table is bound to a manifest, and one command regenerates the analyses from the raw results.
+its CPU time per query is only about 1.4$\times$ lower, and about equal with eight segments. A profile at 1M vectors shows that pgvector reads fewer vectors per query than
+Qdrant but spends about 2.3$\times$ the cycles per vector read, half of its cycles outside distance computation
+and element loading. Half-precision storage makes the pgvector index a third of the size with no detectable loss
+of speed or recall; int8 quantization makes Qdrant 1.6$\times$ faster per query. A connection pooler halves
+pgvector's p99 latency when clients outnumber cores but adds no throughput. Under memory limits pgvector degrades
+far more than Qdrant, and how far depends on the disk. Approximate search at recall 0.95 keeps 98\,\% of the
+nDCG@10 of exact search. We catalog ten measurement confounders; three overturned our own earlier conclusions.
 \end{abstract}
 
 \begin{highlights}
@@ -60,7 +58,7 @@ earlier laptop conclusions. Every table is bound to a manifest, and one command 
 \end{highlights}
 
 \begin{keyword}
-vector databases \sep approximate nearest neighbor search \sep HNSW \sep pgvector \sep Qdrant \sep benchmarking methodology \sep concurrency \sep retrieval-augmented generation
+vector databases \sep approximate nearest neighbor search \sep HNSW \sep pgvector \sep Qdrant \sep benchmarking \sep concurrency
 \end{keyword}
 
 \end{frontmatter}

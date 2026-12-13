@@ -1,0 +1,5 @@
+Latency and CPU per query give different answers for pgvector and Qdrant
+pgvector's CPU gap is a cost per vector read, not a number of distances
+Half-precision storage cuts the pgvector index to a third at no loss of speed
+A connection pooler halves pgvector's p99 under overload but adds no throughput
+Every table is bound to a manifest and regenerated from the raw results
