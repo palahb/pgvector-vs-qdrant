@@ -76,7 +76,7 @@ visited sets, the buffer manager (hash lookup, pinning, locks), and the rest. In
 categories, so a share is the share of samples whose top frame is in the category.
 """ % (builds[PG], builds[AUTO], builds[SEG1]))
 
-print(r"""\begin{table*}[t]
+print(r"""\begin{table*}[!tbp]
   \caption{CPU per query at matched recall 0.95, one client, 1M vectors, mean of the builds.
   Cycles are user-space; the category columns are millions of cycles per query (profile share times
   cycles). Vector reads are cache misses per query divided by the 64 cache lines of a vector, a proxy
@@ -84,6 +84,7 @@ print(r"""\begin{table*}[t]
   the unresolved addresses and the rest.}
   \label{tab:causal}
   \small
+  \resizebox{\textwidth}{!}{%%
   \begin{tabular}{@{}lrrrrrrrrrrr@{}}
     \toprule
     & & CPU & Mcyc. & & reads & cyc. per & \multicolumn{5}{c}{Mcycles per query in} \\
@@ -93,14 +94,14 @@ print("    " + row("pgvector", PG))
 print("    " + row("Qdrant, 4 segments", AUTO))
 print("    " + row("Qdrant, 1 segment", SEG1))
 print(r"""    \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table*}
 """)
 
 r_auto, lo_a, hi_a = ratio("auto", "server_cpu_ms_per_query")
 r_seg, lo_s, hi_s = ratio("seg1", "server_cpu_ms_per_query")
 reads_pg = mean(*PG, "vector_reads_proxy")
-print(r"""\paragraph{The gap is per-read cost, not the number of distances.}
+print(r"""\paragraph{The gap is per-read cost, not the number of distances}
 pgvector uses %s times the CPU time per query of Qdrant with its automatic segments and %s times that of Qdrant with one
 segment (ratio of means, with the range over all build pairs). It does not read more vectors. The vectors read per query,
 estimated from cache misses, are %.1f thousand for pgvector (its block counter says %.1f thousand, so the proxy
@@ -117,7 +118,7 @@ reads and a larger cost per read, not of the distance work.""" % (
     mean(*PG, "cycles_per_vector_read") / mean(*SEG1, "cycles_per_vector_read"),
     *(lambda r: (r[1], r[2]))(ratio("seg1", "cycles_per_vector_read"))))
 print()
-print(r"""\paragraph{Where pgvector's cycles go.} The distance function and the loading of elements together take
+print(r"""\paragraph{Where pgvector's cycles go} The distance function and the loading of elements together take
 %.1f million cycles per query in pgvector and %.1f million in Qdrant with one segment, which is the same work
 (Qdrant's distance function takes %.0f\%% of its cycles because its memory waits are counted there, pgvector's
 fall in the element loader). The difference is everything around it: %.1f million cycles
@@ -135,7 +136,7 @@ the processors also support AVX-512.""" % (
     pct(PG, "buffer_manager"), pct(PG, "queues_and_visited"), pct(PG, "unresolved"),
     pct(SEG1, "request_path"), mean(*PG, "ipc"), mean(*SEG1, "ipc")))
 print()
-print(r"""\paragraph{What was not measured.} Neither engine reports how many distances a query computes, and
+print(r"""\paragraph{What was not measured} Neither engine reports how many distances a query computes, and
 the nodes allow neither root nor eBPF, so the distance count is a proxy. Two upper bounds are consistent for pgvector. The time in distance
 functions, divided by the 248\,ns of the fastest kernel in our pinned-core probe (E7), allows at most %.1f thousand distances per query;
 the block counter gives %.1f thousand. For Qdrant the same time bound gives at most %.1f thousand (one segment) and %.1f thousand

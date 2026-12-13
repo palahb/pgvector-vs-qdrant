@@ -40,7 +40,7 @@ rows of the MS MARCO v2.1 segment stream, about 0.9\,\%% of the collection the j
 rule before looking (the repository file \texttt{docs/E23\_GATE.md}): absolute nDCG only if at least half of the
 relevant documents are in the corpus, a sensitivity analysis if at least 50 queries still have one.
 
-\paragraph{Coverage.} The judgments name v2 documents (2021 and 2022) or v2 passages (2023), while the stream
+\paragraph{Coverage} The judgments name v2 documents (2021 and 2022) or v2 passages (2023), while the stream
 holds v2.1 segments, and the numbers inside the two kinds of identifier are byte offsets in different files (the second
 document is 4806 in v2 and 4810 in v2.1). Comparing the identifiers, as we first did, finds no judged document
 in the corpus; that zero is a failed match, not a coverage. We matched documents by URL instead: all %s documents of the corpus
@@ -51,7 +51,7 @@ coverage is far below one half and the query count is above 50, so the rule allo
        total["r_in"], pct(total["coverage"], 2), total["q_cov"], years["2021"]["q_cov"], years["2022"]["q_cov"],
        years["2023"]["q_cov"]))
 
-print(r"""\paragraph{Setup.} We score those %d queries. A segment takes the grade of its document, nDCG@10 uses the grades
+print(r"""\paragraph{Setup} We score those %d queries. A segment takes the grade of its document, nDCG@10 uses the grades
 as gains, and the ideal ranking is the best ten segments the corpus holds, so a query is scored on what the corpus can
 contain. MRR@10 and Recall@10 count grades 2 and 3 as relevant. The reference is the exact top ten of the same corpus.
 For each engine we built the index %d times (1M vectors, 1024 dimensions, $M=16$, $ef_{construction}=64$) and kept the
@@ -60,12 +60,13 @@ queries. Table~\ref{tab:ranking} gives the exact result and each engine at $ef=6
 recall against the exact neighbors reaches 0.95.
 """ % (report["queries"], min(report["builds"].values())))
 
-print(r"""\begin{table}[t]
+print(r"""\begin{table}[!tbp]
   \caption{Ranking quality of approximate search against exact search on the same 1M corpus (sensitivity analysis,
   %d queries with a relevant document in the corpus). Recall is against the exact neighbors over all 1{,}677 queries.
   Ratios are the engine's value divided by the exact value; the interval is for the mean per-query difference in nDCG@10.}
   \label{tab:ranking}
   \small
+  \resizebox{\textwidth}{!}{%%
   \begin{tabular}{@{}lrrrrrrr@{}}
     \toprule
     & $ef$ & recall & nDCG@10 & ratio & difference to exact & MRR ratio & R@10 ratio \\
@@ -77,12 +78,12 @@ for engine, label in (("pg", "pgvector"), ("qdrant", "Qdrant")):
     if engine in matched:
         print(row(label + ", matched", matched[engine]))
 print(r"""    \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 """)
 
 mp, mq = matched.get("pg"), matched.get("qdrant")
-print(r"""\paragraph{Result.} The exact top ten has nDCG@10 of %.3f (95\,\%% interval %.3f to %.3f over the queries), MRR@10 of %.3f and
+print(r"""\paragraph{Result} The exact top ten has nDCG@10 of %.3f (95\,\%% interval %.3f to %.3f over the queries), MRR@10 of %.3f and
 Recall@10 of %.3f on this corpus; these are not effectiveness numbers, because %s\,\%% of the relevant documents are
 outside it.""" % (ex["ndcg"], ex["ndcg_ci95"][0], ex["ndcg_ci95"][1], ex["mrr"], ex["recall"], pct(1 - total["coverage"])))
 if mp and mq:
@@ -98,7 +99,7 @@ points = report["by_ef"]
 above = sum(1 for x in points if x["ndcg_ratio"] > x["ann_recall_judged_queries"])
 low32 = [by[(e, 32)] for e in ("pg", "qdrant") if (e, 32) in by]
 excl = sum(1 for x in points if x["ndcg_minus_exact_ci95"][1] < 0)
-print(r"""\paragraph{Relation to recall.} Over the %d swept points the nDCG@10 ratio is higher than the recall of the same %d queries in %d of them (the
+print(r"""\paragraph{Relation to recall} Over the %d swept points the nDCG@10 ratio is higher than the recall of the same %d queries in %d of them (the
 table's recall column is over all 1{,}677 queries and is lower). A missed neighbor therefore usually costs less ranking
 quality than its share of the ten suggests. At $ef=32$, with recalls of %s, the engines keep %s of the exact nDCG@10 and the interval of the
 difference excludes zero; across the grid the interval lies entirely below zero at %d of %d points, all at or below $ef=%d$.""" % (
@@ -106,7 +107,7 @@ difference excludes zero; across the grid the interval lies entirely below zero 
     " and ".join(f"{pct(x['ndcg_ratio'], 0)}\\,\\%" for x in low32), excl, len(points),
     max([x["ef"] for x in points if x["ndcg_minus_exact_ci95"][1] < 0] or [0])))
 print()
-print(r"""\paragraph{What this does and does not show.} Only %d queries, uneven over the years, and a relevance
+print(r"""\paragraph{What this does and does not show} Only %d queries, uneven over the years, and a relevance
 signal taken from documents and copied to their segments. The ratios describe how much ranking quality an approximation
 at a given recall costs on a corpus that holds a small part of the relevant documents; they do not rank the two systems by
 effectiveness, which would need a corpus that holds the judged documents. Extending to the full collection of 113 million

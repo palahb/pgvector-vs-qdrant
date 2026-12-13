@@ -81,7 +81,7 @@ queries in flight at 64). A level is \emph{settled} if at least 98\,\% of the me
 latency of the last quarter of the measured part is within a factor of two (plus 10\,ms) of that of the first quarter in both directions. The
 rule, its history and the data it was fixed on are in \texttt{docs/E22\_DESIGN.md}; we state in the next paragraphs where it changed.
 
-\begin{table}[t]
+\begin{table}[!tbp]
   \caption{Poisson arrivals at fractions of the closed-loop capacity of each build, mean of @BUILDS@ builds. Done is the
   share of the queries planned in the measured part that finished before the window ended. Latency is given only for settled levels.}
   \label{tab:openloop}
@@ -95,19 +95,19 @@ rule, its history and the data it was fixed on are in \texttt{docs/E22\_DESIGN.m
   \end{tabular}
 \end{table}
 
-\paragraph{Where both systems are settled, pgvector's tail is wider.} At 50\,\% of capacity the p99 latency is @P99_PG50@\,ms for pgvector and
+\paragraph{Where both systems are settled, pgvector's tail is wider} At 50\,\% of capacity the p99 latency is @P99_PG50@\,ms for pgvector and
 @P99_QD50@\,ms for Qdrant. At 80\,\% (@OFF_PG80@ and @OFF_QD80@ queries per second, so pgvector is at a lower absolute rate) it is @P99_PG80@
 and @P99_QD80@\,ms, a factor of @P99_RATIO80@, and the p99.9 latency is @P999_PG80@ and @P999_QD80@\,ms. Server CPU per query is
 @CPU_PG@ and @CPU_QD@\,ms at that load, the pattern of the closed-loop measurements (the latency-versus-CPU section of the main text). Qdrant is still settled at
 95\,\%, with a p99 of @P99_QD95@\,ms and a p99.9 of @P999_QD95@\,ms.
 
-\paragraph{The closed loop shows a different tail.} The closed-loop p99 at 32 clients is @CLOSED_PG@\,ms for pgvector and @CLOSED_QD@\,ms for Qdrant. A closed loop bounds the
+\paragraph{The closed loop shows a different tail} The closed-loop p99 at 32 clients is @CLOSED_PG@\,ms for pgvector and @CLOSED_QD@\,ms for Qdrant. A closed loop bounds the
 queue at the number of clients and an open loop does not. For Qdrant the open-loop p99 at the highest settled level, 95\,\%, is @RATIO_QD@ times the closed-loop value, so
 although the closed loop keeps the server saturated, its tail is the smaller one. For pgvector the open-loop p99 at its highest settled level, 80\,\%, is
 @RATIO_PG@ times the closed-loop value, which is not a contradiction: its 95\,\% level did not settle (next paragraph), so the highest level we can compare is a lighter one than for Qdrant.
 The closed-loop tail of the concurrency section of the main text should be read as that of a server held at saturation by a fixed number of clients, not as the tail at a given load.
 
-\paragraph{pgvector did not settle at 95\,\%.} The first reading of the data labelled this level steady, because the rule then asked only that latency
+\paragraph{pgvector did not settle at 95\,\%} The first reading of the data labelled this level steady, because the rule then asked only that latency
 not grow. The median latency in the first quarter of the measured part is @FIRST_PG95@\,ms and in the last quarter @LAST_PG95@\,ms:
 a backlog that built up during the ramp was still draining throughout the window (mean @MEAN_PG95@\,ms, p99 @P99_PG95@\,s over the whole measured part).
 With 5\,\% spare capacity a backlog of a second takes a long time to go. We therefore added the second direction to the rule (after seeing these
@@ -117,11 +117,11 @@ seconds of a window (a first run with 60\,s windows and a 5\,s ramp showed it al
 Our reading is that new PostgreSQL backends are slow for their first queries; we did not establish why, and a deployment with long-lived connections
 may not see it, as the closed-loop windows of the other experiments, whose backends have been running for a long time, do not.
 
-\paragraph{Beyond capacity.} At 110\,\% neither engine settles, as expected. Of the queries planned in the measured part, @DONE_PG110@\,\% (pgvector) and @DONE_QD110@\,\% (Qdrant)
+\paragraph{Beyond capacity} At 110\,\% neither engine settles, as expected. Of the queries planned in the measured part, @DONE_PG110@\,\% (pgvector) and @DONE_QD110@\,\% (Qdrant)
 finished before the window ended, and the median latency grows from @FIRST_PG110@\,s to @LAST_PG110@\,s and from @FIRST_QD110@\,s to @LAST_QD110@\,s over the
 measured part. Those numbers depend on the length of the window and carry no tail claim.
 
-\paragraph{Limits.} One $ef$ per build, one query mix, Poisson arrivals only, at most 64 queries in flight, a client on the other socket of the same node, 90\,s windows. The
+\paragraph{Limits} One $ef$ per build, one query mix, Poisson arrivals only, at most 64 queries in flight, a client on the other socket of the same node, 90\,s windows. The
 engines ran on different nodes. We did not vary the number of cores, and we did not test long-lived connections that had been warmed for minutes before the window.
 """
 text = TEMPLATE

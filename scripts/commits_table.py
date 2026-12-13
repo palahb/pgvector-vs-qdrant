@@ -44,7 +44,7 @@ for name, stem in ROWS:
     files, errors, warnings = audit_of(m)
     lines.append(f"    {name} & \\texttt{{{m['code_commit'][:7]}}} & {jobs_of(m)} & {len(tasks)} & {len(nodes)} & "
                  f"{files} / {errors} / {warnings} \\\\")
-print(r"""\begin{table}[t]
+print(r"""\begin{table}[!tbp]
   \caption{The code commit, Slurm job (array) and number of tasks and distinct nodes behind each experiment of the main text, and the strict
   audit of its raw results (files / errors / warnings). The records of E1--E5 predate the provenance system and have none of these fields.
   Every manifest is in \texttt{data-manifests/}.}

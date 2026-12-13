@@ -98,7 +98,7 @@ $ef$. It separates the cost of the per-query transaction from the cost of the po
 8, 32 and 48 clients at $ef=@MATCHED@$, the smallest swept value with Recall@10 of 0.95 on every build, and at $ef=@FIXED@$. Recall
 in the three modes agrees ($@RECLO@$ to $@RECHI@$ at $ef=@MATCHED@$), which shows that the settings reached the queries.
 
-\begin{table}[t]
+\begin{table}[!tbp]
   \caption{pgvector at $ef=@MATCHED@$ (Recall@10 about 0.95), 1M vectors, mean of @BUILDS@ builds. CPU is server CPU per query in ms,
   including the pooler. Active is the mean number of backends working at a sample of the wait-event sampler.}
   \label{tab:pooling}
@@ -112,13 +112,13 @@ in the three modes agrees ($@RECLO@$ to $@RECHI@$ at $ef=@MATCHED@$), which show
   \end{tabular}
 \end{table}
 
-\paragraph{With fewer clients than cores the pooler does not help.} With one client the throughput through the pooler is @TPUT_PD_1@
+\paragraph{With fewer clients than cores the pooler does not help} With one client the throughput through the pooler is @TPUT_PD_1@
 times the direct one, which is not distinguishable from 1, and with eight clients @TPUT_PD_8@ (ratios of the same build, mean of three, 95\,\% interval). The pooler
 uses @POOLMS_8@\,ms of CPU per query at eight clients, @POOLSHARE_8@\,\% of the server CPU per query, and @POOLCORES_8@ of a core; at 32 and 48
 clients it uses @POOLCORES_32@ and @POOLCORES_48@ of a core, so a single-threaded pooler is far from its own limit. The per-query
 transaction accounts for part of the loss (throughput @TPUT_TD_1@ and @TPUT_TD_8@ of direct at one and eight clients).
 
-\paragraph{With more clients than cores it cuts the tail, not the throughput.} At 32 and 48 clients, throughput through the pooler is
+\paragraph{With more clients than cores it cuts the tail, not the throughput} At 32 and 48 clients, throughput through the pooler is
 @TPUT_PD_32@ and @TPUT_PD_48@ times the direct one, so the plateau of about @PLATEAU@ queries per second is the server's and
 hardly moves. Mean latency is @MEAN_PD_32@ and @MEAN_PD_48@ times the direct one, and p99 latency is @P99_PD_32@ and @P99_PD_48@
 times, from @P99ABS_D_32@ to @P99ABS_P_32@\,ms at 32 clients and from @P99ABS_D_48@ to @P99ABS_P_48@\,ms at 48. The direct p99
@@ -130,17 +130,17 @@ runs and none behind the pooler, which is too little to explain the CPU differen
 switches per query rise from @CTX_D@ (direct) to @CTX_T@ (transaction) and @CTX_P@ (pooler) at 48 clients, so the pooler adds wake-ups
 and does not save scheduler work.
 
-\paragraph{Part of the tail effect is the per-query transaction.} Comparing the transaction arm with the direct one, p99 at 32 and
+\paragraph{Part of the tail effect is the per-query transaction} Comparing the transaction arm with the direct one, p99 at 32 and
 48 clients is @P99_TD_32@ and @P99_TD_48@ times the direct value; the pooler lowers it by a further @P99_PT_32@ and @P99_PT_48@
 times, and throughput through the pooler is @TPUT_PT_32@ and @TPUT_PT_48@ times that of the transaction arm. The tail
 improvement of the pooler alone is therefore smaller than the figures against direct connections suggest, and at 48 clients the
 interval of the transaction arm is too wide to apportion it.
 
-\paragraph{With short queries the overhead weighs more.} At $ef=@FIXED@$ (recall @FIXED_RECALL_1@), where a query is short, the throughput
+\paragraph{With short queries the overhead weighs more} At $ef=@FIXED@$ (recall @FIXED_RECALL_1@), where a query is short, the throughput
 through the pooler is @FIXED_TPUT_LO@ to @FIXED_TPUT_HI@ times the direct throughput across the four client counts: this
 fits a fixed cost per query, from the extra statements and the extra hop, that weighs more when the query is short; we did not isolate it.
 
-\paragraph{Reading.} For this workload, a pooler with a pool equal to the number of cores is a tail-latency control, not a
+\paragraph{Reading} For this workload, a pooler with a pool equal to the number of cores is a tail-latency control, not a
 throughput gain. When clients outnumber cores it brings p99 latency to @P99_PD_32@ and @P99_PD_48@ times that of direct connections
 at 32 and 48 clients (@P99_PT_32@ and @P99_PT_48@ times that of the same transactions without a pooler), costs about
 @POOLMS_32@\,ms of CPU per query, and costs throughput when the system is not saturated or the queries are short. Using it also changes how the index must be configured, since

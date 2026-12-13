@@ -46,7 +46,7 @@ connection pooling, open-loop load and ranking quality).
 
 Table~\ref{tab:expmap} lists the experiments, which the manuscript refers to by label.
 
-\begin{table}[t]
+\begin{table}[!tbp]
   \caption{Experiments}
   \label{tab:expmap}
   \small
@@ -89,13 +89,13 @@ Table~\ref{tab:expmap} lists the experiments, which the manuscript refers to by 
 
 Table~\ref{tab:sources} states, for each table and figure of the manuscript and of this supplement, how many builds it rests on, where they ran and which $ef$ point it uses. The two engines are not always built on the same node, and the tables that compare them say so.
 
-\begin{table*}[t]
+\begin{table*}[!tbp]
   \caption{Where each table and figure comes from. Nodes are Slurm compute nodes. Job numbers,
   commits and file checksums are in the manifests under \texttt{data-manifests/}. The records of
   E1--E5 predate the provenance system and lack commit and seed fields.}
   \label{tab:sources}
   \small
-  \begin{tabular}{p{0.15\textwidth}p{0.04\textwidth}p{0.15\textwidth}p{0.31\textwidth}p{0.26\textwidth}}
+  \begin{tabular}{p{0.14\textwidth}p{0.04\textwidth}p{0.14\textwidth}p{0.28\textwidth}p{0.25\textwidth}}
     \toprule
     Table or figure & Exp. & Builds & Jobs and nodes & $ef$ point \\
     \midrule
@@ -148,7 +148,7 @@ Table~\ref{tab:sources} states, for each table and figure of the manuscript and 
 
 The results come from many commits of the harness, one per experiment. Table~\ref{tab:commits} gives, for each experiment, the commit, the Slurm job (array), the number of tasks and distinct nodes, and the strict audit of its raw results; every manifest is in the \texttt{data-manifests/} directory of the repository.
 
-\begin{table}[t]
+\begin{table}[!tbp]
   \caption{The code commit, Slurm job (array) and number of tasks and distinct nodes behind each experiment of the main text, and the strict
   audit of its raw results (files / errors / warnings). The records of E1--E5 predate the provenance system and have none of these fields.
   Every manifest is in \texttt{data-manifests/}.}
@@ -179,7 +179,7 @@ The results come from many commits of the harness, one per experiment. Table~\re
 
 The first measurements of the same two systems were taken on a laptop with Docker, a thread-based Python client and default settings. Table~\ref{tab:laptop} compares them with the controlled harness of the manuscript.
 
-\begin{table*}[t]
+\begin{table*}[!tbp]
   \caption{The laptop measurements against the controlled harness, 100K vectors unless noted.
   Laptop values are from the archived course-project result files. Controlled values are from
   the first scale runs (E1) and the same-node build repetitions (E5), with real queries and
@@ -188,7 +188,7 @@ The first measurements of the same two systems were taken on a laptop with Docke
   comparison.}
   \label{tab:laptop}
   \small
-  \begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.38\textwidth}}
+  \begin{tabular}{p{0.19\textwidth}p{0.33\textwidth}p{0.37\textwidth}}
     \toprule
     Measurement & Laptop harness & Controlled harness \\
     \midrule
@@ -241,7 +241,7 @@ vector, as predicted. Qdrant has no such constraint. We read the layout from the
 \texttt{hnsw.h} header of pgvector 0.8.0 and checked that the tuple definitions are identical in
 0.8.6, where only the size macros changed, to guard against overflow.
 
-\begin{figure}[h]
+\begin{figure}[!tbp]
   \centering
   \includegraphics[width=\columnwidth]{figures/build_time.pdf}
   \caption{Build time by phase, mean of three builds on one node. Light segments: data
@@ -263,14 +263,15 @@ was built three times, interleaved on one node, with the order rotated between r
 The baseline arms reproduce the builds above within 4\% at 1M (pgvector 296\,s against
 307\,s, Qdrant 356\,s against 370\,s).
 
-\begin{table*}[t]
+\begin{table*}[!tbp]
   \caption{Build time by ingestion configuration (s, mean $\pm$ standard deviation of three
   builds on one node). pgvector: load and \texttt{CREATE INDEX}. Qdrant: upload and wait for
   indexing. WAL and disk writes are totals in MB over load, index build and the final
   checkpoint.}
   \label{tab:ingest}
   \small
-  \begin{tabular}{rl|rrr|rr}
+  \resizebox{\textwidth}{!}{%
+\begin{tabular}{rl|rrr|rr}
     \toprule
     $N$ & Configuration & ingest & index & total & WAL MB & disk MB \\
     \midrule
@@ -288,7 +289,7 @@ The baseline arms reproduce the builds above within 4\% at 1M (pgvector 296\,s a
      & Qdrant, 4 streams & 229.5 $\pm$ 30.4 & 20.0 $\pm$ 2.2 & 249.5 $\pm$ 32.5 & -- & -- \\
      & Qdrant, tuned & 130.3 $\pm$ 2.2 & 75.6 $\pm$ 2.6 & 205.9 $\pm$ 4.4 & -- & -- \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table*}
 
 \textbf{Qdrant's build time depends on how it is loaded.} Four parallel streams, batches of
@@ -375,7 +376,7 @@ eight dimensions (100K vectors, $M=16$, $ef_{construction}=64$). Table~\ref{tab:
 reads the distribution at the smallest swept $ef$ whose mean recall reaches 0.95, where the
 mean is between 0.95 and 0.97 in the rows shown.
 
-\begin{table}[t]
+\begin{table}[!tbp]
   \caption{Per-query Recall@10 at the smallest swept $ef$ with mean recall of at least 0.95
   (mean over three builds, 100K vectors, 1{,}677 queries). Shares in percent of queries;
   $p_1$ is the first percentile of per-query recall.}
@@ -408,7 +409,7 @@ one query in sixteen has a recall below 0.8.
 
 \subsection{Concurrency Details}
 
-\paragraph{Throughput at exactly the matched recall.} The windows above run at the smallest swept $ef$ that reaches the target, so
+\paragraph{Throughput at exactly the matched recall} The windows above run at the smallest swept $ef$ that reaches the target, so
 their recall overshoots it. In the 1M builds of the quantization experiment of the main text the overshoot is 0.005 for pgvector and
 0.003 for Qdrant at Recall@10 of 0.95, and a higher recall is a slower query. With at least as many clients as cores both engines are CPU bound,
 so throughput is inversely proportional to the CPU time of a query. We therefore corrected each build's measured plateau to a recall of exactly 0.95
@@ -454,7 +455,7 @@ grid, with a standard deviation of at most 26\,s. Qdrant's total build time stay
 are dominated by the single-stream upload, so we do not compare them with pgvector's here
 (the build-time section of the manuscript).
 
-\begin{table*}[t]
+\begin{table*}[!tbp]
   \caption{HNSW construction parameters at 500K, three builds per row, each interpolated
   to Recall@10 = 0.95. Latency in ms as seen by the client (mean $\pm$ standard deviation
   across builds), server CPU time per query in ms (mean). Ratios are pgvector divided by
@@ -522,7 +523,7 @@ give 0.877 with a standard deviation of 0.001, which is 0.008 below 640 dimensio
 therefore came mostly from that single build, and a dip of about 0.008 remains at 768
 dimensions. We did not find its cause.
 
-\begin{figure*}[t]
+\begin{figure*}[!tbp]
   \centering
   \includegraphics[width=\textwidth]{figures/dimensionality.pdf}
   \caption{Engine-side time (left) and Recall@10 (right) at $ef=64$ against dimension,
@@ -533,7 +534,7 @@ dimensions. We did not find its cause.
 
 \subsection{Buffer Pool Size}
 
-\begin{table}[h]
+\begin{table}[!tbp]
   \caption{pgvector at 1M vectors with different \texttt{shared\_buffers}, no memory limit
   (whole index in the OS page cache). Hit ratio and blocks read per query at $ef=64$;
   engine time (ms) and throughput at $C=8$ (qps) at $ef=64$ (Recall@10 = 0.84) and
@@ -570,7 +571,7 @@ $ef$. It separates the cost of the per-query transaction from the cost of the po
 8, 32 and 48 clients at $ef=448$, the smallest swept value with Recall@10 of 0.95 on every build, and at $ef=64$. Recall
 in the three modes agrees ($0.951$ to $0.952$ at $ef=448$), which shows that the settings reached the queries.
 
-\begin{table}[t]
+\begin{table}[!tbp]
   \caption{pgvector at $ef=448$ (Recall@10 about 0.95), 1M vectors, mean of 3 builds. CPU is server CPU per query in ms,
   including the pooler. Active is the mean number of backends working at a sample of the wait-event sampler.}
   \label{tab:pooling}
@@ -598,13 +599,13 @@ in the three modes agrees ($0.951$ to $0.952$ at $ef=448$), which shows that the
   \end{tabular}
 \end{table}
 
-\paragraph{With fewer clients than cores the pooler does not help.} With one client the throughput through the pooler is 0.97 (0.92 to 1.02)
+\paragraph{With fewer clients than cores the pooler does not help} With one client the throughput through the pooler is 0.97 (0.92 to 1.02)
 times the direct one, which is not distinguishable from 1, and with eight clients 0.95 (0.93 to 0.97) (ratios of the same build, mean of three, 95\,\% interval). The pooler
 uses 0.088\,ms of CPU per query at eight clients, 1.2\,\% of the server CPU per query, and 0.09 of a core; at 32 and 48
 clients it uses 0.10 and 0.10 of a core, so a single-threaded pooler is far from its own limit. The per-query
 transaction accounts for part of the loss (throughput 0.96 (0.94 to 0.98) and 0.97 (0.97 to 0.97) of direct at one and eight clients).
 
-\paragraph{With more clients than cores it cuts the tail, not the throughput.} At 32 and 48 clients, throughput through the pooler is
+\paragraph{With more clients than cores it cuts the tail, not the throughput} At 32 and 48 clients, throughput through the pooler is
 1.01 (0.97 to 1.04) and 1.04 (1.01 to 1.08) times the direct one, so the plateau of about 1{,}050 queries per second is the server's and
 hardly moves. Mean latency is 0.99 (0.96 to 1.03) and 0.96 (0.92 to 0.99) times the direct one, and p99 latency is 0.48 (0.44 to 0.52) and 0.42 (0.12 to 0.73)
 times, from 76 to 37\,ms at 32 clients and from 131 to 52\,ms at 48. The direct p99
@@ -616,17 +617,17 @@ runs and none behind the pooler, which is too little to explain the CPU differen
 switches per query rise from 1.1 (direct) to 5.1 (transaction) and 12.9 (pooler) at 48 clients, so the pooler adds wake-ups
 and does not save scheduler work.
 
-\paragraph{Part of the tail effect is the per-query transaction.} Comparing the transaction arm with the direct one, p99 at 32 and
+\paragraph{Part of the tail effect is the per-query transaction} Comparing the transaction arm with the direct one, p99 at 32 and
 48 clients is 0.69 (0.60 to 0.79) and 0.82 (0.05 to 1.58) times the direct value; the pooler lowers it by a further 0.69 (0.63 to 0.76) and 0.53 (0.42 to 0.64)
 times, and throughput through the pooler is 1.02 (0.98 to 1.06) and 1.06 (1.06 to 1.07) times that of the transaction arm. The tail
 improvement of the pooler alone is therefore smaller than the figures against direct connections suggest, and at 48 clients the
 interval of the transaction arm is too wide to apportion it.
 
-\paragraph{With short queries the overhead weighs more.} At $ef=64$ (recall 0.84), where a query is short, the throughput
+\paragraph{With short queries the overhead weighs more} At $ef=64$ (recall 0.84), where a query is short, the throughput
 through the pooler is 0.75 to 0.83 times the direct throughput across the four client counts: this
 fits a fixed cost per query, from the extra statements and the extra hop, that weighs more when the query is short; we did not isolate it.
 
-\paragraph{Reading.} For this workload, a pooler with a pool equal to the number of cores is a tail-latency control, not a
+\paragraph{Reading} For this workload, a pooler with a pool equal to the number of cores is a tail-latency control, not a
 throughput gain. When clients outnumber cores it brings p99 latency to 0.48 (0.44 to 0.52) and 0.42 (0.12 to 0.73) times that of direct connections
 at 32 and 48 clients (0.69 (0.63 to 0.76) and 0.53 (0.42 to 0.64) times that of the same transactions without a pooler), costs about
 0.091\,ms of CPU per query, and costs throughput when the system is not saturated or the queries are short. Using it also changes how the index must be configured, since
@@ -647,7 +648,7 @@ queries in flight at 64). A level is \emph{settled} if at least 98\,\% of the me
 latency of the last quarter of the measured part is within a factor of two (plus 10\,ms) of that of the first quarter in both directions. The
 rule, its history and the data it was fixed on are in \texttt{docs/E22\_DESIGN.md}; we state in the next paragraphs where it changed.
 
-\begin{table}[t]
+\begin{table}[!tbp]
   \caption{Poisson arrivals at fractions of the closed-loop capacity of each build, mean of 3 builds. Done is the
   share of the queries planned in the measured part that finished before the window ended. Latency is given only for settled levels.}
   \label{tab:openloop}
@@ -669,19 +670,19 @@ rule, its history and the data it was fixed on are in \texttt{docs/E22\_DESIGN.m
   \end{tabular}
 \end{table}
 
-\paragraph{Where both systems are settled, pgvector's tail is wider.} At 50\,\% of capacity the p99 latency is 16.2\,ms for pgvector and
+\paragraph{Where both systems are settled, pgvector's tail is wider} At 50\,\% of capacity the p99 latency is 16.2\,ms for pgvector and
 7.4\,ms for Qdrant. At 80\,\% (823 and 1253 queries per second, so pgvector is at a lower absolute rate) it is 54.5
 and 25.7\,ms, a factor of 2.1, and the p99.9 latency is 86.8 and 36.1\,ms. Server CPU per query is
 7.9 and 5.1\,ms at that load, the pattern of the closed-loop measurements (the latency-versus-CPU section of the main text). Qdrant is still settled at
 95\,\%, with a p99 of 30.2\,ms and a p99.9 of 45.3\,ms.
 
-\paragraph{The closed loop shows a different tail.} The closed-loop p99 at 32 clients is 71.1\,ms for pgvector and 22.4\,ms for Qdrant. A closed loop bounds the
+\paragraph{The closed loop shows a different tail} The closed-loop p99 at 32 clients is 71.1\,ms for pgvector and 22.4\,ms for Qdrant. A closed loop bounds the
 queue at the number of clients and an open loop does not. For Qdrant the open-loop p99 at the highest settled level, 95\,\%, is 1.35 times the closed-loop value, so
 although the closed loop keeps the server saturated, its tail is the smaller one. For pgvector the open-loop p99 at its highest settled level, 80\,\%, is
 0.77 times the closed-loop value, which is not a contradiction: its 95\,\% level did not settle (next paragraph), so the highest level we can compare is a lighter one than for Qdrant.
 The closed-loop tail of the concurrency section of the main text should be read as that of a server held at saturation by a fixed number of clients, not as the tail at a given load.
 
-\paragraph{pgvector did not settle at 95\,\%.} The first reading of the data labelled this level steady, because the rule then asked only that latency
+\paragraph{pgvector did not settle at 95\,\%} The first reading of the data labelled this level steady, because the rule then asked only that latency
 not grow. The median latency in the first quarter of the measured part is 656\,ms and in the last quarter 36\,ms:
 a backlog that built up during the ramp was still draining throughout the window (mean 574\,ms, p99 4.0\,s over the whole measured part).
 With 5\,\% spare capacity a backlog of a second takes a long time to go. We therefore added the second direction to the rule (after seeing these
@@ -691,11 +692,11 @@ seconds of a window (a first run with 60\,s windows and a 5\,s ramp showed it al
 Our reading is that new PostgreSQL backends are slow for their first queries; we did not establish why, and a deployment with long-lived connections
 may not see it, as the closed-loop windows of the other experiments, whose backends have been running for a long time, do not.
 
-\paragraph{Beyond capacity.} At 110\,\% neither engine settles, as expected. Of the queries planned in the measured part, 79\,\% (pgvector) and 86\,\% (Qdrant)
+\paragraph{Beyond capacity} At 110\,\% neither engine settles, as expected. Of the queries planned in the measured part, 79\,\% (pgvector) and 86\,\% (Qdrant)
 finished before the window ended, and the median latency grows from 7.0\,s to 12.9\,s and from 3.8\,s to 8.2\,s over the
 measured part. Those numbers depend on the length of the window and carry no tail claim.
 
-\paragraph{Limits.} One $ef$ per build, one query mix, Poisson arrivals only, at most 64 queries in flight, a client on the other socket of the same node, 90\,s windows. The
+\paragraph{Limits} One $ef$ per build, one query mix, Poisson arrivals only, at most 64 queries in flight, a client on the other socket of the same node, 90\,s windows. The
 engines ran on different nodes. We did not vary the number of cores, and we did not test long-lived connections that had been warmed for minutes before the window.
 
 \subsection{Ranking Quality}
@@ -708,7 +709,7 @@ rows of the MS MARCO v2.1 segment stream, about 0.9\,\% of the collection the ju
 rule before looking (the repository file \texttt{docs/E23\_GATE.md}): absolute nDCG only if at least half of the
 relevant documents are in the corpus, a sensitivity analysis if at least 50 queries still have one.
 
-\paragraph{Coverage.} The judgments name v2 documents (2021 and 2022) or v2 passages (2023), while the stream
+\paragraph{Coverage} The judgments name v2 documents (2021 and 2022) or v2 passages (2023), while the stream
 holds v2.1 segments, and the numbers inside the two kinds of identifier are byte offsets in different files (the second
 document is 4806 in v2 and 4810 in v2.1). Comparing the identifiers, as we first did, finds no judged document
 in the corpus; that zero is a failed match, not a coverage. We matched documents by URL instead: all 105{,}546 documents of the corpus
@@ -716,7 +717,7 @@ have exactly one v2 document with the same URL. Of 53{,}761 relevant documents (
 the corpus, a coverage of 0.72\,\%, and 63 queries (25, 17 and 21 of the years 2021, 2022 and 2023) have at least one. The
 coverage is far below one half and the query count is above 50, so the rule allows a sensitivity analysis only.
 
-\paragraph{Setup.} We score those 63 queries. A segment takes the grade of its document, nDCG@10 uses the grades
+\paragraph{Setup} We score those 63 queries. A segment takes the grade of its document, nDCG@10 uses the grades
 as gains, and the ideal ranking is the best ten segments the corpus holds, so a query is scored on what the corpus can
 contain. MRR@10 and Recall@10 count grades 2 and 3 as relevant. The reference is the exact top ten of the same corpus.
 For each engine we built the index 3 times (1M vectors, 1024 dimensions, $M=16$, $ef_{construction}=64$) and kept the
@@ -724,12 +725,13 @@ returned identifiers at ten $ef$ values; the numbers are means over builds, and 
 queries. Table~\ref{tab:ranking} gives the exact result and each engine at $ef=64$ and at the smallest swept $ef$ whose
 recall against the exact neighbors reaches 0.95.
 
-\begin{table}[t]
+\begin{table}[!tbp]
   \caption{Ranking quality of approximate search against exact search on the same 1M corpus (sensitivity analysis,
   63 queries with a relevant document in the corpus). Recall is against the exact neighbors over all 1{,}677 queries.
   Ratios are the engine's value divided by the exact value; the interval is for the mean per-query difference in nDCG@10.}
   \label{tab:ranking}
   \small
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}lrrrrrrr@{}}
     \toprule
     & $ef$ & recall & nDCG@10 & ratio & difference to exact & MRR ratio & R@10 ratio \\
@@ -740,10 +742,10 @@ recall against the exact neighbors reaches 0.95.
     Qdrant & 64 & 0.861 & 0.371 & 0.955 & -0.039 to -0.002 & 0.925 & 0.961 \\
     Qdrant, matched & 384 & 0.954 & 0.382 & 0.984 & -0.023 to +0.004 & 0.966 & 0.994 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
-\paragraph{Result.} The exact top ten has nDCG@10 of 0.388 (95\,\% interval 0.306 to 0.472 over the queries), MRR@10 of 0.489 and
+\paragraph{Result} The exact top ten has nDCG@10 of 0.388 (95\,\% interval 0.306 to 0.472 over the queries), MRR@10 of 0.489 and
 Recall@10 of 0.364 on this corpus; these are not effectiveness numbers, because 99.3\,\% of the relevant documents are
 outside it.
 At the smallest swept $ef$ reaching a recall of 0.95 against the exact neighbors, pgvector (at $ef=512$) keeps 97.9\,\% of
@@ -751,12 +753,12 @@ the exact nDCG@10 and Qdrant (at $ef=384$) 98.4\,\%. The 95\,\% intervals of the
 zero, so at this recall neither engine is distinguishable from exact search on these queries. MRR@10 keeps 96.0\,\% and
 96.6\,\%, Recall@10 98.7\,\% and 99.4\,\%.
 
-\paragraph{Relation to recall.} Over the 20 swept points the nDCG@10 ratio is higher than the recall of the same 63 queries in 19 of them (the
+\paragraph{Relation to recall} Over the 20 swept points the nDCG@10 ratio is higher than the recall of the same 63 queries in 19 of them (the
 table's recall column is over all 1{,}677 queries and is lower). A missed neighbor therefore usually costs less ranking
 quality than its share of the ten suggests. At $ef=32$, with recalls of 0.76 and 0.79, the engines keep 90\,\% and 92\,\% of the exact nDCG@10 and the interval of the
 difference excludes zero; across the grid the interval lies entirely below zero at 6 of 20 points, all at or below $ef=256$.
 
-\paragraph{What this does and does not show.} Only 63 queries, uneven over the years, and a relevance
+\paragraph{What this does and does not show} Only 63 queries, uneven over the years, and a relevance
 signal taken from documents and copied to their segments. The ratios describe how much ranking quality an approximation
 at a given recall costs on a corpus that holds a small part of the relevant documents; they do not rank the two systems by
 effectiveness, which would need a corpus that holds the judged documents. Extending to the full collection of 113 million
