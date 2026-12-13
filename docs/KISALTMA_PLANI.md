@@ -15,6 +15,23 @@ Kılavuzun bu makaleye dokunan kuralları ve durumu:
 | LaTeX: kaynak .tex ve PDF birlikte | — | tamam, Overleaf'ten PDF alınacak |
 | Kapsam: sistem makaleleri deneyle ciddi olmalı, veri yönetimi | — | kapsama uyuyor (veritabanı sistemleri, deneysel sistem makalesi) |
 
+
+## Dergideki tipik uzunluk (toplandı, 13 Aralık 2026)
+
+Kaynak: Crossref'in herkese açık API'si, Information Systems (ISSN 0306-4379), 2014–2019, sayfa aralığı bilinen 531 makale (2019'dan sonrası makale numarası kullandığı için sayfa aralığı yok).
+Sayılar **basılı dergi sayfası**; bizim 57 sayfa `preprint,12pt` düzeninde, daha seyrek. Karşılaştırma için dönüşüm tahmin: 1 basılı sayfa yaklaşık 1,8–2,1 preprint sayfası (gövde 17.000 kelime + 21 tablo ≈ 27–32 basılı sayfa; ölçülmedi, tahmin).
+
+| Ölçü | Basılı sayfa |
+|---|---|
+| Tüm makaleler: medyan | 16 |
+| %25 – %75 | 12 – 20 |
+| %90 | 24 |
+| 30 sayfa ve üstü | %3,8 (531'in 20'si) |
+| 25 sayfa ve üstü | %9 |
+| Başlığında deney/değerlendirme/karşılaştırma/performans/çalışma geçenler (60 makale): medyan, %75 | 14,5 ; 20 |
+
+Sınırlar: yalnızca 2014–2019; makale türleri karışık (anket, kısa makale dahil); başlık anahtar kelimesiyle yapılan sınıflama kaba; yeni ciltlerin sayfa sayıları alınamadı. Dergi kılavuzunda uzunluk sınırı yok. Elimizdeki makale (~27–32 basılı sayfa tahmini) dağılımın en uzun %5–8'inde.
+
 ## Hedef
 
 Gövde yaklaşık 9.000–10.000 kelime, ana metinde 11–12 tablo, 4 şekil. Preprint düzeninde yaklaşık 30–32 sayfa. Gerisi çevrimiçi ek materyale (supplementary) gider ve metinde bir cümleyle anılır.
