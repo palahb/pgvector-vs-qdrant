@@ -16,9 +16,9 @@ There are two LaTeX documents, and the journal wants both at submission (the gui
    `highlights` into a separate file.
 3. First things to look at after compiling: (a) wide tables in the single-column layout (`tab:confounders`, `tab:checklist`, `tab:causal`, `tab:caps`, `tab:caps_nvme`);
    `table*` is treated as `table` there; (b) overfull boxes from long `\texttt{}` names (`\sloppy` is set); (c) the highlights lines (at most 85 characters each);
-   (d) the figures `fig:recall` and `fig:throughput` (`figure*` in one column). **Write down the number of pages of both PDFs.**
+   (d) the figures `fig:recall` and `fig:throughput` (`figure*` in one column). **Write down the number of pages of both PDFs.** Measured on 14 December 2026 with Tectonic 0.17.0 (a local TeX engine, `~/tect/tectonic -X compile main.tex`): the manuscript has 30 pages in the default `[preprint,12pt]` layout (1 highlights page, 1 title page, 24 pages of text, tables and figures, 3 pages of declarations and references), the supplement 20 pages.
 4. The preprint layout (`[preprint,12pt]`, the default here) is spacious. The page count in the journal's own two-column layout can be seen with
-   `\documentclass[final,5p,times,twocolumn]{elsarticle}` (a layout option of the class; we could not try it here). For a double-spaced review copy use `[preprint,review,12pt]`.
+   `\documentclass[final,5p,times,twocolumn]{elsarticle}` (measured: **15 pages**, one of them the highlights page; the median article of Information Systems in 2014--2019 has 16 printed pages). For a double-spaced review copy use `[preprint,review,12pt]`.
 5. Highlights have to be submitted as a **separate editable file** with ``highlights'' in its name: `paper/highlights.txt` (five lines of at most 85 characters). Convert it to
    .docx if the portal does not take .txt.
 6. The abstract must not exceed 250 words and there must be 1 to 7 keywords (both are met, checked by counting; the portal counts again).
