@@ -210,6 +210,18 @@
    "where": "threats",
    "tex": "put the platform effect at 1.2 to 1.7 times, against 21 to 33 times at the limits",
    "check": "round(min(e10_platform_ratios()),1)==1.2 and round(max(e10_platform_ratios()),1)==1.7"
+  },
+  {
+   "id": "rank_coverage",
+   "where": "ranking",
+   "tex": "Only 385 of the 53{,}761 relevant documents (grade 2 or 3) of 214 judged queries are in the corpus, a coverage of 0.72\\,\\%, and 63 queries have at least one",
+   "check": "gate('r_in')==385 and gate('r_total')==53761 and gate('q_judged')==214 and round(100*gate('coverage'),2)==0.72 and gate('q_cov')==63"
+  },
+  {
+   "id": "planner_cells",
+   "where": "planner",
+   "tex": "Of the 360 cells, 9 (2.5\\%) use a sequential scan under the default planner",
+   "check": "e17('cells')==360 and e17('exposed_cells')==9 and round(100*e17('exposure'),1)==2.5"
   }
  ]
 }

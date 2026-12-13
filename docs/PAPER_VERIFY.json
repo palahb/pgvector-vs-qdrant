@@ -447,9 +447,8 @@
  "exempt_labels": [
   "tab:checklist",
   "tab:confounders",
-  "tab:dataset",
   "tab:expmap",
   "tab:sources"
  ],
- "exempt_reason": "tab:checklist and tab:confounders list protocol items, tab:dataset describes the corpus, tab:expmap and tab:sources are indices of the other tables"
+ "exempt_reason": "tab:checklist and tab:confounders list protocol items, tab:expmap and tab:sources are indices of the other tables"
 }

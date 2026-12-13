@@ -118,6 +118,10 @@ class Lookup:
         return [self.e10("hamsi", s, l, "steady_last", "mean_ms") / self.e10("orfoz", s, l, "steady_last", "mean_ms")
                 for s in ("pg_sb1G", "pg_sbq") for l in ("none", "16G")]
 
+    # E17: planner exposure
+    def e17(self, key):
+        return self.j("e17_full_a5bb141_analysis.json")["summary"][key]
+
     # E9: build times
     def e9(self, n, arm, metric):
         for a in self.j("e9_full_31de7f4_analysis.json")["aggregates"]:

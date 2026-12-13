@@ -87,3 +87,20 @@ Her tablo ek materyalde de bir manifeste bağlı kalır; `make verify-paper` ek 
 ## Bilinen risk
 
 Kısaltma, `verify-paper` kayıtlarını (tablo-manifest bağları, 35 başlık iddiası, 10 tablo hücresi denetimi) etkiler. Her adımda `make verify-paper` çalıştırılacak ve yeni etiket (`analysis-v4`) alınacak. Üreteçle yazılan bölümler (E19, E21, E22, E23, M7, commit tablosu) kelime kelime denetlendiği için kısaltılacaksa üreteçleri değişecek.
+
+## Sonuç (13 Aralık 2026, uygulandı)
+
+| Ölçü | Önce | Sonra |
+|---|---|---|
+| Gövde (kelime, tablolar hariç, beyanlar dahil) | 17.023 | ~8.900 (beyanlar ~300, bunlar çıkınca ~8.600) |
+| Ana metinde tablo | 21 | 9 |
+| Ana metinde şekil | 4 | 2 |
+| Özet | 296 kelime | 246 |
+| Anahtar kelime | 8 | 7 |
+| Ayrı highlights dosyası | yok | `paper/highlights.txt` |
+| Ek materyal | yok | `paper/supplement.tex` (11 tablo, 2 şekil) |
+
+Ana metinde kalanlar: ölçüm karıştırıcıları ve kontrol listesi, build, eşleşmiş recall gecikmesi, planner maruziyeti (kısa), gecikme ve CPU, nedensel analiz, eşzamanlılık, bellek (iki platform), quantization, ranking, pooler ve open-loop (kısa).
+Ek materyale giden bölümler: deney haritası, tablo kaynakları, commit tablosu, dizüstü ölçümleri, build ve ingestion ayrıntıları, planner ayrıntısı, per-query recall, eşzamanlılık ayrıntıları, HNSW parametreleri, boyut, buffer pool, pooling, open-loop ve ranking (üreteçli bölümler aynen).
+Üslup: ders raporu ve dizüstü geçmişi tek paragrafa ve bir ek bölüme indirildi; "referee" ve "our first measurements" ifadeleri çıkarıldı ya da tarafsız hale getirildi. Girişte Zhang vd. hakkındaki yanlış cümle (pgvector'ü incelediklerini söylüyordu) düzeltildi: PASE'i incelediler.
+Sayfa sayısı derlenmeden ölçülemedi; Overleaf'te ölçülecek (`paper/OVERLEAF.md`).
