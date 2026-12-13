@@ -14,6 +14,9 @@ Kılavuzun bu makaleye dokunan kuralları ve durumu:
 | Tek kör hakemlik (single anonymized) | — | yazar adları ve GitHub bağlantısı kalabilir |
 | LaTeX: kaynak .tex ve PDF birlikte | — | tamam, Overleaf'ten PDF alınacak |
 | Kapsam: sistem makaleleri deneyle ciddi olmalı, veri yönetimi | — | kapsama uyuyor (veritabanı sistemleri, deneysel sistem makalesi) |
+| Araştırma verisi: "Option C", veri deposuna yükleme ve bağlantı **zorunlu**, olmazsa nedeni yazılır | "talep üzerine sağlarız" | **yetersiz**; ham sonuçlar (~3 GB) bir depoya (ör. Zenodo) yüklenmeli, yazarların işi |
+| Ek materyal teşvik ediliyor; gönderimle birlikte yüklenir, "olduğu gibi" yayımlanır (dizgi ve kontrol yok), sonradan yalnızca revizyonda eklenir/değiştirilir | — | ek materyal tamamı hazır olmalı, ana metinde atıfla anılmalı |
+| Veri/yöntem açıklaması için Data in Brief veya MethodsX ile birlikte gönderim seçeneği | — | harness ve provenance ayrıntıları için seçenek |
 
 
 ## Dergideki tipik uzunluk (toplandı, 13 Aralık 2026)
