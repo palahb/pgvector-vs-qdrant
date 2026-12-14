@@ -1,7 +1,7 @@
 # Target journal check: Information Systems (Elsevier), updated 14 December 2026
 
 On 27 November the journal's Guide for Authors could not be read (ScienceDirect answered HTTP 403). On 13 December the author saved the guide as a PDF
-(`Guide for authors - Information Systems - ISSN 0306-4379 _ ScienceDirect.com by Elsevier.pdf`, 18 pages, printed 13 December 2026), and this note compares
+(`kaynaklar/Guide for authors - Information Systems - ISSN 0306-4379 _ ScienceDirect.com by Elsevier.pdf` in the workspace, 18 pages, printed 13 December 2026), and this note compares
 the manuscript with it. Everything below is read from that file. The manuscript was compiled with Tectonic 0.17.0 (`paper/OVERLEAF.md`).
 
 ## What the guide says and where the manuscript stands

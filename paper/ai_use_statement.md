@@ -25,7 +25,7 @@ the checklist below.
 | Tool | Period | Work |
 |---|---|---|
 | Claude (chat) | Sep-Oct 2026 | Review of the course-project scripts; the first version of the ARF harness (`bench/`), data preparation, summaries and figure scripts; drafts of the paper rewrite and of e-mails to the supervisor |
-| GPT / Codex | Nov 2026 | Review of the project state against the review report; the working plan (`MAKALE_CALISMA_PLANI.md`); the provenance schema and validator, the Slurm orchestration layer, and the first E6/E7 code |
+| GPT / Codex | Nov 2026 | Review of the project state against the review report; the working plan (`MAKALE_CALISMA_PLANI.md`, in `arsiv/` of the workspace); the provenance schema and validator, the Slurm orchestration layer, and the first E6/E7 code |
 | Claude Code | Nov 2026 | Experiments E6-E23 (harness changes, tests, submission, analysis tools, section generators); the verification command (`make verify-paper`), its claim and table checks and the tags; rewrites of the Results, Confounders, Related Work, Discussion, Conclusion and Abstract text and the conversion to the Elsevier template; the referee-response draft; literature checks |
 
 ## What guards the content (also facts)

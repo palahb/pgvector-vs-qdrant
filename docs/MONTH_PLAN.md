@@ -5,7 +5,7 @@ hybrid and mixed read/write workloads (M9), open-loop and multi-core scaling (M8
 quantization and pgvectorscale/VectorChord, 10M scale and second embedding model (M10).
 If these stay out, the title drops "RAG workloads".
 
-The older 25-phase plan (`../MAKALE_CALISMA_PLANI.md` in the workspace root) is the
+The older 25-phase plan (`../arsiv/MAKALE_CALISMA_PLANI.md` in the workspace root) is the
 reference for everything beyond this scope.
 
 ## Weeks
