@@ -67,12 +67,12 @@ Section~\ref{sec:cpu} shows that pgvector needs more CPU per query than Qdrant, 
 latency lead comes mostly from searching its segments in parallel. This section asks where a query's
 CPU goes. One client queries 1M vectors of 1024 dimensions at the matched-recall $ef$ of each build (the
 smallest swept $ef$ that reaches Recall@10 of 0.95). We built pgvector, Qdrant with its automatic segments
-(four) and Qdrant with one segment, %d, %d and %d times. Timing uses repetitions one and two of the sweep; repetition
-zero ran under \texttt{perf record} (user-space cycles of the server processes), and a separate
+(four) and Qdrant with one segment, %d, %d and %d times. Timing uses repetitions one and two of the sweep.
+Repetition zero ran under \texttt{perf record} (user-space cycles of the server processes), and a separate
 30\,s window gives user-space hardware counters per query. The profiles resolve function names only
 after unpacking the images and pointing \texttt{perf report} at them, which we did for both. We sort the
 functions into categories by name: the distance function, graph search with element loading, queues and
-visited sets, the buffer manager (hash lookup, pinning, locks), and the rest. Inlining moves work between
+visited sets, the buffer manager (hash lookup, pinning, locks) and the rest. Inlining moves work between
 categories, so a share is the share of samples whose top frame is in the category.
 """ % (builds[PG], builds[AUTO], builds[SEG1]))
 
@@ -105,10 +105,10 @@ print(r"""\paragraph{The gap is per-read cost, not the number of distances}
 pgvector uses %s times the CPU time per query of Qdrant with its automatic segments and %s times that of Qdrant with one
 segment (ratio of means, with the range over all build pairs). It does not read more vectors. The vectors read per query,
 estimated from cache misses, are %.1f thousand for pgvector (its block counter says %.1f thousand, so the proxy
-is within %.0f\%%), %.1f thousand for Qdrant with one segment and %.1f thousand for four segments, so Qdrant reads %.2f and %.2f
-times as many vectors. The cost per read reverses the order. pgvector spends %.0f cycles per vector read, Qdrant %.0f
+is within %.0f\%%), %.1f thousand for Qdrant with one segment and %.1f thousand for four segments. Qdrant therefore reads %.2f and %.2f
+times as many vectors. The cost per read reverses the order: pgvector spends %.0f cycles per vector read, Qdrant %.0f
 and %.0f, a factor of %.1f (the range over build pairs is %.1f to %.1f). The CPU gap is the product of a smaller number of
-reads and a larger cost per read, not of the distance work.""" % (
+reads and a larger cost per read. It is not a difference in distance work.""" % (
     rr("auto", "server_cpu_ms_per_query"), rr("seg1", "server_cpu_ms_per_query"),
     reads_pg / 1000, mean(*PG, "blocks_per_query") / 1000,
     100 * abs(reads_pg / mean(*PG, "blocks_per_query") - 1),
@@ -119,16 +119,16 @@ reads and a larger cost per read, not of the distance work.""" % (
     *(lambda r: (r[1], r[2]))(ratio("seg1", "cycles_per_vector_read"))))
 print()
 print(r"""\paragraph{Where pgvector's cycles go} The distance function and the loading of elements together take
-%.1f million cycles per query in pgvector and %.1f million in Qdrant with one segment, which is the same work
-(Qdrant's distance function takes %.0f\%% of its cycles because its memory waits are counted there, pgvector's
-fall in the element loader). The difference is everything around it: %.1f million cycles
+%.1f million cycles per query in pgvector and %.1f million in Qdrant with one segment. That is the same work.
+(Qdrant's distance function takes %.0f\%% of its cycles because its memory waits are counted there, while pgvector's
+fall in the element loader.) The difference is everything around it: %.1f million cycles
 in pgvector, %.0f\%% of its total, against %.1f million in Qdrant. In pgvector the buffer manager takes %.0f\%% of the cycles
-(mostly \texttt{hash\_search\_with\_hash\_value}, the buffer-mapping lookup, and lightweight locks), the
-visited-set hash and the candidate heaps %.0f\%%, and a further %.0f\%% of the samples fall on addresses of the stripped
+(mostly \texttt{hash\_search\_with\_hash\_value}, the buffer-mapping lookup, and lightweight locks), and the
+visited-set hash and the candidate heaps take %.0f\%%. A further %.0f\%% of the samples fall on addresses of the stripped
 \texttt{postgres} binary that have no name. The largest of these lie next to buffer-table symbols
 (\texttt{BufTableDelete}, \texttt{LockBufHdr}), so we read them as more buffer-manager work, but we did not attribute them.
 Qdrant has no counterpart: its request path, scheduling and result merging take %.0f\%% of its cycles.
-pgvector retires %.2f instructions per cycle against %.2f for Qdrant, which fits Qdrant's cycles being dominated by waiting
+pgvector retires %.2f instructions per cycle against %.2f for Qdrant. This fits Qdrant's cycles being dominated by waiting
 for vector data, and pgvector's by instructions around the data. The functions that carry the distance samples are
 \texttt{VectorInnerProduct.fma} in pgvector and \texttt{dot\_similarity\_avx} in Qdrant, so both run AVX/FMA code, although
 the processors also support AVX-512.""" % (
@@ -138,9 +138,9 @@ the processors also support AVX-512.""" % (
 print()
 print(r"""\paragraph{What was not measured} Neither engine reports how many distances a query computes, and
 the nodes allow neither root nor eBPF, so the distance count is a proxy. Two upper bounds are consistent for pgvector. The time in distance
-functions, divided by the 248\,ns of the fastest kernel in our pinned-core probe (E7), allows at most %.1f thousand distances per query;
-the block counter gives %.1f thousand. For Qdrant the same time bound gives at most %.1f thousand (one segment) and %.1f thousand
-(four segments), and the cache-miss proxy %.1f and %.1f thousand. User-space cycles only are profiled, so time in the kernel
+functions, divided by the 248\,ns of the fastest kernel in our pinned-core probe (E7), allows at most %.1f thousand distances per query.
+The block counter gives %.1f thousand. For Qdrant the same time bound gives at most %.1f thousand (one segment) and %.1f thousand
+(four segments), and the cache-miss proxy %.1f and %.1f thousand. Only user-space cycles are profiled, so time in the kernel
 (page-cache and system calls) is outside the table. Qdrant's matched $ef$ differs between builds (the grid is coarse), which moves
 its means by up to the spread shown in the analysis file.
 """ % (mean(*PG, "distances_upper_avx512") / 1000, mean(*PG, "blocks_per_query") / 1000,

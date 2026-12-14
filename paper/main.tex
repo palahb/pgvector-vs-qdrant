@@ -71,6 +71,7 @@ vector databases \sep approximate nearest neighbor search \sep HNSW \sep pgvecto
 
 %% =============================================================
 \section{Introduction}
+% AUTHORS: write this section in your own words (see docs/YAZIM_NOTLARI.md). The text below is a draft by the assistant; keep the facts and the citations, change the sentences.
 %% =============================================================
 
 Retrieval-Augmented Generation (RAG) systems combine a large language model with an
@@ -113,44 +114,41 @@ This paper makes the following contributions.
 
 \subsection{HNSW and the Two Systems}
 
-HNSW~\cite{malkov2018} is a multi-layer proximity graph: sparse upper layers allow long jumps and dense lower layers refine locally. Construction takes $M$, the
-number of neighbors per node, and $ef_{construction}$, the candidate list size during insertion; at query time $ef$ sets the size of the candidate list, and a larger
-$ef$ gives higher recall at higher latency. The two systems reach different recall at the same $ef$, so we compare them along their recall--latency curves.
+HNSW~\cite{malkov2018} is a multi-layer proximity graph. Its sparse upper layers allow long jumps, and its dense lower layers refine the search locally. Construction
+takes two parameters: $M$, the number of neighbors per node, and $ef_{construction}$, the size of the candidate list during insertion. At query time $ef$ sets the size of
+the candidate list. A larger $ef$ gives higher recall at higher latency. The two systems reach different recall at the same $ef$, so we compare them along their
+recall--latency curves.
 
-\textbf{Storage.} pgvector stores each vector as a column value in a PostgreSQL heap tuple and keeps its HNSW graph in index pages managed by the shared buffer
-pool~\cite{pgvector,postgres_docs}. A 1024-dimensional \texttt{vector} is about 4\,KB, too large for a heap tuple, so it is moved into the table's TOAST relation
-(the heap is 1.1\% of its size); our query returns only \texttt{id}, so an index scan never fetches the vector from TOAST. Qdrant divides a collection into segments,
-each with its own vector storage and HNSW graph, in memory or memory-mapped from disk~\cite{qdrant}.
+\textbf{Storage.} pgvector stores each vector as a column value in a PostgreSQL heap tuple. Its HNSW graph lives in index pages managed by the shared buffer
+pool~\cite{pgvector,postgres_docs}. A 1024-dimensional \texttt{vector} takes about 4\,KB, which is too large for a heap tuple, so PostgreSQL moves it into the table's TOAST
+relation (the heap is 1.1\% of its size). Our query returns only \texttt{id}, so an index scan never fetches the vector from TOAST. Qdrant divides a collection into
+segments. Each segment has its own vector storage and HNSW graph, held in memory or memory-mapped from disk~\cite{qdrant}.
 
-\textbf{Index construction and query path.} pgvector builds the graph with a separate \texttt{CREATE INDEX} after the rows are loaded, with parallel maintenance
-workers, in memory as long as the graph fits in \texttt{maintenance\_work\_mem}; each connection is served by its own backend process. Qdrant writes incoming points to
-appendable segments and a background optimizer builds their HNSW indexes later, only for segments larger than an indexing threshold (20\,MB by default; smaller
-segments are searched exhaustively~\cite{qdrant}), so an upsert call returns before the index is complete; it runs as one multi-threaded process that searches the
-segments of a collection in parallel.
+\textbf{Index construction and query path.} pgvector builds the graph with a separate \texttt{CREATE INDEX} after the rows are loaded. The build uses parallel maintenance
+workers and stays in memory as long as the graph fits in \texttt{maintenance\_work\_mem}. Each connection is served by its own backend process. Qdrant writes incoming
+points to appendable segments, and a background optimizer builds their HNSW indexes later, but only for segments larger than an indexing threshold (20\,MB by default).
+Smaller segments are searched exhaustively~\cite{qdrant}. An upsert call therefore returns before the index is complete. Qdrant runs as one multi-threaded process and
+searches the segments of a collection in parallel.
 
 \subsection{Related Work}
 
-Zhang et al.~\cite{zhang2024} ask whether relational systems have fundamental limitations for vector search. Their case study compares PASE, a PostgreSQL-based
-extension, with Faiss and traces the gap to implementation issues, among them the buffer manager and page-based indirection (RC\#2), limited intra-query parallelism
-(RC\#3) and a page-oriented layout (RC\#4). We test whether these causes carry over to pgvector, which they do not analyze, and compare it with a specialized system
-under a database-level protocol. Aumüller et al.~\cite{aumuller2020} define the usual methodology for ANN algorithms, recall--throughput curves with exact ground
-truth, which we apply at the database level. Suites that benchmark full systems exist, for example VectorDBBench~\cite{vectordbbench}, but they rank systems under their
-own default configurations and clients; we ask instead which measurement choices change the ranking.
+Zhang et al.~\cite{zhang2024} ask whether relational systems have fundamental limitations for vector search. They compare PASE, a PostgreSQL-based extension, with Faiss
+and trace the gap to implementation issues. Three of them are the buffer manager and page-based indirection (RC\#2), limited intra-query parallelism (RC\#3) and a
+page-oriented layout (RC\#4). We test whether these causes carry over to pgvector, which they do not analyze, and we compare it with a specialized system under a
+database-level protocol. Aumüller et al.~\cite{aumuller2020} define the usual methodology for ANN algorithms: recall--throughput curves with exact ground truth. We apply
+it at the database level. Suites that benchmark full systems exist, for example VectorDBBench~\cite{vectordbbench}. They rank systems under their own default
+configurations and clients. We ask instead which measurement choices change the ranking.
 
 \subsection{Systems and Indexes Outside This Study}
 \label{sec:outside}
 
-Both systems here use an in-memory HNSW graph with float32 vectors, so that measurement choices can
-be isolated. Other work would change the answer to the question that motivates the comparison, and we
-do not measure it: other vector systems such as Milvus~\cite{milvus2021} and VBase~\cite{vbase2023};
-indexes for data larger than memory, such as DiskANN~\cite{diskann2019}, SPANN~\cite{spann2021},
-Starling~\cite{starling2024} and the entries of the Big-ANN competition~\cite{bigann2022}; filtered
-search, as in Filtered-DiskANN~\cite{filtereddiskann2023} and ACORN~\cite{acorn2024}; and the
-PostgreSQL-native alternatives pgvectorscale~\cite{pgvectorscale} (a StreamingDiskANN index with
-statistical binary quantization) and VectorChord~\cite{vectorchord} (RaBitQ~\cite{rabitq2024}), whose
-authors report large improvements from vendor-run benchmarks that we have not reproduced. A comparison
-that excludes them answers which float32 HNSW implementation is cheaper, and not which system a team
-should deploy.
+Both systems here use an in-memory HNSW graph with float32 vectors, so measurement choices can be isolated. Other work would change the answer to the question that
+motivates the comparison, and we do not measure it. This includes other vector systems such as Milvus~\cite{milvus2021} and VBase~\cite{vbase2023}, and indexes for data
+larger than memory: DiskANN~\cite{diskann2019}, SPANN~\cite{spann2021}, Starling~\cite{starling2024} and the entries of the Big-ANN competition~\cite{bigann2022}. It also
+includes filtered search, as in Filtered-DiskANN~\cite{filtereddiskann2023} and ACORN~\cite{acorn2024}. Two PostgreSQL-native alternatives are
+pgvectorscale~\cite{pgvectorscale}, with a StreamingDiskANN index and statistical binary quantization, and VectorChord~\cite{vectorchord}, which uses
+RaBitQ~\cite{rabitq2024}. Their authors report large improvements from vendor-run benchmarks that we have not reproduced. A comparison that excludes them answers which
+float32 HNSW implementation is cheaper. It does not answer which system a team should deploy.
 
 %% =============================================================
 \section{Methodology}
@@ -158,119 +156,107 @@ should deploy.
 
 \subsection{Problem and Metrics}
 
-We use $k=10$ nearest neighbors under cosine similarity. Corpus vectors have unit norm up to
-$10^{-4}$ (the first 10{,}000 norms lie between 0.99994 and 1.00007), and vectors truncated to fewer
-dimensions are normalized again, so cosine similarity is the inner product up to that precision.
-Exact ground truth is computed over the whole corpus in single precision with batched matrix
-products. Ties at rank $k$ are broken arbitrarily and we did not count the queries that have them, so a
-returned neighbor with the same score as a ground-truth neighbor may count as a miss. Recall is
+We use $k=10$ nearest neighbors under cosine similarity. Corpus vectors have unit norm up to $10^{-4}$ (the first 10{,}000 norms lie between 0.99994 and 1.00007), and
+vectors truncated to fewer dimensions are normalized again. Cosine similarity is therefore the inner product up to that precision. Exact ground truth is computed over
+the whole corpus in single precision with batched matrix products. Ties at rank $k$ are broken arbitrarily, and we did not count the queries that have them. A returned
+neighbor with the same score as a ground-truth neighbor may thus count as a miss. Recall is
 \begin{equation}
 \text{Recall@}k=\frac{|\mathcal{R}_k\cap\mathcal{G}_k|}{k},
 \end{equation}
-where $\mathcal{R}_k$ is the returned set and $\mathcal{G}_k$ the exact top-$k$. Recall is the only
-quality measure of the main experiments; Section~\ref{sec:ranking} relates it to nDCG@10. We report
-mean and 99th-percentile (p99) latency, throughput, index build time, index size and the engine-side
-execution time per query. Every query returns identifiers only: the pgvector query selects the
-\texttt{id} column, and the three Qdrant paths set the payload off and do not request vectors (we
-checked this in the client, not on the server).
+where $\mathcal{R}_k$ is the returned set and $\mathcal{G}_k$ the exact top-$k$. Recall is the only quality measure of the main experiments;
+Section~\ref{sec:ranking} relates it to nDCG@10. We report mean and 99th-percentile (p99) latency, throughput, index build time, index size and the engine-side execution
+time per query. Every query returns identifiers only. The pgvector query selects the \texttt{id} column, and the three Qdrant paths set the payload off and do not request
+vectors. We checked this in the client, not on the server.
 
 \subsection{Dataset and Queries}
 
-The corpus is the first $10^6$ passages of MS MARCO v2.1~\cite{msmarco} with 1024-dimensional Cohere
-embed-english-v3.0 embeddings~\cite{cohere2024}; the 100K and 500K corpora are prefixes of it.
-Passages have 161.7 words on average (median 155). As queries we use the 1{,}677 TREC Deep Learning
-2021--2023 queries that come with the collection, embedded with the query input type of the same
-model; none of them is in the corpus. For the dimensionality experiments we truncate corpus and query
-vectors to their first $d$ components and normalize them again. To our knowledge Cohere embed-v3 was
-not trained with a Matryoshka objective, so truncated vectors need not behave like native
-low-dimensional embeddings.
+The corpus is the first $10^6$ passages of MS MARCO v2.1~\cite{msmarco} with 1024-dimensional Cohere embed-english-v3.0 embeddings~\cite{cohere2024}. The 100K and 500K
+corpora are prefixes of it. Passages have 161.7 words on average (median 155). The queries are the 1{,}677 TREC Deep Learning 2021--2023 queries that come with the
+collection, embedded with the query input type of the same model. None of them is in the corpus. For the dimensionality experiments we truncate corpus and query vectors to
+their first $d$ components and normalize them again. To our knowledge Cohere embed-v3 was not trained with a Matryoshka objective, so truncated vectors need not behave like
+native low-dimensional embeddings.
 
 \subsection{Environment}
 \label{sec:env}
 
-All experiments run on compute nodes of the TRUBA/ARF cluster, each measurement with a node to itself. A node has two Intel Xeon Gold 6258R processors
-(2$\times$28 cores, 2.7\,GHz, no simultaneous multithreading) and 187\,GB of memory, and runs Rocky Linux 9.2 under Slurm with cgroup-v2 confinement. Database
-files are on the node-local disk, a rotational drive behind a RAID controller that writes 167\,MB/s sequentially and serves a random 8\,KiB read in 4.8\,ms
-(median, \texttt{O\_DIRECT}). The nodes we used have no NVMe device (\texttt{lsblk} on two \texttt{hamsi} nodes, one \texttt{barbun} node and the \texttt{smp}
-node shows one rotational disk, with \texttt{/tmp} on it); the cluster's documentation states that \texttt{/tmp} is NVMe on all servers, which holds on the
-\texttt{orfoz} partition (we checked eight of the nine nodes we used directly) but not on those nodes. Every result that depends on storage is therefore for a
-rotational disk, a worst case, except the memory-limit experiment, which we repeated on \texttt{orfoz} (Section~\ref{sec:memory}); the builds were not repeated
-there. Both engines run from Apptainer images pinned by digest: PostgreSQL 17.11 with pgvector 0.8.6 and Qdrant 1.19.1. The server is pinned to 8 cores of
-socket~0 and the client to the 28 cores of socket~1, so the client never competes with the engine for cores or last-level cache. Each result file records
-the node, topology, kernel, image digests and the complete engine configuration.
+All experiments run on compute nodes of the TRUBA/ARF cluster, each measurement with a node to itself. A node has two Intel Xeon Gold 6258R processors (2$\times$28 cores,
+2.7\,GHz, no simultaneous multithreading) and 187\,GB of memory. It runs Rocky Linux 9.2 under Slurm with cgroup-v2 confinement. Database files are on the node-local disk,
+a rotational drive behind a RAID controller. Measured with \texttt{O\_DIRECT}, it writes 167\,MB/s sequentially and serves a random 8\,KiB read in 4.8\,ms (median).
 
-\textbf{Configuration.} Unless stated otherwise both systems build HNSW with $M=16$ and $ef_{construction}=64$ (pgvector's defaults; Qdrant's is 100, so we set
-it). PostgreSQL has \texttt{shared\_buffers} 32\,GB, \texttt{effective\_cache\_size} 64\,GB, \texttt{maintenance\_work\_mem} 16\,GB and 7 parallel maintenance
-workers, with the table's \texttt{parallel\_workers} set to 7 because PostgreSQL otherwise plans the build workers from the heap size, which holds only TOAST
-pointers; \texttt{jit} is off. Both engines compute 32-bit distances with AVX/FMA code, although the processors also support AVX-512 (the profiles of
-Section~\ref{sec:causal} show pgvector's FMA clone and Qdrant's AVX kernel), so a difference between them is not one of AVX-512 against AVX2. Qdrant runs with
-its defaults: vectors in memory, indexing threshold 20\,MB, four segments.
+The nodes we used have no NVMe device. \texttt{lsblk} on two \texttt{hamsi} nodes, one \texttt{barbun} node and the \texttt{smp} node shows one rotational disk, with
+\texttt{/tmp} on it. The cluster's documentation says that \texttt{/tmp} is NVMe on all servers. That holds on the \texttt{orfoz} partition (we checked eight of the nine
+nodes we used directly) but not on the nodes above. Every result that depends on storage is therefore for a rotational disk and is a worst case. The exception is the
+memory-limit experiment, which we repeated on \texttt{orfoz} (Section~\ref{sec:memory}). The builds were not repeated there.
+
+Both engines run from Apptainer images pinned by digest: PostgreSQL 17.11 with pgvector 0.8.6 and Qdrant 1.19.1. The server is pinned to 8 cores of socket~0 and the client to
+the 28 cores of socket~1, so the client never competes with the engine for cores or last-level cache. Each result file records the node, topology, kernel, image digests and
+the complete engine configuration.
+
+\textbf{Configuration.} Unless stated otherwise, both systems build HNSW with $M=16$ and $ef_{construction}=64$. These are pgvector's defaults; Qdrant's default is 100, so we
+set it. PostgreSQL has \texttt{shared\_buffers} 32\,GB, \texttt{effective\_cache\_size} 64\,GB, \texttt{maintenance\_work\_mem} 16\,GB and 7 parallel maintenance workers,
+and \texttt{jit} is off. We also set the table's \texttt{parallel\_workers} to 7, because PostgreSQL otherwise plans the build workers from the heap size, and the heap holds
+only TOAST pointers. Both engines compute 32-bit distances with AVX/FMA code, although the processors also support AVX-512. The profiles of Section~\ref{sec:causal} show
+pgvector's FMA clone and Qdrant's AVX kernel, so a difference between the engines is not one of AVX-512 against AVX2. Qdrant runs with its defaults: vectors in memory,
+indexing threshold 20\,MB and four segments.
 
 \subsection{Measurement Protocol}
 \label{sec:protocol}
 
-\textbf{Build.} For pgvector we load the data with a single-stream binary \texttt{COPY} into
-\texttt{items(id bigint primary key, embedding vector(d))} and then run \texttt{CREATE INDEX}. For
-Qdrant we upload over gRPC in a single stream with batches of 512 points and then poll until the
-collection reports \texttt{green} on three consecutive checks. Build time is load plus index time for
-pgvector and upload plus the indexing wait for Qdrant; we also record how many vectors Qdrant indexed.
+\textbf{Build.} For pgvector we load the data with a single-stream binary \texttt{COPY} into \texttt{items(id bigint primary key, embedding vector(d))} and then run
+\texttt{CREATE INDEX}. For Qdrant we upload over gRPC in a single stream with batches of 512 points and poll until the collection reports \texttt{green} on three
+consecutive checks. Build time is load plus index time for pgvector, and upload plus the indexing wait for Qdrant. We also record how many vectors Qdrant indexed.
 
-\textbf{Clients.} pgvector is queried through psycopg~3 with binary parameters and prepared statements. Qdrant is queried three ways: \emph{gRPC-lean} (the generated
-protobuf stub), \emph{gRPC} (the official Python client) and \emph{REST} (the official client over HTTP/JSON). The overhead of gRPC-lean is close to psycopg's, so it
-gives the fairest view of the engine; the others show what users of the official client experience.
+\textbf{Clients.} pgvector is queried through psycopg~3 with binary parameters and prepared statements. Qdrant is queried three ways: \emph{gRPC-lean} (the generated protobuf
+stub), \emph{gRPC} (the official Python client) and \emph{REST} (the official client over HTTP/JSON). The overhead of gRPC-lean is close to psycopg's, so it gives the
+fairest view of the engine. The other two show what users of the official client experience.
 
-\textbf{Latency sweep.} We sweep ten values of $ef$ from 16 to 768 for each client path, with one
-persistent connection, 500 untimed warm-up queries drawn from the corpus and three sequential passes
-over all 1{,}677 queries. For pgvector we record the custom and the generic query plan at every $ef$
-and set \texttt{enable\_seqscan=off} so that every measurement uses the HNSW index
-(Section~\ref{sec:confounders} explains why).
+\textbf{Latency sweep.} We sweep ten values of $ef$ from 16 to 768 for each client path. Each point uses one persistent connection, 500 untimed warm-up queries drawn from
+the corpus and three sequential passes over all 1{,}677 queries. For pgvector we record the custom and the generic query plan at every $ef$ and set
+\texttt{enable\_seqscan=off}, so that every measurement uses the HNSW index (Section~\ref{sec:confounders} explains why).
 
-\textbf{Concurrency.} We run a closed loop with $C\in\{1,2,4,8,16,32,48\}$ client \emph{processes}, each
-holding one persistent connection and sending queries back to back; we discard the first 5\,s and
-measure the next 30\,s. Each engine runs at $ef=64$ and at the smallest swept $ef$ that reaches
-Recall@10 $\geq 0.95$ (matched recall).
+\textbf{Concurrency.} We run a closed loop with $C\in\{1,2,4,8,16,32,48\}$ client \emph{processes}. Each holds one persistent connection and sends queries back to back. We
+discard the first 5\,s and measure the next 30\,s. Each engine runs at $ef=64$ and at the smallest swept $ef$ that reaches Recall@10 $\geq 0.95$ (matched recall).
 
-\textbf{Telemetry.} For every window we record engine-side execution time per query, shared-buffer hits and reads, server and client CPU time from \texttt{/proc},
-context switches, user-level hardware counters from \texttt{perf stat} and, for PostgreSQL, the wait events of active backends every 10\,ms.
+\textbf{Telemetry.} For every window we record the engine-side execution time per query, shared-buffer hits and reads, server and client CPU time from \texttt{/proc},
+context switches and user-level hardware counters from \texttt{perf stat}. For PostgreSQL we also sample the wait events of active backends every 10\,ms.
 
-\textbf{Memory limits.} At 1M vectors, pgvector (with 1\,GB of shared buffers and, in a second arm, with shared buffers set to a quarter of the limit) and Qdrant
-(vectors and graph memory-mapped) run without a limit and under cgroup limits of 16, 8 and 4\,GB. For every system, limit and repetition a Slurm job builds the
-index, evicts its files from the page cache (\texttt{posix\_fadvise}, checked with \texttt{fincore}), restarts the server under the limit and runs three passes
-over all 1{,}677 queries at $ef=128$, each in a random order that depends on the repetition: the first pass is the cold start and the later passes are the
-steady state. Each configuration is run three times. The pgvector arms at 4\,GB did not finish within the 3\,h job limit we had set, so we ran those six jobs
-again with 48\,h on the same commit. The whole matrix was then run a second time on the \texttt{orfoz} partition (112 cores and an NVMe device per node), with the
-same commit, configuration, seeds and queries, as a separate set that is never pooled with the first.
+\textbf{Memory limits.} At 1M vectors we run pgvector and Qdrant without a limit and under cgroup limits of 16, 8 and 4\,GB. pgvector has two arms, with 1\,GB of shared
+buffers and with shared buffers set to a quarter of the limit. Qdrant memory-maps its vectors and graph. For every system, limit and repetition, a Slurm job builds the
+index, evicts its files from the page cache (\texttt{posix\_fadvise}, checked with \texttt{fincore}) and restarts the server under the limit. It then runs three passes over
+all 1{,}677 queries at $ef=128$, each in a random order that depends on the repetition. The first pass is the cold start, and the later passes are the steady state. Each
+configuration is run three times.
+
+The pgvector arms at 4\,GB did not finish within the 3\,h job limit we had set, so we ran those six jobs again with 48\,h on the same commit. We then ran the whole matrix a
+second time on the \texttt{orfoz} partition (112 cores and an NVMe device per node) with the same commit, configuration, seeds and queries. It is a separate set that we never
+pool with the first.
 
 \subsection{Provenance and Reproducibility}
 \label{sec:provenance}
 
-The results come from many commits of the harness, one per experiment, because each was gated by a smoke test, a pilot and a full run of the exact commit. We
-therefore make a two-part promise. Every raw result keeps the commit that produced it in its file and in the manifest of its experiment, with the Slurm jobs, the
-node, the image digests and the file checksums (the supplement lists them). And every analysis, table and generated section of this paper is regenerated from the raw
-results by one set of analysis tools, the one at the tag \texttt{analysis-v5}; the harness is pinned by the tag \texttt{harness-v1}. The command \texttt{make
-verify-paper} regenerates the 20 tracked analysis files and compares them with the tracked ones, checks the generated sections and the structure of the text, binds every
-table and figure to a manifest and an analysis file, recomputes the headline numbers and the cells of the hand-typed result tables, and runs the unit tests.
-The command does not check the numbers typed into the prose of sections without a generator, apart from the headline numbers; the first experiments (E1 to E5)
-predate the provenance system; one analysis, of the first open-loop run, is regenerated with the tools of the commit that produced it; and the raw results
-themselves (about 3\,GB) are not in the repository, only their checksums.
+The results come from many commits of the harness, one per experiment, because each experiment was gated by a smoke test, a pilot and a full run of the exact commit. We
+therefore make a two-part promise. First, every raw result keeps the commit that produced it in its file and in the manifest of its experiment, together with the Slurm
+jobs, the node, the image digests and the file checksums (the supplement lists them). Second, every analysis, table and generated section of this paper is regenerated from
+the raw results by one set of analysis tools, the one at the tag \texttt{analysis-v6}. The harness itself is pinned by the tag \texttt{harness-v1}.
+
+The command \texttt{make verify-paper} regenerates the 20 tracked analysis files and compares them with the tracked ones. It checks the generated sections and the structure of
+the text, binds every table and figure to a manifest and an analysis file, recomputes the headline numbers and the cells of the hand-typed result tables, and runs the unit
+tests. It does not check the numbers typed into the prose of sections without a generator, apart from the headline numbers. The first experiments (E1 to E5) predate the
+provenance system. One analysis, of the first open-loop run, is regenerated with the tools of the commit that produced it. The raw results themselves (about 3\,GB) are not in
+the repository, only their checksums.
 
 %% =============================================================
 \section{Measurement Confounders}
 \label{sec:confounders}
 %% =============================================================
 
-Our first measurements of the same two systems were taken on a laptop with Docker, a thread-based
-Python client and default settings (the supplement compares them with the controlled results). They
-led to three conclusions. At equal $ef$, pgvector's mean latency at 100K vectors was 1.6 to 3.7 times
-lower than Qdrant's (2.2 times at $ef=64$), Qdrant built its indexes 3.5--4.7$\times$ faster, and
-Qdrant's throughput did not increase with more clients while its p99 latency reached 864\,ms. None
-of these conclusions holds under the protocol of Section~\ref{sec:protocol}.
-Table~\ref{tab:confounders} lists ten confounders with their mechanism and measured effect. Nine are
-causes of the first results or problems found while building the controlled harness, and the tenth,
-intra-query parallelism, only became visible once the harness could separate latency from CPU cost
-(Section~\ref{sec:cpu}). Each of them is easy to introduce by accident, and each one changes a result.
-Table~\ref{tab:checklist} turns the list into a checklist that states how to detect each confounder and
-how this study avoids it.
+Our first measurements of the same two systems were taken on a laptop with Docker, a thread-based Python client and default settings (the supplement compares them with the
+controlled results). They led to three conclusions. At equal $ef$, pgvector's mean latency at 100K vectors was 1.6 to 3.7 times lower than Qdrant's (2.2 times at $ef=64$).
+Qdrant built its indexes 3.5--4.7$\times$ faster. And Qdrant's throughput did not increase with more clients, while its p99 latency reached 864\,ms. None of these conclusions
+holds under the protocol of Section~\ref{sec:protocol}.
+
+Table~\ref{tab:confounders} lists ten confounders with their mechanism and measured effect. Nine explain the first results or turned up while we built the controlled harness.
+The tenth, intra-query parallelism, became visible only once the harness could separate latency from CPU cost (Section~\ref{sec:cpu}). Each is easy to introduce by accident,
+and each changes a result. Table~\ref{tab:checklist} turns the list into a checklist: how to detect each confounder and how this study avoids it.
 
 \begin{table*}[!tbp]
   \caption{Confounders in vector database benchmarks and their measured effect}
@@ -399,15 +385,13 @@ how this study avoids it.
 \subsection{Build Time}
 \label{sec:build}
 
-Build times depended on the node as much as on the system (pgvector at 500K: 144\,s on one node and 88--98\,s on another; Qdrant at 1M: 283\,s against
-362--383\,s), and both systems write to a spinning disk. We therefore repeated every build three times on a single node, alternating the engines, and report only
-these runs (Table~\ref{tab:build}).
+Build times depended on the node as much as on the system. In the scale runs the same build took very different times on different nodes: pgvector at 500K took 144\,s on one
+node and 88--98\,s on another, and Qdrant at 1M took 283\,s against 362--383\,s. Both systems write to a spinning disk. We therefore repeated every build three times on a single
+node, alternating the engines, and report only these runs (Table~\ref{tab:build}).
 
-On the same node pgvector's load and \texttt{CREATE INDEX} take 20.4, 93.7 and 307\,s at 100K, 500K
-and 1M, and Qdrant's upload and indexing take 17.5, 178 and 370\,s. Qdrant is 1.17$\times$ faster at
-100K, and pgvector is 1.9$\times$ faster at 500K and 1.2$\times$ faster at 1M. The standard deviation
-of the total across the three builds is at most 13\% of the mean. Only 4--10\% of Qdrant's build time
-falls after the last upsert returns, so its total is almost entirely the single-stream gRPC upload.
+On that node pgvector's load and \texttt{CREATE INDEX} take 20.4, 93.7 and 307\,s at 100K, 500K and 1M. Qdrant's upload and indexing take 17.5, 178 and 370\,s. Qdrant is
+1.17$\times$ faster at 100K, and pgvector is 1.9$\times$ faster at 500K and 1.2$\times$ faster at 1M. The standard deviation of the total across the three builds is at most 13\%
+of the mean. Only 4--10\% of Qdrant's build time falls after the last upsert returns, so its total is almost entirely the single-stream gRPC upload.
 
 \begin{table*}[!tbp]
   \caption{Build time (s, mean $\pm$ standard deviation of three builds on one node,
@@ -427,30 +411,24 @@ falls after the last upsert returns, so its total is almost entirely the single-
   \end{tabular}}
 \end{table*}
 
-This comparison depends on how each system is loaded. Building each system in several configurations
-on one node (supplement, ``Build and Ingestion Details'') shows that Qdrant with four parallel streams,
-batches of 4096 points and deferred indexing cuts its total from 356 to 206\,s at 1M (1.7$\times$), and
-that pgvector's load is limited by write-ahead logging to the spinning disk: with an unlogged table
-the load takes 22\,s instead of 93\,s at 1M. Against the tuned Qdrant, logged pgvector is about equal at
-500K (107 against 99\,s) and Qdrant is 1.4$\times$ faster at 1M (206 against 296\,s). We therefore do not
-claim that either system builds faster.
+The comparison depends on how each system is loaded. We built each system in several configurations on one node (supplement, ``Build and Ingestion Details''). Qdrant with four
+parallel streams, batches of 4096 points and deferred indexing cuts its total at 1M from 356 to 206\,s (1.7$\times$). pgvector's load is limited by write-ahead logging to the
+spinning disk: with an unlogged table it takes 22\,s instead of 93\,s at 1M. Against the tuned Qdrant, logged pgvector is about equal at 500K (107 against 99\,s), and Qdrant is
+1.4$\times$ faster at 1M (206 against 296\,s). We therefore do not claim that either system builds faster.
 
-The size of pgvector's index does not depend on $M$ (3.81\,GiB at 500K for $M=16$, 32 and 64) but on the
-page layout. At 1024 dimensions an element tuple takes 4{,}176 bytes, a second element does not fit on an
-8\,KiB page, and the index uses one page per vector (7.61\,GiB at 1M). Qdrant has no such constraint.
+The size of pgvector's index depends on the page layout and not on $M$ (3.81\,GiB at 500K for $M=16$, 32 and 64). At 1024 dimensions an element tuple takes 4{,}176 bytes. A second
+element does not fit on an 8\,KiB page, so the index uses one page per vector (7.61\,GiB at 1M). Qdrant has no such constraint.
 
 \subsection{Latency at Matched Recall}
 
-Figure~\ref{fig:recall} shows the recall--latency curves, end to end in the top row and engine side in the
-bottom row, and Table~\ref{tab:matched} reads them at two recall targets. At every scale and target,
-Qdrant's single-client engine latency is 3.0--3.9$\times$ lower than pgvector's, with its default four
-segments searched in parallel (Section~\ref{sec:cpu} separates this from CPU cost), and its p99 latency is
-closer to its mean. End-to-end results depend on the client path: with gRPC-lean Qdrant remains
-1.7--3.3$\times$ faster, with the official gRPC client 0.8--2.3$\times$ and with REST 0.5--1.7$\times$.
-At Recall@10 = 0.90 a Qdrant user on REST waits longer than a pgvector user at every scale. The difference
-between end-to-end and engine time is about 0.1\,ms for psycopg, 0.35\,ms for gRPC-lean and 1.1--1.2\,ms for
-the official gRPC client, so most of the time a Python user of the official client waits is spent in the
-client; REST also adds 0.4--0.5\,ms of server time, which we attribute to JSON handling.
+Figure~\ref{fig:recall} shows the recall--latency curves, end to end in the top row and engine side in the bottom row. Table~\ref{tab:matched} reads them at two recall targets. At
+every scale and target, Qdrant's single-client engine latency is 3.0--3.9$\times$ lower than pgvector's, with its default four segments searched in parallel
+(Section~\ref{sec:cpu} separates this from CPU cost). Its p99 latency is closer to its mean.
+
+End-to-end results depend on the client path. With gRPC-lean Qdrant remains 1.7--3.3$\times$ faster, with the official gRPC client 0.8--2.3$\times$ and with REST 0.5--1.7$\times$. At
+Recall@10 = 0.90 a Qdrant user on REST waits longer than a pgvector user at every scale. The gap between end-to-end and engine time is about 0.1\,ms for psycopg, 0.35\,ms for
+gRPC-lean and 1.1--1.2\,ms for the official gRPC client. Most of the time a Python user of the official client waits is therefore spent in the client. REST also adds 0.4--0.5\,ms of
+server time, which we attribute to JSON handling.
 
 \begin{figure*}[!tbp]
   \centering
@@ -487,25 +465,24 @@ client; REST also adds 0.4--0.5\,ms of server time, which we attribute to JSON h
 \subsection{Planner Exposure}
 \label{sec:planner}
 
-The main experiments force the HNSW index (\texttt{enable\_seqscan = off}), so they do not show how often PostgreSQL's planner would choose it. We asked the planner
-for its plan, without running any query, for one build of each combination of 100K to 1M vectors and 128 to 1024 dimensions at 18 values of $ef$ from 16 to 1000.
-Of the 360 cells, 9 (2.5\%) use a sequential scan under the default planner, all in the two dimensions whose vectors are stored out of line (768 and 1024; 9 of 180
-cells, 5.0\%), and only in a narrow range of $ef$ within a build (at 500K and 1024 dimensions only $ef=256$). There the fallback is a parallel exact scan at 888\,ms per
-query against 4.1\,ms for the index (Table~\ref{tab:confounders}); the result is correct and only much slower. The cause is in pgvector's cost estimator
-(\texttt{hnswcostestimate}, version 0.8.6): for out-of-line vectors it lowers the startup cost only when the pages visited at startup exceed the pages of the table,
-which is small because it holds only pointers, so below a threshold $ef$ the index can cost more than a scan of the heap. The formula from the source predicts the
-threshold in all 20 builds (supplement, ``Planner Exposure''). We have not reported this behavior to the pgvector maintainers.
+The main experiments force the HNSW index (\texttt{enable\_seqscan = off}), so they do not show how often PostgreSQL's planner would choose it. We asked the planner for its plan,
+without running any query, for one build of each combination of 100K to 1M vectors and 128 to 1024 dimensions, at 18 values of $ef$ from 16 to 1000.
+
+Of the 360 cells, 9 (2.5\%) use a sequential scan under the default planner. All 9 are in the two dimensions whose vectors are stored out of line (768 and 1024; 9 of 180 cells,
+5.0\%). Within a build only a narrow range of $ef$ is affected (at 500K and 1024 dimensions only $ef=256$). There the fallback is a parallel exact scan at 888\,ms per query against
+4.1\,ms for the index (Table~\ref{tab:confounders}). The result is correct, only much slower.
+
+The cause is in pgvector's cost estimator (\texttt{hnswcostestimate}, version 0.8.6). For out-of-line vectors it lowers the startup cost only when the pages visited at startup
+exceed the pages of the table. That table is small because it holds only pointers, so below a threshold $ef$ the index can cost more than a scan of the heap. The formula from the
+source predicts the threshold in all 20 builds (supplement, ``Planner Exposure''). We have not reported this behavior to the pgvector maintainers.
 
 \subsection{Latency Versus CPU Cost}
 \label{sec:cpu}
 
-Single-client latency at matched recall does not separate how much work a query costs from how many cores
-work on it: Qdrant searches the segments of a collection in parallel, so a configuration with more segments
-finishes sooner while spending more CPU time. We ran Qdrant with 1, 2, 4 and 8 target segments and with the
-search thread pool limited to one thread or left automatic, built each configuration three times, and
-measured server CPU time per query next to latency at Recall@10 of 0.95 (Table~\ref{tab:cpu}). A target of
-one segment yields a single non-empty indexed segment plus an empty appendable one, and all vectors were
-indexed in every run.
+Single-client latency at matched recall does not separate how much work a query costs from how many cores work on it. Qdrant searches the segments of a collection in parallel, so a
+configuration with more segments finishes sooner but spends more CPU time. We ran Qdrant with 1, 2, 4 and 8 target segments, and with the search thread pool limited to one thread or
+left automatic. We built each configuration three times and measured server CPU time per query next to latency at Recall@10 of 0.95 (Table~\ref{tab:cpu}). A target of one segment
+yields one non-empty indexed segment plus an empty appendable one. All vectors were indexed in every run.
 
 \begin{table}[!tbp]
   \caption{Smallest swept $ef$ with Recall@10 $\ge 0.95$ (recall 0.951--0.957, not identical
@@ -533,15 +510,12 @@ indexed in every run.
   \end{tabular}
 \end{table}
 
-Two findings stand out. First, the latency advantage grows with the number of segments (up to 3.8$\times$ at
-500K and 4.4$\times$ at 1M with eight segments), while the CPU advantage shrinks and disappears at eight
-segments (0.9$\times$ and 1.0$\times$), so the latency ratio is largely a measure of intra-query
-parallelism. Second, Qdrant is still cheaper per query than pgvector with one segment (2.3$\times$ at 500K
-and 1.7$\times$ at 1M) and with the search pool limited to one thread (1.4--1.5$\times$ at four segments), so
-the gap is not only parallelism. At the default of four segments the work ratio is 1.4--1.5$\times$, much
-lower than the 3.1--3.4$\times$ latency ratio. The intervals are wide for some Qdrant configurations because
-the matched-recall $ef$ varies between builds, so we report ratios as ranges and do not treat differences of
-about ten percent as meaningful.
+Two findings stand out. First, the latency advantage grows with the number of segments (up to 3.8$\times$ at 500K and 4.4$\times$ at 1M with eight segments), while the CPU advantage
+shrinks and disappears at eight segments (0.9$\times$ and 1.0$\times$). The latency ratio is therefore largely a measure of intra-query parallelism.
+
+Second, Qdrant is still cheaper per query than pgvector with one segment (2.3$\times$ at 500K and 1.7$\times$ at 1M) and with the search pool limited to one thread (1.4--1.5$\times$ at
+four segments). The gap is not only parallelism. At the default of four segments the work ratio is 1.4--1.5$\times$, much lower than the 3.1--3.4$\times$ latency ratio. The intervals are
+wide for some Qdrant configurations because the matched-recall $ef$ varies between builds. We report ratios as ranges and do not treat differences of about ten percent as meaningful.
 
 \subsection{Causal Decomposition}
 \label{sec:causal}
@@ -550,12 +524,12 @@ Section~\ref{sec:cpu} shows that pgvector needs more CPU per query than Qdrant, 
 latency lead comes mostly from searching its segments in parallel. This section asks where a query's
 CPU goes. One client queries 1M vectors of 1024 dimensions at the matched-recall $ef$ of each build (the
 smallest swept $ef$ that reaches Recall@10 of 0.95). We built pgvector, Qdrant with its automatic segments
-(four) and Qdrant with one segment, 3, 3 and 3 times. Timing uses repetitions one and two of the sweep; repetition
-zero ran under \texttt{perf record} (user-space cycles of the server processes), and a separate
+(four) and Qdrant with one segment, 3, 3 and 3 times. Timing uses repetitions one and two of the sweep.
+Repetition zero ran under \texttt{perf record} (user-space cycles of the server processes), and a separate
 30\,s window gives user-space hardware counters per query. The profiles resolve function names only
 after unpacking the images and pointing \texttt{perf report} at them, which we did for both. We sort the
 functions into categories by name: the distance function, graph search with element loading, queues and
-visited sets, the buffer manager (hash lookup, pinning, locks), and the rest. Inlining moves work between
+visited sets, the buffer manager (hash lookup, pinning, locks) and the rest. Inlining moves work between
 categories, so a share is the share of samples whose top frame is in the category.
 
 \begin{table*}[!tbp]
@@ -583,43 +557,43 @@ categories, so a share is the share of samples whose top frame is in the categor
 pgvector uses 1.37 (1.31 to 1.52) times the CPU time per query of Qdrant with its automatic segments and 1.75 (1.68 to 1.88) times that of Qdrant with one
 segment (ratio of means, with the range over all build pairs). It does not read more vectors. The vectors read per query,
 estimated from cache misses, are 5.2 thousand for pgvector (its block counter says 5.1 thousand, so the proxy
-is within 1\%), 6.9 thousand for Qdrant with one segment and 8.9 thousand for four segments, so Qdrant reads 1.34 and 1.72
-times as many vectors. The cost per read reverses the order. pgvector spends 3342 cycles per vector read, Qdrant 1410
+is within 1\%), 6.9 thousand for Qdrant with one segment and 8.9 thousand for four segments. Qdrant therefore reads 1.34 and 1.72
+times as many vectors. The cost per read reverses the order: pgvector spends 3342 cycles per vector read, Qdrant 1410
 and 1427, a factor of 2.3 (the range over build pairs is 2.3 to 2.4). The CPU gap is the product of a smaller number of
-reads and a larger cost per read, not of the distance work.
+reads and a larger cost per read. It is not a difference in distance work.
 
 \paragraph{Where pgvector's cycles go} The distance function and the loading of elements together take
-8.9 million cycles per query in pgvector and 8.9 million in Qdrant with one segment, which is the same work
-(Qdrant's distance function takes 76\% of its cycles because its memory waits are counted there, pgvector's
-fall in the element loader). The difference is everything around it: 8.4 million cycles
+8.9 million cycles per query in pgvector and 8.9 million in Qdrant with one segment. That is the same work.
+(Qdrant's distance function takes 76\% of its cycles because its memory waits are counted there, while pgvector's
+fall in the element loader.) The difference is everything around it: 8.4 million cycles
 in pgvector, 49\% of its total, against 1.0 million in Qdrant. In pgvector the buffer manager takes 25\% of the cycles
-(mostly \texttt{hash\_search\_with\_hash\_value}, the buffer-mapping lookup, and lightweight locks), the
-visited-set hash and the candidate heaps 6\%, and a further 16\% of the samples fall on addresses of the stripped
+(mostly \texttt{hash\_search\_with\_hash\_value}, the buffer-mapping lookup, and lightweight locks), and the
+visited-set hash and the candidate heaps take 6\%. A further 16\% of the samples fall on addresses of the stripped
 \texttt{postgres} binary that have no name. The largest of these lie next to buffer-table symbols
 (\texttt{BufTableDelete}, \texttt{LockBufHdr}), so we read them as more buffer-manager work, but we did not attribute them.
 Qdrant has no counterpart: its request path, scheduling and result merging take 3\% of its cycles.
-pgvector retires 0.66 instructions per cycle against 0.51 for Qdrant, which fits Qdrant's cycles being dominated by waiting
+pgvector retires 0.66 instructions per cycle against 0.51 for Qdrant. This fits Qdrant's cycles being dominated by waiting
 for vector data, and pgvector's by instructions around the data. The functions that carry the distance samples are
 \texttt{VectorInnerProduct.fma} in pgvector and \texttt{dot\_similarity\_avx} in Qdrant, so both run AVX/FMA code, although
 the processors also support AVX-512.
 
 \paragraph{What was not measured} Neither engine reports how many distances a query computes, and
 the nodes allow neither root nor eBPF, so the distance count is a proxy. Two upper bounds are consistent for pgvector. The time in distance
-functions, divided by the 248\,ns of the fastest kernel in our pinned-core probe (E7), allows at most 6.9 thousand distances per query;
-the block counter gives 5.1 thousand. For Qdrant the same time bound gives at most 11.5 thousand (one segment) and 14.8 thousand
-(four segments), and the cache-miss proxy 6.9 and 8.9 thousand. User-space cycles only are profiled, so time in the kernel
+functions, divided by the 248\,ns of the fastest kernel in our pinned-core probe (E7), allows at most 6.9 thousand distances per query.
+The block counter gives 5.1 thousand. For Qdrant the same time bound gives at most 11.5 thousand (one segment) and 14.8 thousand
+(four segments), and the cache-miss proxy 6.9 and 8.9 thousand. Only user-space cycles are profiled, so time in the kernel
 (page-cache and system calls) is outside the table. Qdrant's matched $ef$ differs between builds (the grid is coarse), which moves
 its means by up to the spread shown in the analysis file.
 
 \subsection{Concurrency}
 \label{sec:concurrency}
 
-Figure~\ref{fig:throughput} shows closed-loop throughput at matched recall (one build per engine, on different nodes). Both systems scale almost linearly until the number
-of clients reaches the 8 server cores and then level off, with the server using 7.9 of its 8 cores; in PostgreSQL 97--100\% of the sampled backend states are on CPU and lock
-waits are at most 0.5\%, so throughput is limited by computation and not by contention. At the plateau Qdrant serves 1.68$\times$ pgvector's throughput at 100K, 1.19$\times$
-at 500K and 1.55$\times$ at 1M (1{,}472 against 952\,qps, both at Recall@10 = 0.956). The official gRPC client reaches the same plateau as gRPC-lean, and REST levels off
-10--28\% lower because JSON handling also uses server CPU. Correcting the plateau to exactly 0.95 recall (supplement, ``Concurrency Details'') raises it by 13.9\% for pgvector
-and 10.6\% for Qdrant at 1M, so Qdrant's advantage is 1.59 times instead of 1.64 times.
+Figure~\ref{fig:throughput} shows closed-loop throughput at matched recall (one build per engine, on different nodes). Both systems scale almost linearly until the number of
+clients reaches the 8 server cores. Then they level off, with the server using 7.9 of its 8 cores. In PostgreSQL 97--100\% of the sampled backend states are on CPU and lock waits
+are at most 0.5\%, so computation limits throughput, not contention. At the plateau Qdrant serves 1.68$\times$ pgvector's throughput at 100K, 1.19$\times$ at 500K and 1.55$\times$ at
+1M (1{,}472 against 952\,qps, both at Recall@10 = 0.956). The official gRPC client reaches the same plateau as gRPC-lean. REST levels off 10--28\% lower because JSON handling also
+uses server CPU. Correcting the plateau to exactly 0.95 recall (supplement, ``Concurrency Details'') raises it by 13.9\% for pgvector and 10.6\% for Qdrant at 1M. Qdrant's advantage
+is then 1.59 times instead of 1.64 times.
 
 \begin{figure*}[!tbp]
   \centering
@@ -629,24 +603,24 @@ and 10.6\% for Qdrant at 1M, so Qdrant's advantage is 1.59 times instead of 1.64
   \label{fig:throughput}
 \end{figure*}
 
-The two systems differ when there are more clients than cores. pgvector runs one backend process per connection, so 48 clients mean 48 runnable processes on 8 cores:
-its throughput drops 5--12\% below the peak, the CPU time per query rises (from 8.3 to 9.5\,ms at 1M), and p99 latency grows to 2.3--3.7$\times$ the mean (130\,ms at
-1M). Qdrant queues requests for a fixed pool of search threads, keeps its throughput, and its p99 stays within 1.06--1.38$\times$ of the mean (35\,ms at 1M). With a
-single client Qdrant keeps 1.5--2.3 cores busy by searching its four segments in parallel, which lowers latency but does not raise throughput once all cores are
-busy. Engine-side times are not comparable between the systems under load, so we compare them only at $C=1$. Hardware counters agree in direction: at matched recall
-pgvector executes 1.5 to 2.2 times the instructions per query of Qdrant, and 1.2 to 1.6 times the cycles because Qdrant runs at a lower IPC.
+The two systems differ when there are more clients than cores. pgvector runs one backend process per connection, so 48 clients mean 48 runnable processes on 8 cores. Its
+throughput drops 5--12\% below the peak, the CPU time per query rises (from 8.3 to 9.5\,ms at 1M), and p99 latency grows to 2.3--3.7$\times$ the mean (130\,ms at 1M). Qdrant queues
+requests for a fixed pool of search threads. It keeps its throughput, and its p99 stays within 1.06--1.38$\times$ of the mean (35\,ms at 1M). With a single client Qdrant keeps
+1.5--2.3 cores busy by searching its four segments in parallel. That lowers latency but does not raise throughput once all cores are busy.
+
+Engine-side times are not comparable between the systems under load, so we compare them only at $C=1$. Hardware counters point the same way: at matched recall pgvector executes 1.5
+to 2.2 times the instructions per query of Qdrant, and 1.2 to 1.6 times the cycles, because Qdrant runs at a lower IPC.
 
 \subsection{Memory Pressure}
 \label{sec:memory}
 
-\textbf{Buffer pool.} With 32\,GB of shared buffers the whole pgvector index at 1M vectors is in shared buffers; with PostgreSQL's default of 128\,MB, 82\% of the accesses
-miss and are copied from the operating system's page cache, although nothing is read from disk. The engine time at $ef=64$ rises from 1.41 to 3.82\,ms (2.7$\times$) and
-throughput at $C=8$ falls from 4{,}954 to 1{,}648\,qps (3.0$\times$) (supplement, ``Buffer Pool Size''). The gap between the two systems therefore depends on how
-PostgreSQL is configured; our main results use 32\,GB.
+\textbf{Buffer pool.} With 32\,GB of shared buffers the whole pgvector index at 1M vectors is in shared buffers. With PostgreSQL's default of 128\,MB, 82\% of the accesses miss and
+are copied from the operating system's page cache, although nothing is read from disk. The engine time at $ef=64$ rises from 1.41 to 3.82\,ms (2.7$\times$), and throughput at $C=8$
+falls from 4{,}954 to 1{,}648\,qps (3.0$\times$); the supplement (``Buffer Pool Size'') has the details. The gap between the two systems therefore depends on how PostgreSQL is
+configured. Our main results use 32\,GB.
 
-\textbf{Memory limits.} We repeated the study of memory limits with the full query set (Section~\ref{sec:protocol}). The data on disk differ in size:
-pgvector's index takes 7.61\,GiB, Qdrant's whole storage 3.94\,GiB, so pgvector must read and cache about twice as many bytes for the same vectors in the
-32-bit layout.
+\textbf{Memory limits.} We repeated the study of memory limits with the full query set (Section~\ref{sec:protocol}). The data on disk differ in size. pgvector's index takes 7.61\,GiB and
+Qdrant's whole storage 3.94\,GiB, so pgvector must read and cache about twice as many bytes for the same vectors in the 32-bit layout.
 
 \begin{table*}[!tbp]
   \caption{Cold start and steady state under cgroup memory limits, 1M vectors, $ef=128$,
@@ -673,26 +647,27 @@ pgvector's index takes 7.61\,GiB, Qdrant's whole storage 3.94\,GiB, so pgvector 
   \end{tabular}}
 \end{table*}
 
-Table~\ref{tab:caps} gives the results. The cold start is slow for both systems, because each query waits for random reads from the spinning disk
-(1.0--1.5\,s per query for pgvector, 0.6--0.8\,s for Qdrant). In the steady state Qdrant's latency is 1.2\,ms with no limit, with 16\,GB and with 8\,GB.
-pgvector is close to its in-memory latency at 16\,GB, but at 8\,GB it is at 636\,ms and 1{,}171\,ms per query, or 1.6 and 0.9 queries per second, because its
-7.6\,GiB index no longer fits; giving the buffer pool a quarter of the limit did not help.
+Table~\ref{tab:caps} gives the results. The cold start is slow for both systems, because each query waits for random reads from the spinning disk (1.0--1.5\,s per query for pgvector,
+0.6--0.8\,s for Qdrant). In the steady state Qdrant's latency is 1.2\,ms with no limit, with 16\,GB and with 8\,GB. pgvector is close to its in-memory latency at 16\,GB. At 8\,GB it
+needs 636\,ms and 1{,}171\,ms per query (1.6 and 0.9 queries per second), because its 7.6\,GiB index no longer fits. Giving the buffer pool a quarter of the limit did not help.
 
-pgvector at 4\,GB did not complete three passes within the 3\,h limit of the first run. We ran the six jobs again with a limit of 48\,h, and they finished
-in 2.8 to 3.6\,h each (the 4\,GB row of Table~\ref{tab:caps}). At steady state a query takes 2.3\,s with 1\,GB of buffers and 2.2\,s with a quarter of the
-limit, or 0.4 and 0.5 queries per second, with a p99 of 4.6\,s, and the cold pass is hardly slower: every pass reads 17 to 21\,GB from the disk, because the
-index of 7.6\,GiB is about twice the limit and the page cache does not warm up. Qdrant's data (3.9\,GB resident) is just below the limit (4.29\,GB) and its
-three repetitions differ in kind (1.2, 1.43 and 35\,ms in the last steady pass), so we report them separately.
+pgvector at 4\,GB did not complete three passes within the 3\,h limit of the first run. We ran the six jobs again with a limit of 48\,h, and they finished in 2.8 to 3.6\,h each (the
+4\,GB row of Table~\ref{tab:caps}). At steady state a query takes 2.3\,s with 1\,GB of buffers and 2.2\,s with a quarter of the limit, or 0.4 and 0.5 queries per second, with a p99
+of 4.6\,s. The cold pass is hardly slower. Every pass reads 17 to 21\,GB from the disk, because the index of 7.6\,GiB is about twice the limit and the page cache does not warm up.
+Qdrant's data (3.9\,GB resident) is just below the limit (4.29\,GB). Its three repetitions differ in kind (1.2, 1.43 and 35\,ms in the last steady pass), so we report them separately.
 
-\textbf{The same experiment on NVMe.} We ran the whole matrix again on the \texttt{orfoz} partition, whose nodes have an NVMe device (Section~\ref{sec:env}),
-with the same commit, configuration, seeds and queries (Table~\ref{tab:caps_nvme}). This is a different platform, not the same machine with a faster disk
-(112 cores and another processor), so we never pool the two sets. In the cells that fit in memory pgvector is 1.2 to 1.7 times faster on \texttt{orfoz} than
-on \texttt{hamsi}; at the limits that force reads the difference is 21 to 33 times (pgvector with a quarter of the limit: 1{,}171 against 36\,ms at 8\,GB and
-2{,}231 against 107\,ms at 4\,GB), so most of it, though not all, comes from the storage. The order of the systems does not change: pgvector degrades with the
-limit on NVMe as well, to tens of milliseconds at 8\,GB and about 100\,ms at 4\,GB, but it stays usable, and Qdrant stays at a few milliseconds or less. The
-8\,GB row of pgvector with 1\,GB of buffers shows a capacity threshold (20.5, 4.0 and 35.7\,ms): in the repetition at 4.0\,ms the steady passes read nothing
-from the disk and the cgroup held 7.9\,GB, in the other two every steady pass read 5.7 to 8.0\,GB at 8.6\,GB, so the working set of that arm sits at the edge
-of the limit.
+\textbf{The same experiment on NVMe.} We ran the whole matrix again on the \texttt{orfoz} partition, whose nodes have an NVMe device (Section~\ref{sec:env}), with the same commit,
+configuration, seeds and queries (Table~\ref{tab:caps_nvme}). This is a different platform, not the same machine with a faster disk: its nodes have 112 cores and another
+processor. We therefore never pool the two sets.
+
+In the cells that fit in memory pgvector is 1.2 to 1.7 times faster on \texttt{orfoz} than on \texttt{hamsi}. At the limits that force reads the difference is 21 to 33 times. For
+pgvector with a quarter of the limit, 8\,GB takes 1{,}171\,ms on \texttt{hamsi} and 36\,ms on \texttt{orfoz}, and 4\,GB takes 2{,}231 and 107\,ms. Most of this difference, though not
+all, comes from the storage.
+
+The order of the systems does not change. pgvector degrades with the limit on NVMe as well, to tens of milliseconds at 8\,GB and about 100\,ms at 4\,GB, but it stays usable.
+Qdrant stays at a few milliseconds or less. The 8\,GB row of pgvector with 1\,GB of buffers shows a capacity threshold (20.5, 4.0 and 35.7\,ms). In the repetition at 4.0\,ms the
+steady passes read nothing from the disk and the cgroup held 7.9\,GB. In the other two every steady pass read 5.7 to 8.0\,GB at 8.6\,GB. The working set of that arm sits at the
+edge of the limit.
 
 \begin{table*}[!tbp]
   \caption{The memory-limit experiment of Table~\ref{tab:caps} on the \texttt{orfoz} partition (NVMe, 112 cores per node), same commit, configuration, seeds and queries. Mean latency per query in ms, mean of three
@@ -715,19 +690,19 @@ of the limit.
   \end{tabular}}
 \end{table*}
 
-Two cautions apply to the \texttt{orfoz} set. In five of the twelve Qdrant runs the steady passes took 5.2 to 21\,ms instead of about 0.9\,ms, for every query alike
-and without reads from the disk; we have no explanation and make no claim about Qdrant's speed in these cells beyond that it does not degrade with the limit.
-And we checked eight of the nine nodes directly and found an NVMe device on each (the ninth, \texttt{orfoz324}, was not checked), and the twelve pgvector runs
-at 8 and 4\,GB, which depend on the disk, took tens of milliseconds on every node, against hundreds on \texttt{hamsi}.
+Two cautions apply to the \texttt{orfoz} set. First, in five of the twelve Qdrant runs the steady passes took 5.2 to 21\,ms instead of about 0.9\,ms, for every query alike and without
+reads from the disk. We have no explanation and make no claim about Qdrant's speed in these cells beyond that it does not degrade with the limit. Second, we checked eight of the nine
+nodes directly and found an NVMe device on each (the ninth, \texttt{orfoz324}, was not checked). The twelve pgvector runs at 8 and 4\,GB depend on the disk, and they took tens of
+milliseconds on every node, against hundreds on \texttt{hamsi}.
 
 \subsection{Quantization}
 \label{sec:quant}
 
-The index sizes above are for 32-bit floats. We repeated the 1M build with each system's own reduced-precision storage: pgvector with a \texttt{halfvec} column and
-\texttt{halfvec\_cosine\_ops} index (16-bit floats), and Qdrant with scalar \texttt{int8} quantization (quantized vectors kept in RAM, candidates rescored with the
-original vectors, default oversampling). Each system was built three times, each job building both arms of one system on one node; the two systems ran on different
-nodes. Recall is measured against the exact 32-bit neighbors, so a recall below the float arm is the accuracy lost to quantization. Table~\ref{tab:quant} gives the
-results; ratios are paired within a build (mean of three, with 95\% intervals).
+The index sizes above are for 32-bit floats. We repeated the 1M build with each system's own reduced-precision storage. pgvector uses a \texttt{halfvec} column and a
+\texttt{halfvec\_cosine\_ops} index (16-bit floats). Qdrant uses scalar \texttt{int8} quantization: the quantized vectors stay in RAM, and candidates are rescored with the original
+vectors at the default oversampling. Each system was built three times, with both arms of one system built by one job on one node. The two systems ran on different nodes. Recall is
+measured against the exact 32-bit neighbors, so a recall below the float arm is the accuracy lost to quantization. Table~\ref{tab:quant} gives the results. The ratios below are
+paired within a build (mean of three, with 95\% intervals).
 
 \begin{table}[!tbp]
   \caption{Float against reduced precision, 1M vectors, 1024 dimensions, three builds each.
@@ -750,59 +725,54 @@ results; ratios are paired within a build (mean of three, with 95\% intervals).
   \end{tabular}
 \end{table}
 
-\paragraph{pgvector \texttt{halfvec}} The index is 0.334 times as large (2.54 against 7.61\,GiB), the table with its TOAST data 0.405 times, and the build takes 0.59 times as
-long. Search speed at matched recall does not change measurably (latency ratio 0.93, 0.73 to 1.13; CPU ratio 0.93, 0.73 to 1.14), and recall does not drop (the highest
-recall on the grid differs by $-0.0009$, $-0.007$ to $0.005$). We did not find why half the vector bytes do not shorten the search.
+\paragraph{pgvector \texttt{halfvec}} The index is 0.334 times as large (2.54 against 7.61\,GiB), the table with its TOAST data 0.405 times, and the build takes 0.59 times as long.
+Search speed at matched recall does not change measurably (latency ratio 0.93, 0.73 to 1.13; CPU ratio 0.93, 0.73 to 1.14). Recall does not drop either: the highest recall on the
+grid differs by $-0.0009$ ($-0.007$ to $0.005$). We did not find why half the vector bytes do not shorten the search.
 
-\paragraph{Qdrant \texttt{int8}} Latency at matched recall is 0.63 times that of the float arm (0.57 to 0.69), server CPU per query 0.55 times (0.48 to 0.62), and
-closed-loop throughput 1.67, 1.91 and 1.92 times at one, eight and 32 clients. Recall falls little ($-0.0024$ at the best point), but the share of queries that find all
-ten neighbors falls by 0.025 (0.014 to 0.035) at the same mean recall. The storage directory is not smaller, since the original vectors stay on disk for rescoring and the
-quantized copy is added (5.3 to 7.0\,GB against 4.2 to 5.6\,GB), and the build-to-build variation hides the added gigabyte, so we report no ratio.
+\paragraph{Qdrant \texttt{int8}} Latency at matched recall is 0.63 times that of the float arm (0.57 to 0.69), server CPU per query 0.55 times (0.48 to 0.62), and closed-loop
+throughput 1.67, 1.91 and 1.92 times at one, eight and 32 clients. Recall falls little ($-0.0024$ at the best point), but the share of queries that find all ten neighbors falls by
+0.025 (0.014 to 0.035) at the same mean recall. The storage directory is not smaller. The original vectors stay on disk for rescoring and the quantized copy is added (5.3 to
+7.0\,GB against 4.2 to 5.6\,GB). The build-to-build variation of the storage size hides the added gigabyte, so we report no ratio.
 
-\paragraph{The size comparison} Qdrant's float32 storage is 3.93 to 5.24\,GiB over three builds, so pgvector's index in the float layout is 1.5 to 1.9 times its size
-and the whole pgvector table 2.4 to 3.3 times; with \texttt{halfvec} the index shrinks to 0.48 to 0.65 times Qdrant's float32 storage and the whole table to 1.0 to 1.3
-times. The statement that pgvector takes twice the space is therefore a property of the 32-bit layout (one graph element per 8\,KiB page, Section~\ref{sec:build}), not
-of pgvector at 1024 dimensions in general.
+\paragraph{The size comparison} Qdrant's float32 storage is 3.93 to 5.24\,GiB over three builds. pgvector's index in the float layout is therefore 1.5 to 1.9 times its size, and the
+whole pgvector table 2.4 to 3.3 times. With \texttt{halfvec} the index shrinks to 0.48 to 0.65 times Qdrant's float32 storage and the whole table to 1.0 to 1.3 times. The claim that
+pgvector takes twice the space describes the 32-bit layout (one graph element per 8\,KiB page, Section~\ref{sec:build}). It does not describe pgvector at 1024 dimensions in general.
 
 \subsection{Ranking Quality}
 \label{sec:ranking}
 
-Recall@10 counts the neighbors that exact search would return; it does not say whether the lost neighbors would have
-mattered to a user. Relevance judgments exist for the TREC Deep Learning queries, but our corpus is the first million
-rows of the MS MARCO v2.1 segment stream, about 0.9\,\% of the collection the judgments were made against. Only 385 of
-the 53{,}761 relevant documents (grade 2 or 3) of 214 judged queries are in the corpus, a coverage of 0.72\,\%, and 63
-queries have at least one. We fixed a rule before looking (\texttt{docs/E23\_GATE.md}): absolute nDCG only if at least
-half of the relevant documents are in the corpus, and a sensitivity analysis if at least 50 queries still have one. The
-coverage is far below one half and the query count is above 50, so the rule allows a sensitivity analysis only. At
-recall 0.95, approximate search keeps 98\,\% of the nDCG@10 of exact search for both engines. The supplement (``Ranking
-Quality'') gives the construction, the identifier problem (the judgments and the segments name documents with different
-identifiers, so we matched them by URL) and the intervals.
+Recall@10 counts the neighbors that exact search would return. It does not say whether the lost neighbors would have mattered to a user. Relevance judgments exist for the TREC Deep
+Learning queries, but our corpus is the first million rows of the MS MARCO v2.1 segment stream, about 0.9\,\% of the collection the judgments were made against. Only 385 of the 53{,}761
+relevant documents (grade 2 or 3) of 214 judged queries are in the corpus, a coverage of 0.72\,\%, and 63 queries have at least one.
+
+We fixed a rule before looking (\texttt{docs/E23\_GATE.md}): absolute nDCG only if at least half of the relevant documents are in the corpus, and a sensitivity analysis if at least 50
+queries still have one. The coverage is far below one half and the query count is above 50, so the rule allows a sensitivity analysis only. At recall 0.95, approximate search keeps
+98\,\% of the nDCG@10 of exact search for both engines. The supplement (``Ranking Quality'') gives the construction, the intervals and the identifier problem: the judgments and the
+segments name documents with different identifiers, so we matched them by URL.
 
 \subsection{Connection Pooling}
 \label{sec:pooling}
 
-pgvector's process-per-connection model develops a long tail under overload, so we tested a connection pooler:
-PgBouncer in transaction mode with a pool equal to the number of server cores, in front of pgvector, against direct
-connections at 1, 8, 32 and 48 clients, with three builds. When clients outnumber cores the pooler brings pgvector's p99
-latency to about half but adds no throughput; below saturation it costs a few per cent, and it requires that the index
-settings travel with every transaction, because a session-level \texttt{SET} does not survive transaction pooling. The
-pooler ran on the loopback interface and on the server's cores; the supplement (``Connection Pooling'') gives the design
-and the numbers.
+pgvector's process-per-connection model develops a long tail under overload, so we tested a connection pooler. We put PgBouncer in transaction mode, with a pool equal to the number of
+server cores, in front of pgvector and compared it with direct connections at 1, 8, 32 and 48 clients (three builds). When clients outnumber cores, the pooler brings pgvector's p99
+latency to about half but adds no throughput. Below saturation it costs a few per cent. It also requires that the index settings travel with every transaction, because a
+session-level \texttt{SET} does not survive transaction pooling. The pooler ran on the loopback interface and on the server's cores. The supplement (``Connection Pooling'') gives the
+design and the numbers.
 
 \subsection{Open-Loop Load}
 \label{sec:openloop}
 
-A closed loop with a fixed number of clients bounds the queue. We therefore also sent Poisson arrivals at 50, 80, 95 and
-110\,\% of each build's closed-loop capacity, in 90\,s windows after a 30\,s ramp, for both engines and three builds
-each. At 80\,\% of capacity pgvector's p99 latency is about twice Qdrant's, and at 95\,\% pgvector did not settle within
-the 90\,s window while Qdrant did. The design and its history (the first run showed a start-up backlog for pgvector, and
-the rule for a settled level was tightened after seeing the data) are in the supplement (``Open-Loop Load'').
+A closed loop with a fixed number of clients bounds the queue. We therefore also sent Poisson arrivals at 50, 80, 95 and 110\,\% of each build's closed-loop capacity, in 90\,s windows
+after a 30\,s ramp, for both engines and three builds each. At 80\,\% of capacity pgvector's p99 latency is about twice Qdrant's. At 95\,\% pgvector did not settle within the 90\,s
+window, while Qdrant did. The first run showed a start-up backlog for pgvector, and we tightened the rule for a settled level after seeing the data. The supplement (``Open-Loop Load'')
+gives the design and this history.
 
 %% =============================================================
 \section{Discussion}
 %% =============================================================
 
 \subsection{What the Measurements Say About the Choice}
+% AUTHORS: rewrite in your own words (see docs/YAZIM_NOTLARI.md). Keep the numbers; the headline claims are checked by docs/PAPER_CLAIMS.json, so run `make verify-paper` afterwards.
 
 When the working set fits in memory, Qdrant's single-client latency is 3--4$\times$ lower than pgvector's at equal recall, from 100K to 1M vectors and
 for every HNSW configuration and dimension we tested. Much of this comes from searching segments in parallel: its CPU time per query is lower by a
@@ -832,6 +802,7 @@ recall keeps 98\,\% of the nDCG@10 of exact search for both engines (Section~\re
 absolute effectiveness.
 
 \subsection{How Vector Search Benchmarks Go Wrong}
+% AUTHORS: rewrite in your own words (see docs/YAZIM_NOTLARI.md).
 
 A naive setup (a laptop, a thread-based client, default settings, queries drawn from the corpus) reached three conclusions that the controlled protocol reversed
 (Table~\ref{tab:confounders}), and Table~\ref{tab:checklist} turns the confounders into a checklist. The later experiments added lessons of the same kind, each of
@@ -854,30 +825,26 @@ Each of these was found by a check that the harness or the analysis now performs
 
 \subsection{Threats to Validity}
 
-\textbf{Setup.} Both systems run on a single node and are queried from Python; clients in compiled languages would reduce the client's share of latency
-further. We tune PostgreSQL's memory settings for an in-memory working set and leave Qdrant at its defaults apart from $ef_{construction}$, and with
-PostgreSQL's default \texttt{shared\_buffers} pgvector would compare considerably worse. Within an experiment the two systems usually ran on different
-nodes, so the closed-loop and open-loop comparisons between them compare ratios of means over three builds, not paired runs; arms of one system are
-paired on one node. Engine-side time is measured at different points in the two systems, so we use it only at $C=1$.
+\textbf{Setup.} Both systems run on a single node and are queried from Python. Clients in compiled languages would reduce the client's share of latency further. We tune PostgreSQL's
+memory settings for an in-memory working set and leave Qdrant at its defaults apart from $ef_{construction}$. With PostgreSQL's default \texttt{shared\_buffers}, pgvector would compare
+considerably worse. Within an experiment the two systems usually ran on different nodes, so the closed-loop and open-loop comparisons between them compare ratios of means over three
+builds, not paired runs. Arms of one system are paired on one node. Engine-side time is measured at different points in the two systems, so we use it only at $C=1$.
 
-\textbf{Storage and platform.} All build times depend on a spinning disk and compare configurations on one node. The nodes of our main platform have a
-single rotational disk and no NVMe device (checked on four nodes of three partitions, Section~\ref{sec:env}); every result that depends on storage is a
-worst case, except the memory-limit experiment, which we repeated on \texttt{orfoz} (NVMe, a different processor), and the builds were not repeated
-there. The two memory-limit sets differ in the processor and the cores per node as well as in the disk, so the difference between them is not the
-effect of the disk alone; the memory-resident cells put the platform effect at 1.2 to 1.7 times, against 21 to 33 times at the limits. Eight of the nine
-\texttt{orfoz} nodes were checked directly for NVMe. Qdrant's three repetitions at 4\,GB did not agree on either platform, and on \texttt{orfoz} five of its
-twelve runs had slow steady passes that we cannot explain, so three repetitions are not enough to characterize those cells.
+\textbf{Storage and platform.} All build times depend on a spinning disk and compare configurations on one node. The nodes of our main platform have a single rotational disk and no NVMe
+device (checked on four nodes of three partitions, Section~\ref{sec:env}). Every result that depends on storage is a worst case, except the memory-limit experiment, which we repeated on
+\texttt{orfoz} (NVMe, a different processor). The builds were not repeated there. The two memory-limit sets differ in the processor and the cores per node as well as in the disk, so the
+difference between them is not the effect of the disk alone. The memory-resident cells put the platform effect at 1.2 to 1.7 times, against 21 to 33 times at the limits. Eight of the nine
+\texttt{orfoz} nodes were checked directly for NVMe. Qdrant's three repetitions at 4\,GB did not agree on either platform, and on \texttt{orfoz} five of its twelve runs had slow steady
+passes that we cannot explain. Three repetitions are not enough to characterize those cells.
 
-\textbf{Scope of the data.} All experiments use Cohere v3 embeddings of MS MARCO; prefix truncation of a model not trained for it is a rough stand-in for
-native lower-dimensional embeddings, so the dimensionality results do not carry over to them. The nDCG analysis covers 63 queries that have a relevant
-document in a corpus holding 0.7\,\% of the judged-relevant documents, and its numbers are ratios to exact search, not effectiveness. The first open-loop run
-showed a start-up backlog for pgvector, and the second changed the rule for a settled level after its data were seen; we did not test connections warmed for
-minutes. The reduced-precision results use one dimension and one quantization setting per engine, and Qdrant's storage size varied between builds, so we
-report ranges and no size ratio for \texttt{int8}.
+\textbf{Scope of the data.} All experiments use Cohere v3 embeddings of MS MARCO. Prefix truncation of a model not trained for it is a rough stand-in for native lower-dimensional
+embeddings, so the dimensionality results do not carry over to them. The nDCG analysis covers 63 queries that have a relevant document in a corpus holding 0.7\,\% of the judged-relevant
+documents, and its numbers are ratios to exact search, not effectiveness. The second open-loop run changed the rule for a settled level after its data were seen, and we did not test
+connections warmed for minutes. The reduced-precision results use one dimension and one quantization setting per engine. Qdrant's storage size varied between builds, so we report ranges
+and no size ratio for \texttt{int8}.
 
-\textbf{Provenance.} The first experiments (E1--E5) were archived before the provenance system existed and have no commit or seed in their files. The
-numbers in the prose of sections without a generator were copied from the analysis summaries by hand; only the headline numbers and the cells of the
-result tables are recomputed (Section~\ref{sec:provenance}).
+\textbf{Provenance.} The first experiments (E1--E5) were archived before the provenance system existed and have no commit or seed in their files. The numbers in the prose of sections without
+a generator were copied from the analysis summaries by hand. Only the headline numbers and the cells of the result tables are recomputed (Section~\ref{sec:provenance}).
 
 \subsection{Future Work}
 
@@ -888,6 +855,7 @@ NVMe; and other quantizations and settings of Qdrant's \texttt{int8} oversamplin
 
 %% =============================================================
 \section{Conclusion}
+% AUTHORS: rewrite the conclusion in your own words (see docs/YAZIM_NOTLARI.md); keep the claims that docs/PAPER_CLAIMS.json checks.
 %% =============================================================
 
 We compared pgvector and Qdrant, two systems built on the same HNSW index, to show how a benchmark of vector stores goes wrong and what
@@ -914,7 +882,7 @@ ULAKBİM, High Performance and Grid Computing Center (TRUBA resources).
 
 \section*{Data and code availability}
 The benchmarking harness, job scripts, analysis tools, the manifests of every experiment and the tracked analysis results are available at
-\url{https://github.com/palahb/pgvector-vs-qdrant} (tags \texttt{harness-v1} and \texttt{analysis-v5}). The raw per-query results (about 3\,GB) are not in the
+\url{https://github.com/palahb/pgvector-vs-qdrant} (tags \texttt{harness-v1} and \texttt{analysis-v6}). The raw per-query results (about 3\,GB) are not in the
 repository; the checksums in the manifests identify them, and the authors will provide them on request.
 % AUTHORS: the journal requires research data to be deposited in a data repository and its link given at submission (Option C of Elsevier's research data guidelines); replace the sentence above by the repository and its DOI, or state why sharing is not possible.
 
