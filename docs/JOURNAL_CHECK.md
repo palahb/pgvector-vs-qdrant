@@ -1,31 +1,30 @@
-# Target journal check: Information Systems (Elsevier), 27 November 2026
+# Target journal check: Information Systems (Elsevier), updated 14 December 2026
 
-The plan asks for the journal's scope, article type, length limit and the place of the AI declaration to be checked **from the source**, then the manuscript
-converted to the Elsevier template. This note records what could be read and what could not.
+On 27 November the journal's Guide for Authors could not be read (ScienceDirect answered HTTP 403). On 13 December the author saved the guide as a PDF
+(`Guide for authors - Information Systems - ISSN 0306-4379 _ ScienceDirect.com by Elsevier.pdf`, 18 pages, printed 13 December 2026), and this note compares
+the manuscript with it. Everything below is read from that file. The manuscript was compiled with Tectonic 0.17.0 (`paper/OVERLEAF.md`).
 
-## Read from the source
+## What the guide says and where the manuscript stands
 
-* **Generative-AI declaration** (Elsevier's policy page, "The use of generative AI and AI-assisted technologies in writing for Elsevier", reached through a web search
-  on 27 November 2026): the statement goes at the end of the manuscript, immediately above the references, after acknowledgements and the funding and competing-interest
-  statements; it is not in the abstract or the methods. Section title: "Declaration of generative AI and AI-assisted technologies in the writing process". Template wording:
-  "During the preparation of this work the author(s) used [NAME TOOL / SERVICE] in order to [REASON]. After using this tool/service, the author(s) reviewed and edited the content
-  as needed and take(s) full responsibility for the content of the publication." Basic checks of grammar, spelling and punctuation need no declaration. Use of AI as part of the research
-  method (here: code written and tests run with AI tools) is described in the methods. The manuscript follows this (section "Declaration of generative AI...").
-* **Template** (CTAN, `elsarticle` 3.5 of 2026-01-09, `elsarticle-template-num.tex`): `\documentclass[preprint,12pt]{elsarticle}`, add `review` for double spacing; `\begin{frontmatter}`
-  with `\title`, `\author`, `\affiliation{organization=...,city=...,country=...}`, `abstract`, `highlights`, `keyword` (separated by `\sep`); numbered references with `elsarticle-num` or a
-  `thebibliography` environment (the template uses the latter). The class loads `graphicx`. The template gives no place for CRediT, competing interests or data availability.
+| Rule of the guide | Manuscript | State |
+|---|---|---|
+| Scope: data management, systems papers must be serious about experimentation on real systems | experimental comparison of two database systems on real hardware | in scope |
+| No stated length limit; use tables sparingly and do not repeat results in tables | 30 pages in the 12 pt preprint layout, **15 pages in the journal's two-column layout** (median article 2014--2019: 16 pages); 9 tables, detail in the supplement | met |
+| Abstract at most 250 words | 246 | met |
+| 1 to 7 keywords, not multi-word with ``and''/``of'' | 7 | met |
+| Highlights required: 3 to 5 bullets, at most 85 characters, a **separate editable file** with ``highlights'' in its name | five bullets (71 to 79 characters) in the manuscript and in `paper/highlights.txt` | met (convert to .docx if the portal needs it) |
+| Single anonymized review | names and repository link kept | nothing to remove |
+| LaTeX: use the Elsevier template, submit the .tex source and a PDF | `elsarticle`, `paper/main.tex` and `paper/supplement.tex` | met |
+| Tables as editable text, no vertical rules or shading | text tables; vertical rules **removed** on 14 December | met |
+| Figures as separate files, a caption with a brief title and a description, vector formats preferred | PDF figures, captions with title and description | met; rename the files on upload (Figure_1, Figure_2, ...) |
+| References: numbers in square brackets, numbered in the order of appearance, journal names abbreviated (LTWA), DOI | **reordered** by first citation, rewritten in Elsevier style, journal names abbreviated, 11 DOIs added (each checked in Crossref) | met on 14 December |
+| SI units | ms, s, GB, MB/s; a few sizes are in GiB (binary), which is an IEC unit and not SI | **minor deviation**, left as is (the sizes come from byte counts) |
+| Title page: author names, affiliation with full postal address and country, **corresponding author with e-mail** | postal address and a corresponding-author mark added on 14 December | authors to confirm (marked `% AUTHORS:`) |
+| Declaration of competing interests, funding, CRediT, generative-AI declaration | sections present; CRediT statement **not yet in the manuscript** | authors to supply |
+| Research data: **Option C**, deposit the data in a repository and give the link at submission (or state why not) | ``on request'' | **not met**, the authors have to deposit the raw results (about 3 GB) |
+| Supplementary material: encouraged, submitted with the manuscript, published as received, only changeable at revision | `paper/supplement.tex`, cited by name in the manuscript | met |
+| Co-submission of data or methods to Data in Brief or MethodsX | not done | optional |
 
-## Could not be read
-
-The journal's own **Guide for Authors** (aims and scope, accepted article types, length limit, highlights and graphical-abstract requirements, data-availability policy, review model)
-is behind ScienceDirect, which answered HTTP 403 for `sciencedirect.com/journal/information-systems/publish/guide-for-authors` and for the same page reached by redirect from
-`elsevier.com`. A web search returned only the pointer to that page. Nothing about scope, article type or length was taken from memory.
-
-**To do by the authors before submission (needs a browser):** open the Guide for Authors and confirm (1) that a benchmarking and measurement study of this kind is in scope and which article
-type it should be submitted as; (2) whether there is a length limit; (3) whether highlights (included, five lines) and a graphical abstract (not included) are required; (4) the data and code
-availability wording; (5) single or double anonymized review (if double, the author block and the repository link in the manuscript must be removed for the review copy).
-The fallback journals named by the supervisor, in order, are the Journal of Systems and Software and PeerJ Computer Science; the ACM version of the manuscript is kept in `paper/alt/`.
-
-## Consequence for the manuscript
-
-The Elsevier version is `paper/main.tex`. It follows what was read; the statements about scope, type and length are left to the authors' check above, and the manuscript makes no claim about them.
+## Still needed from the authors
+The corresponding author and the order of the authors, the postal address, the CRediT statement, the competing-interest and funding declarations, the generative-AI
+attestation (`paper/ai_use_statement.md`), the data deposit with its DOI, and the portal steps (separate highlights file, figure file names, the cover letter).

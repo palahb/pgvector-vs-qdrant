@@ -22,15 +22,21 @@
 \title{Where Vector Search Benchmarks Go Wrong:\\
 A Controlled Comparison of pgvector and Qdrant}
 
+% AUTHORS: confirm the order of the authors and who is the corresponding author (the one who submits and answers queries after publication).
 \author[hu]{Engin Demir}
 \ead{engindemir@cs.hacettepe.edu.tr}
 
-\author[hu]{Halil Burak Pala}
+\author[hu]{Halil Burak Pala\corref{cor1}}
 \ead{halilburakpala26@hacettepe.edu.tr}
 
+\cortext[cor1]{Corresponding author}
+
+% AUTHORS: confirm the postal address of the department.
 \affiliation[hu]{organization={Hacettepe University, Department of Computer Engineering},
+            addressline={Beytepe Campus},
             city={Ankara},
-            country={Turkey}}
+            postcode={06800},
+            country={T\"urkiye}}
 
 \begin{abstract}
 Teams that build retrieval applications choose between adding vector search to a relational
@@ -409,9 +415,9 @@ falls after the last upsert returns, so its total is almost entirely the single-
   \label{tab:build}
   \small
   \resizebox{\textwidth}{!}{%
-\begin{tabular}{r|rrrr|rrr}
+\begin{tabular}{rrrrrrrr}
     \toprule
-     & \multicolumn{4}{c|}{pgvector} & \multicolumn{3}{c}{Qdrant} \\
+     & \multicolumn{4}{c}{pgvector} & \multicolumn{3}{c}{Qdrant} \\
     $N$ & load & index & total & GiB & upload & wait & total \\
     \midrule
     100K & 4.9 $\pm$ 0.9 & 15.6 $\pm$ 1.7 & 20.4 $\pm$ 2.6 & 0.76 & 15.8 $\pm$ 0.4 & 1.7 $\pm$ 0.6 & 17.5 $\pm$ 0.9 \\
@@ -462,10 +468,10 @@ client; REST also adds 0.4--0.5\,ms of server time, which we attribute to JSON h
   \label{tab:matched}
   \small
   \resizebox{\textwidth}{!}{%
-\begin{tabular}{rr|rrr|rrr|r|rr|r}
+\begin{tabular}{rrrrrrrrrrrr}
     \toprule
-     & & \multicolumn{3}{c|}{pgvector} & \multicolumn{3}{c|}{Qdrant gRPC-lean} &
-       gRPC client & \multicolumn{2}{c|}{REST client} & engine \\
+     & & \multicolumn{3}{c}{pgvector} & \multicolumn{3}{c}{Qdrant gRPC-lean} &
+       gRPC client & \multicolumn{2}{c}{REST client} & engine \\
     $N$ & Recall & mean & p99 & eng. & mean & p99 & eng. & mean & mean & eng. & speedup \\
     \midrule
     100K & 0.90 & 1.25 & 2.06 & 1.14 & 0.72 & 0.88 & 0.38 & 1.55 & 2.60 & 0.84 & 3.0$\times$ \\
@@ -653,9 +659,9 @@ pgvector's index takes 7.61\,GiB, Qdrant's whole storage 3.94\,GiB, so pgvector 
   \label{tab:caps}
   \small
   \resizebox{\textwidth}{!}{%
-\begin{tabular}{r|rr|rr|rr}
+\begin{tabular}{rrrrrrr}
     \toprule
-     & \multicolumn{2}{c|}{pgvector, 1\,GB buffers} & \multicolumn{2}{c|}{pgvector, buffers = limit/4}
+     & \multicolumn{2}{c}{pgvector, 1\,GB buffers} & \multicolumn{2}{c}{pgvector, buffers = limit/4}
      & \multicolumn{2}{c}{Qdrant} \\
     limit & cold & steady & cold & steady & cold & steady \\
     \midrule
@@ -695,9 +701,9 @@ of the limit.
   \label{tab:caps_nvme}
   \small
   \resizebox{\textwidth}{!}{%
-\begin{tabular}{r|rr|rr|rr}
+\begin{tabular}{rrrrrrr}
     \toprule
-     & \multicolumn{2}{c|}{pgvector, 1\,GB buffers} & \multicolumn{2}{c|}{pgvector, buffers = limit/4}
+     & \multicolumn{2}{c}{pgvector, 1\,GB buffers} & \multicolumn{2}{c}{pgvector, buffers = limit/4}
      & \multicolumn{2}{c}{Qdrant} \\
     limit & cold & steady & cold & steady & cold & steady \\
     \midrule
@@ -927,100 +933,79 @@ During the preparation of this work the authors used Claude (Anthropic) and GPT/
 
 \begin{thebibliography}{00}
 
-\bibitem{malkov2018}
-Y.~A. Malkov and D.~A. Yashunin, ``Efficient and robust approximate nearest
-neighbor search using hierarchical navigable small world graphs,''
-\textit{IEEE Transactions on Pattern Analysis and Machine Intelligence},
-vol.~42, no.~4, pp.~824--836, 2020.
-
-\bibitem{zhang2024}
-Y.~Zhang, S.~Liu, and J.~Wang, ``Are there fundamental limitations in supporting
-vector data management in relational databases? A case study of PostgreSQL,'' in
-\textit{Proc.\ 40th IEEE International Conference on Data Engineering (ICDE)}, 2024.
-
 \bibitem{pan2024survey}
-J.~J. Pan, J.~Wang, and G.~Li, ``Survey of vector database management systems,''
-\textit{The VLDB Journal}, vol.~33, no.~5, pp.~1591--1615, 2024.
-
-\bibitem{aumuller2020}
-M.~Aumüller, E.~Bernhardsson, and A.~Faithfull, ``ANN-Benchmarks: A benchmarking tool
-for approximate nearest neighbor algorithms,'' \textit{Information Systems}, vol.~87,
-101374, 2020.
+J.~J. Pan, J.~Wang, G.~Li, Survey of vector database management systems, VLDB J. 33 (5) (2024) 1591--1615.
+\url{https://doi.org/10.1007/s00778-024-00864-x}.
 
 \bibitem{pgvector}
-pgvector, ``Open-source vector similarity search for PostgreSQL,'' version 0.8.6.
-\url{https://github.com/pgvector/pgvector}
+pgvector, Open-source vector similarity search for PostgreSQL, version 0.8.6, \url{https://github.com/pgvector/pgvector}.
+
+\bibitem{malkov2018}
+Y.~A. Malkov, D.~A. Yashunin, Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs,
+IEEE Trans. Pattern Anal. Mach. Intell. 42 (4) (2020) 824--836. \url{https://doi.org/10.1109/TPAMI.2018.2889473}.
 
 \bibitem{qdrant}
-Qdrant, ``Qdrant documentation,'' version 1.19. \url{https://qdrant.tech/documentation/}
+Qdrant, Qdrant documentation, version 1.19, \url{https://qdrant.tech/documentation/}.
+
+\bibitem{zhang2024}
+Y.~Zhang, S.~Liu, J.~Wang, Are there fundamental limitations in supporting vector data management in relational databases? A case study of PostgreSQL,
+in: Proc. 40th IEEE Int. Conf. Data Eng. (ICDE), 2024, pp. 3640--3653. \url{https://doi.org/10.1109/ICDE60146.2024.00280}.
+
+\bibitem{aumuller2020}
+M.~Aum\"uller, E.~Bernhardsson, A.~Faithfull, ANN-Benchmarks: a benchmarking tool for approximate nearest neighbor algorithms,
+Inf. Syst. 87 (2020) 101374. \url{https://doi.org/10.1016/j.is.2019.02.006}.
 
 \bibitem{postgres_docs}
-PostgreSQL Global Development Group, ``PostgreSQL 17 Documentation.''
-\url{https://www.postgresql.org/docs/17/}
-
-\bibitem{cohere2024}
-Cohere, ``Introducing Embed v3,'' Cohere Blog, 2023.
-\url{https://cohere.com/blog/introducing-embed-v3}
+PostgreSQL Global Development Group, PostgreSQL 17 documentation, \url{https://www.postgresql.org/docs/17/}.
 
 \bibitem{vectordbbench}
-Zilliz, ``VectorDBBench: open-source benchmark for vector databases,'' accessed
-November 2026. \url{https://github.com/zilliztech/VectorDBBench}
+Zilliz, VectorDBBench: open-source benchmark for vector databases, accessed November 2026, \url{https://github.com/zilliztech/VectorDBBench}.
 
 \bibitem{milvus2021}
-J.~Wang et al., ``Milvus: A purpose-built vector data management system,'' in
-\textit{Proc.\ 2021 ACM SIGMOD International Conference on Management of Data}, 2021,
-pp.~2614--2627.
+J.~Wang et al., Milvus: a purpose-built vector data management system, in: Proc. 2021 Int. Conf. Manage. Data (SIGMOD), 2021, pp. 2614--2627.
+\url{https://doi.org/10.1145/3448016.3457550}.
 
 \bibitem{vbase2023}
-Q.~Zhang et al., ``VBASE: Unifying online vector similarity search and relational queries
-via relaxed monotonicity,'' in \textit{Proc.\ 17th USENIX Symposium on Operating Systems
-Design and Implementation (OSDI)}, 2023.
+Q.~Zhang et al., VBASE: unifying online vector similarity search and relational queries via relaxed monotonicity,
+in: Proc. 17th USENIX Symp. Oper. Syst. Des. Implement. (OSDI), 2023.
 
 \bibitem{diskann2019}
-S.~Jayaram Subramanya, F.~Devvrit, H.~V. Simhadri, R.~Krishnaswamy, and R.~Kadekodi,
-``DiskANN: Fast accurate billion-point nearest neighbor search on a single node,'' in
-\textit{Advances in Neural Information Processing Systems 32 (NeurIPS)}, 2019,
-pp.~13771--13781.
+S.~Jayaram Subramanya, F.~Devvrit, H.~V. Simhadri, R.~Krishnaswamy, R.~Kadekodi, DiskANN: fast accurate billion-point nearest neighbor search on a single node,
+in: Adv. Neural Inf. Process. Syst. 32 (NeurIPS), 2019, pp. 13771--13781.
 
 \bibitem{spann2021}
-Q.~Chen et al., ``SPANN: Highly-efficient billion-scale approximate nearest neighbor
-search,'' in \textit{Advances in Neural Information Processing Systems 34 (NeurIPS)}, 2021.
+Q.~Chen et al., SPANN: highly-efficient billion-scale approximate nearest neighbor search, in: Adv. Neural Inf. Process. Syst. 34 (NeurIPS), 2021.
 
 \bibitem{starling2024}
-M.~Wang et al., ``Starling: An I/O-efficient disk-resident graph index framework for
-high-dimensional vector similarity search on data segment,'' \textit{Proc.\ ACM on Management
-of Data (SIGMOD)}, 2024.
+M.~Wang et al., Starling: an I/O-efficient disk-resident graph index framework for high-dimensional vector similarity search on data segment,
+Proc. ACM Manag. Data 2 (1) (2024) 1--27. \url{https://doi.org/10.1145/3639269}.
 
 \bibitem{bigann2022}
-H.~V. Simhadri et al., ``Results of the NeurIPS'21 challenge on billion-scale approximate
-nearest neighbor search,'' in \textit{Proc.\ Machine Learning Research}, vol.~176, 2022,
-pp.~177--189.
+H.~V. Simhadri et al., Results of the NeurIPS'21 challenge on billion-scale approximate nearest neighbor search, Proc. Mach. Learn. Res. 176 (2022) 177--189.
 
 \bibitem{filtereddiskann2023}
-S.~Gollapudi et al., ``Filtered-DiskANN: Graph algorithms for approximate nearest neighbor
-search with filters,'' in \textit{Proc.\ ACM Web Conference (WWW)}, 2023, pp.~3406--3416.
+S.~Gollapudi et al., Filtered-DiskANN: graph algorithms for approximate nearest neighbor search with filters, in: Proc. ACM Web Conf. 2023 (WWW), 2023, pp. 3406--3416.
+\url{https://doi.org/10.1145/3543507.3583552}.
 
 \bibitem{acorn2024}
-L.~Patel, P.~Kraft, C.~Guestrin, and M.~Zaharia, ``ACORN: Performant and predicate-agnostic
-search over vector embeddings and structured data,'' \textit{Proc.\ ACM on Management of Data
-(SIGMOD)}, 2024. arXiv:2403.04871.
-
-\bibitem{rabitq2024}
-J.~Gao and C.~Long, ``RaBitQ: Quantizing high-dimensional vectors with a theoretical error
-bound for approximate nearest neighbor search,'' \textit{Proc.\ ACM on Management of Data},
-vol.~2, no.~3, article~167, 2024.
+L.~Patel, P.~Kraft, C.~Guestrin, M.~Zaharia, ACORN: performant and predicate-agnostic search over vector embeddings and structured data,
+Proc. ACM Manag. Data 2 (3) (2024) 1--27. \url{https://doi.org/10.1145/3654923}.
 
 \bibitem{pgvectorscale}
-Timescale, ``pgvectorscale: StreamingDiskANN and statistical binary quantization for
-PostgreSQL.'' \url{https://github.com/timescale/pgvectorscale}
+Timescale, pgvectorscale: StreamingDiskANN and statistical binary quantization for PostgreSQL, \url{https://github.com/timescale/pgvectorscale}.
 
 \bibitem{vectorchord}
-TensorChord, ``VectorChord (\texttt{vchord}): vector search extension for PostgreSQL.''
-\url{https://pgxn.org/dist/vchord/}
+TensorChord, VectorChord (\texttt{vchord}): vector search extension for PostgreSQL, \url{https://pgxn.org/dist/vchord/}.
+
+\bibitem{rabitq2024}
+J.~Gao, C.~Long, RaBitQ: quantizing high-dimensional vectors with a theoretical error bound for approximate nearest neighbor search,
+Proc. ACM Manag. Data 2 (3) (2024) 1--27. \url{https://doi.org/10.1145/3654970}.
 
 \bibitem{msmarco}
-P.~Bajaj et al., ``MS MARCO: A human generated machine reading comprehension
-dataset,'' arXiv:1611.09268, 2016.
+P.~Bajaj et al., MS MARCO: a human generated machine reading comprehension dataset, arXiv:1611.09268, 2016.
+
+\bibitem{cohere2024}
+Cohere, Introducing Embed v3, Cohere Blog, 2023, \url{https://cohere.com/blog/introducing-embed-v3}.
 
 \end{thebibliography}
 

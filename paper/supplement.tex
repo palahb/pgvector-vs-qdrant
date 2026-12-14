@@ -26,8 +26,10 @@
 \author[hu]{Engin Demir}
 \author[hu]{Halil Burak Pala}
 \affiliation[hu]{organization={Hacettepe University, Department of Computer Engineering},
+            addressline={Beytepe Campus},
             city={Ankara},
-            country={Turkey}}
+            postcode={06800},
+            country={T\"urkiye}}
 
 \begin{abstract}
 This supplement holds the material that the manuscript points to by name: the list of experiments and where each table comes from,
@@ -271,7 +273,7 @@ The baseline arms reproduce the builds above within 4\% at 1M (pgvector 296\,s a
   \label{tab:ingest}
   \small
   \resizebox{\textwidth}{!}{%
-\begin{tabular}{rl|rrr|rr}
+\begin{tabular}{rlrrrrr}
     \toprule
     $N$ & Configuration & ingest & index & total & WAL MB & disk MB \\
     \midrule
@@ -382,7 +384,7 @@ mean is between 0.95 and 0.97 in the rows shown.
   $p_1$ is the first percentile of per-query recall.}
   \label{tab:perquery}
   \small
-  \begin{tabular}{lr|rrrrr}
+  \begin{tabular}{lrrrrrr}
     \toprule
     System & $d$ & $ef$ & all 10 & $<0.8$ & $\le 0.5$ & $p_1$ \\
     \midrule
@@ -462,9 +464,9 @@ are dominated by the single-stream upload, so we do not compare them with pgvect
   Qdrant.}
   \label{tab:hnsw}
   \small
-  \begin{tabular}{rr|rr|rr|rr}
+  \begin{tabular}{rrrrrrrr}
     \toprule
-     & & \multicolumn{2}{c|}{pgvector} & \multicolumn{2}{c|}{Qdrant} & \multicolumn{2}{c}{Ratio} \\
+     & & \multicolumn{2}{c}{pgvector} & \multicolumn{2}{c}{Qdrant} & \multicolumn{2}{c}{Ratio} \\
     $M$ & $ef_c$ & latency & CPU & latency & CPU & latency & CPU \\
     \midrule
     16 & 64 & 4.85 $\pm$ 0.11 & 4.76 & 1.73 $\pm$ 0.06 & 3.72 & 2.8 & 1.3 \\
@@ -541,9 +543,9 @@ dimensions. We did not find its cause.
   $ef=512$ (0.956).}
   \label{tab:sb}
   \small
-  \begin{tabular}{r|rr|rr|rr}
+  \begin{tabular}{rrrrrrr}
     \toprule
-     & & & \multicolumn{2}{c|}{$ef=64$} & \multicolumn{2}{c}{$ef=512$} \\
+     & & & \multicolumn{2}{c}{$ef=64$} & \multicolumn{2}{c}{$ef=512$} \\
     shared buffers & hit & reads & eng. & qps & eng. & qps \\
     \midrule
     32\,GB & 1.00 & 0 & 1.41 & 4954 & 7.52 & 978 \\
